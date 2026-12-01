@@ -26,7 +26,15 @@ This page lists the IAM roles and permissions for Distributed Cloud Edge Contain
 <td>Edge Container Admin
 <p>( <code>roles/ edgecontainer.admin</code> )</p>
 <p>Full access to Edge Container all resources.</p></td>
-<td><p><code>edgecontainer.*</code></p>
+<td><p><code>cloudkms.keyHandles.*</code></p>
+<ul>
+<li><code>cloudkms.keyHandles.create</code></li>
+<li><code>cloudkms.keyHandles.get</code></li>
+<li><code>cloudkms.keyHandles.list</code></li>
+</ul>
+<p><code>cloudkms.operations.get</code></p>
+<p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
+<p><code>edgecontainer.*</code></p>
 <ul>
 <li><code>edgecontainer.apikeys.create</code></li>
 <li><code>edgecontainer.apikeys.delete</code></li>
@@ -104,7 +112,15 @@ This page lists the IAM roles and permissions for Distributed Cloud Edge Contain
 <td>Edge Container Editor
 <p>( <code>roles/ edgecontainer.editor</code> )</p>
 <p>Editor role for Edge Container resources.</p></td>
-<td><p><code>edgecontainer.apikeys.*</code></p>
+<td><p><code>cloudkms.keyHandles.*</code></p>
+<ul>
+<li><code>cloudkms.keyHandles.create</code></li>
+<li><code>cloudkms.keyHandles.get</code></li>
+<li><code>cloudkms.keyHandles.list</code></li>
+</ul>
+<p><code>cloudkms.operations.get</code></p>
+<p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
+<p><code>edgecontainer.apikeys.*</code></p>
 <ul>
 <li><code>edgecontainer.apikeys.create</code></li>
 <li><code>edgecontainer.apikeys.delete</code></li>

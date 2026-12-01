@@ -295,6 +295,10 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><code>apihub. deployments. deleteTagBinding</code></p>
 <p><code>apihub. deployments. listEffectiveTags</code></p>
 <p><code>apihub. deployments. listTagBindings</code></p>
+<p><code>apphub. applications. createTagBinding</code></p>
+<p><code>apphub. applications. deleteTagBinding</code></p>
+<p><code>apphub. applications. listEffectiveTags</code></p>
+<p><code>apphub. applications. listTagBindings</code></p>
 <p><code>artifactregistry. repositories. createTagBinding</code></p>
 <p><code>artifactregistry. repositories. deleteTagBinding</code></p>
 <p><code>artifactregistry. repositories. listEffectiveTags</code></p>
@@ -1089,6 +1093,8 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><code>apihub.apis.listTagBindings</code></p>
 <p><code>apihub. deployments. listEffectiveTags</code></p>
 <p><code>apihub. deployments. listTagBindings</code></p>
+<p><code>apphub. applications. listEffectiveTags</code></p>
+<p><code>apphub. applications. listTagBindings</code></p>
 <p><code>artifactregistry. repositories. listEffectiveTags</code></p>
 <p><code>artifactregistry. repositories. listTagBindings</code></p>
 <p><code>backupdr. backupVaults. listEffectiveTags</code></p>

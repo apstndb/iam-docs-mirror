@@ -30,7 +30,15 @@ This page lists the IAM roles and permissions for Cloud Data Fusion. To search t
 <ul>
 <li>Project</li>
 </ul></td>
-<td><p><code>datafusion.*</code></p>
+<td><p><code>cloudkms.keyHandles.*</code></p>
+<ul>
+<li><code>cloudkms.keyHandles.create</code></li>
+<li><code>cloudkms.keyHandles.get</code></li>
+<li><code>cloudkms.keyHandles.list</code></li>
+</ul>
+<p><code>cloudkms.operations.get</code></p>
+<p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
+<p><code>datafusion.*</code></p>
 <ul>
 <li><code>datafusion.artifacts.create</code></li>
 <li><code>datafusion.artifacts.delete</code></li>
@@ -954,6 +962,8 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>networksecurity. tlsInspectionPolicies. list</code></p>
 <p><code>networksecurity.urlLists.get</code></p>
 <p><code>networksecurity.urlLists.list</code></p>
+<p><code>networkservices. agentConnectivityTemplates. get</code></p>
+<p><code>networkservices. agentConnectivityTemplates. list</code></p>
 <p><code>networkservices. agentGateways. get</code></p>
 <p><code>networkservices. agentGateways. list</code></p>
 <p><code>networkservices. authzExtensions. get</code></p>

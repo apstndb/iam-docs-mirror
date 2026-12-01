@@ -170,6 +170,7 @@ This page lists the IAM roles and permissions for Oracle Database@Google Cloud. 
 <li><code>oracledatabase. odbDnsZones. delete</code></li>
 <li><code>oracledatabase.odbDnsZones.get</code></li>
 <li><code>oracledatabase. odbDnsZones. list</code></li>
+<li><code>oracledatabase. odbDnsZones. update</code></li>
 </ul>
 <p><code>oracledatabase.odbNetworks.*</code></p>
 <ul>
@@ -879,6 +880,7 @@ This page lists the IAM roles and permissions for Oracle Database@Google Cloud. 
 <li><code>oracledatabase. odbDnsZones. delete</code></li>
 <li><code>oracledatabase.odbDnsZones.get</code></li>
 <li><code>oracledatabase. odbDnsZones. list</code></li>
+<li><code>oracledatabase. odbDnsZones. update</code></li>
 </ul>
 <p><code>oracledatabase.odbNetworks.*</code></p>
 <ul>

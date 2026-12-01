@@ -14,6 +14,19 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/iam-release-notes.xml) directly.
 
+## November 16, 2026
+
+Feature
+
+Using System for Cross-domain Identity Management (SCIM) data as the source for both user and group claims ( `enabled-for-users-groups` mode) in Workforce Identity Federation is [generally available](https://cloud.google.com/products#product-launch-stages) for Gemini Enterprise and Looker across web sign-in and OAuth sign-in workflows.
+
+For more information, see the following documentation:
+
+- [SCIM provisioning for Workforce Identity Federation](https://docs.cloud.google.com/iam/docs/workforce-identity-federation-scim)
+- [Configure SCIM with Microsoft Entra ID](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra)
+- [Configure SCIM with Okta](https://docs.cloud.google.com/iam/docs/configure-scim-okta)
+- [Troubleshoot SCIM provisioning and synchronization](https://docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation#scim-signin-users-groups-fail)
+
 ## November 02, 2026
 
 Feature

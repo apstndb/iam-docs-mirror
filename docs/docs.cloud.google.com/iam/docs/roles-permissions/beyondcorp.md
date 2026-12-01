@@ -26,7 +26,7 @@ This page lists the IAM roles and permissions for Chrome Enterprise Premium. To 
 <td>Cloud BeyondCorp Admin <sup>Beta</sup>
 <p>( <code>roles/ beyondcorp.admin</code> )</p>
 <p>Full access to all Cloud BeyondCorp resources.</p></td>
-<td><p><code>beyondcorp.*</code></p>
+<td><p><code>beyondcorp.appConnections.*</code></p>
 <ul>
 <li><code>beyondcorp. appConnections. create</code></li>
 <li><code>beyondcorp. appConnections. createTagBinding</code></li>
@@ -39,6 +39,9 @@ This page lists the IAM roles and permissions for Chrome Enterprise Premium. To 
 <li><code>beyondcorp. appConnections. listTagBindings</code></li>
 <li><code>beyondcorp. appConnections. setIamPolicy</code></li>
 <li><code>beyondcorp. appConnections. update</code></li>
+</ul>
+<p><code>beyondcorp.appConnectors.*</code></p>
+<ul>
 <li><code>beyondcorp. appConnectors. create</code></li>
 <li><code>beyondcorp. appConnectors. createTagBinding</code></li>
 <li><code>beyondcorp. appConnectors. delete</code></li>
@@ -51,6 +54,9 @@ This page lists the IAM roles and permissions for Chrome Enterprise Premium. To 
 <li><code>beyondcorp. appConnectors. reportStatus</code></li>
 <li><code>beyondcorp. appConnectors. setIamPolicy</code></li>
 <li><code>beyondcorp. appConnectors. update</code></li>
+</ul>
+<p><code>beyondcorp.appGateways.*</code></p>
+<ul>
 <li><code>beyondcorp.appGateways.create</code></li>
 <li><code>beyondcorp. appGateways. createTagBinding</code></li>
 <li><code>beyondcorp.appGateways.delete</code></li>
@@ -62,26 +68,35 @@ This page lists the IAM roles and permissions for Chrome Enterprise Premium. To 
 <li><code>beyondcorp. appGateways. listTagBindings</code></li>
 <li><code>beyondcorp. appGateways. setIamPolicy</code></li>
 <li><code>beyondcorp.appGateways.update</code></li>
+</ul>
+<p><code>beyondcorp.locations.*</code></p>
+<ul>
 <li><code>beyondcorp.locations.get</code></li>
 <li><code>beyondcorp.locations.list</code></li>
+</ul>
+<p><code>beyondcorp.operations.*</code></p>
+<ul>
 <li><code>beyondcorp.operations.cancel</code></li>
 <li><code>beyondcorp.operations.delete</code></li>
 <li><code>beyondcorp.operations.get</code></li>
 <li><code>beyondcorp.operations.list</code></li>
-<li><code>beyondcorp. securityGateways. create</code></li>
-<li><code>beyondcorp. securityGateways. delete</code></li>
-<li><code>beyondcorp. securityGateways. get</code></li>
-<li><code>beyondcorp. securityGateways. getIamPolicy</code></li>
-<li><code>beyondcorp. securityGateways. list</code></li>
-<li><code>beyondcorp. securityGateways. setIamPolicy</code></li>
-<li><code>beyondcorp. securityGateways. update</code></li>
-<li><code>beyondcorp. sgApplications. create</code></li>
-<li><code>beyondcorp. sgApplications. delete</code></li>
-<li><code>beyondcorp.sgApplications.get</code></li>
-<li><code>beyondcorp. sgApplications. getIamPolicy</code></li>
-<li><code>beyondcorp.sgApplications.list</code></li>
-<li><code>beyondcorp. sgApplications. setIamPolicy</code></li>
-<li><code>beyondcorp. sgApplications. update</code></li>
+</ul>
+<p><code>beyondcorp. securityGateways. create</code></p>
+<p><code>beyondcorp. securityGateways. delete</code></p>
+<p><code>beyondcorp. securityGateways. get</code></p>
+<p><code>beyondcorp. securityGateways. getIamPolicy</code></p>
+<p><code>beyondcorp. securityGateways. list</code></p>
+<p><code>beyondcorp. securityGateways. setIamPolicy</code></p>
+<p><code>beyondcorp. securityGateways. update</code></p>
+<p><code>beyondcorp. sgApplications. create</code></p>
+<p><code>beyondcorp. sgApplications. delete</code></p>
+<p><code>beyondcorp.sgApplications.get</code></p>
+<p><code>beyondcorp. sgApplications. getIamPolicy</code></p>
+<p><code>beyondcorp.sgApplications.list</code></p>
+<p><code>beyondcorp. sgApplications. setIamPolicy</code></p>
+<p><code>beyondcorp. sgApplications. update</code></p>
+<p><code>beyondcorp.subscriptions.*</code></p>
+<ul>
 <li><code>beyondcorp. subscriptions. create</code></li>
 <li><code>beyondcorp.subscriptions.get</code></li>
 <li><code>beyondcorp.subscriptions.list</code></li>
@@ -137,7 +152,10 @@ This page lists the IAM roles and permissions for Chrome Enterprise Premium. To 
 <p><code>beyondcorp. securityGateways. get</code></p>
 <p><code>beyondcorp. securityGateways. getIamPolicy</code></p>
 <p><code>beyondcorp. securityGateways. list</code></p>
+<p><code>beyondcorp. securityGateways. networkAccess</code></p>
+<p><code>beyondcorp. securityGateways. routeDiscovery</code></p>
 <p><code>beyondcorp. securityGateways. update</code></p>
+<p><code>beyondcorp. sgApplications. access</code></p>
 <p><code>beyondcorp. sgApplications. create</code></p>
 <p><code>beyondcorp. sgApplications. delete</code></p>
 <p><code>beyondcorp.sgApplications.get</code></p>
@@ -185,6 +203,9 @@ This page lists the IAM roles and permissions for Chrome Enterprise Premium. To 
 <p><code>beyondcorp. securityGateways. get</code></p>
 <p><code>beyondcorp. securityGateways. getIamPolicy</code></p>
 <p><code>beyondcorp. securityGateways. list</code></p>
+<p><code>beyondcorp. securityGateways. networkAccess</code></p>
+<p><code>beyondcorp. securityGateways. routeDiscovery</code></p>
+<p><code>beyondcorp. sgApplications. access</code></p>
 <p><code>beyondcorp.sgApplications.get</code></p>
 <p><code>beyondcorp. sgApplications. getIamPolicy</code></p>
 <p><code>beyondcorp.sgApplications.list</code></p>
@@ -198,13 +219,13 @@ This page lists the IAM roles and permissions for Chrome Enterprise Premium. To 
 <td>Cloud BeyondCorp SecurityGateway Service Discovery User <sup>Beta</sup>
 <p>( <code>roles/ beyondcorp.serviceDiscoveryUser</code> )</p>
 <p>Security Gateway Service Discovery User</p></td>
-<td></td>
+<td><p><code>beyondcorp. securityGateways. routeDiscovery</code></p></td>
 </tr>
 <tr class="odd">
 <td>Cloud BeyondCorp SecurityGateway Application resource User <sup>Beta</sup>
 <p>( <code>roles/ beyondcorp.sgApplicationUser</code> )</p>
 <p>Access SecurityGateway Application resource</p></td>
-<td></td>
+<td><p><code>beyondcorp. sgApplications. access</code></p></td>
 </tr>
 <tr class="even">
 <td>Cloud BeyondCorp Subscription Admin <sup>Beta</sup>
@@ -232,7 +253,7 @@ This page lists the IAM roles and permissions for Chrome Enterprise Premium. To 
 <td>Cloud BeyondCorp SecurityGateway Upstream Access <sup>Beta</sup>
 <p>( <code>roles/ beyondcorp.upstreamAccess</code> )</p>
 <p>Access Security Gateway upstreams</p></td>
-<td></td>
+<td><p><code>beyondcorp. securityGateways. networkAccess</code></p></td>
 </tr>
 </tbody>
 </table>

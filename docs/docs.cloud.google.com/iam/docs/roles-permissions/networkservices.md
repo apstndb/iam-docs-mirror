@@ -28,12 +28,21 @@ This page lists the IAM roles and permissions for Network Services. To search th
 <p>Admin role for networkservices</p></td>
 <td><p><code>networkservices.*</code></p>
 <ul>
+<li><code>networkservices. agentConnectivityTemplates. create</code></li>
+<li><code>networkservices. agentConnectivityTemplates. delete</code></li>
+<li><code>networkservices. agentConnectivityTemplates. get</code></li>
+<li><code>networkservices. agentConnectivityTemplates. list</code></li>
+<li><code>networkservices. agentConnectivityTemplates. update</code></li>
 <li><code>networkservices. agentGateways. create</code></li>
 <li><code>networkservices. agentGateways. delete</code></li>
 <li><code>networkservices. agentGateways. get</code></li>
 <li><code>networkservices. agentGateways. list</code></li>
 <li><code>networkservices. agentGateways. update</code></li>
 <li><code>networkservices. agentGateways. use</code></li>
+<li><code>networkservices.googleapis. com/agentGateways. createPolicyBinding</code></li>
+<li><code>networkservices.googleapis. com/agentGateways. deletePolicyBinding</code></li>
+<li><code>networkservices.googleapis. com/agentGateways. searchPolicyBindings</code></li>
+<li><code>networkservices.googleapis. com/agentGateways. updatePolicyBinding</code></li>
 <li><code>networkservices. authzExtensions. create</code></li>
 <li><code>networkservices. authzExtensions. delete</code></li>
 <li><code>networkservices. authzExtensions. get</code></li>
@@ -168,15 +177,20 @@ This page lists the IAM roles and permissions for Network Services. To search th
 <td>Network Services Editor
 <p>( <code>roles/ networkservices.editor</code> )</p>
 <p>Editor role for networkservices</p></td>
-<td><p><code>networkservices. agentGateways.*</code></p>
+<td><p><code>networkservices. agentConnectivityTemplates.*</code></p>
 <ul>
-<li><code>networkservices. agentGateways. create</code></li>
-<li><code>networkservices. agentGateways. delete</code></li>
-<li><code>networkservices. agentGateways. get</code></li>
-<li><code>networkservices. agentGateways. list</code></li>
-<li><code>networkservices. agentGateways. update</code></li>
-<li><code>networkservices. agentGateways. use</code></li>
+<li><code>networkservices. agentConnectivityTemplates. create</code></li>
+<li><code>networkservices. agentConnectivityTemplates. delete</code></li>
+<li><code>networkservices. agentConnectivityTemplates. get</code></li>
+<li><code>networkservices. agentConnectivityTemplates. list</code></li>
+<li><code>networkservices. agentConnectivityTemplates. update</code></li>
 </ul>
+<p><code>networkservices. agentGateways. create</code></p>
+<p><code>networkservices. agentGateways. delete</code></p>
+<p><code>networkservices. agentGateways. get</code></p>
+<p><code>networkservices. agentGateways. list</code></p>
+<p><code>networkservices. agentGateways. update</code></p>
+<p><code>networkservices. agentGateways. use</code></p>
 <p><code>networkservices. authzExtensions.*</code></p>
 <ul>
 <li><code>networkservices. authzExtensions. create</code></li>
@@ -212,6 +226,7 @@ This page lists the IAM roles and permissions for Network Services. To search th
 <li><code>networkservices. googleTagGatewayPolicies. list</code></li>
 <li><code>networkservices. googleTagGatewayPolicies. update</code></li>
 </ul>
+<p><code>networkservices.googleapis. com/agentGateways. searchPolicyBindings</code></p>
 <p><code>networkservices.grpcRoutes.*</code></p>
 <ul>
 <li><code>networkservices. grpcRoutes. create</code></li>
@@ -355,7 +370,9 @@ This page lists the IAM roles and permissions for Network Services. To search th
 <td>Network Services Viewer
 <p>( <code>roles/ networkservices.viewer</code> )</p>
 <p>Viewer role for networkservices</p></td>
-<td><p><code>networkservices. agentGateways. get</code></p>
+<td><p><code>networkservices. agentConnectivityTemplates. get</code></p>
+<p><code>networkservices. agentConnectivityTemplates. list</code></p>
+<p><code>networkservices. agentGateways. get</code></p>
 <p><code>networkservices. agentGateways. list</code></p>
 <p><code>networkservices. authzExtensions. get</code></p>
 <p><code>networkservices. authzExtensions. list</code></p>
@@ -369,6 +386,7 @@ This page lists the IAM roles and permissions for Network Services. To search th
 <p><code>networkservices. gateways. listTagBindings</code></p>
 <p><code>networkservices. googleTagGatewayPolicies. get</code></p>
 <p><code>networkservices. googleTagGatewayPolicies. list</code></p>
+<p><code>networkservices.googleapis. com/agentGateways. searchPolicyBindings</code></p>
 <p><code>networkservices.grpcRoutes.get</code></p>
 <p><code>networkservices. grpcRoutes. list</code></p>
 <p><code>networkservices. httpFilters. get</code></p>

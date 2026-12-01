@@ -973,15 +973,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <li>Project</li>
 </ul></td>
 <td><p><code>aiplatform.agents.create</code></p>
-<p><code>aiplatform.agents.delete</code></p>
-<p><code>aiplatform.agents.get</code></p>
 <p><code>aiplatform.agents.list</code></p>
-<p><code>aiplatform.agents.update</code></p>
-<p><code>aiplatform.tasks.create</code></p>
-<p><code>aiplatform.tasks.delete</code></p>
-<p><code>aiplatform.tasks.get</code></p>
-<p><code>aiplatform.tasks.list</code></p>
-<p><code>aiplatform.tasks.update</code></p>
 <p><code>apphub.applications.create</code></p>
 <p><code>apphub.applications.delete</code></p>
 <p><code>apphub.applications.get</code></p>

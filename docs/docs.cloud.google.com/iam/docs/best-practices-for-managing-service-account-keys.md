@@ -164,7 +164,7 @@ Avoid using expiry times for these scenarios:
 
 To limit the validity of service account keys, you can [configure an expiry time](https://docs.cloud.google.com/iam/docs/service-account-creds#key-expiry) for newly created keys in your project, folder, or organization. The expiry time does not apply to existing keys.
 
-Alternatively, you can [upload a service account key](https://docs.cloud.google.com/iam/docs/keys-upload) and specify a **Valid To** date in the X.509 certificate file. After the expiry date passes, the key can't be used for authentication. However, it stays associated with the service account until you delete it.
+Alternatively, you can [upload a service account key](https://docs.cloud.google.com/iam/docs/keys-upload) and specify a **Valid To** date in the X.509 certificate file. After the expiry date passes, authentication with the expired key will gradually fail until it's blocked completely. This process might take several days. Expired keys stay associated with the service account until you delete them.
 
 ### Use organization policy constraints to automatically disable leaked keys
 

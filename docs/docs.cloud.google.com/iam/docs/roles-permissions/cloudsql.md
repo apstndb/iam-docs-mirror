@@ -78,6 +78,9 @@ This page lists the IAM roles and permissions for Cloud SQL. To search through a
 <li><code>cloudsql. blueGreenDeployments. get</code></li>
 <li><code>cloudsql. blueGreenDeployments. list</code></li>
 <li><code>cloudsql. blueGreenDeployments. switchover</code></li>
+<li><code>cloudsql. customerManagedCertificates. delete</code></li>
+<li><code>cloudsql. customerManagedCertificates. list</code></li>
+<li><code>cloudsql. customerManagedCertificates. update</code></li>
 <li><code>cloudsql.databases.create</code></li>
 <li><code>cloudsql.databases.delete</code></li>
 <li><code>cloudsql.databases.get</code></li>
@@ -97,6 +100,7 @@ This page lists the IAM roles and permissions for Cloud SQL. To search through a
 <li><code>cloudsql. instances. deleteTagBinding</code></li>
 <li><code>cloudsql. instances. demoteMaster</code></li>
 <li><code>cloudsql.instances.executeSql</code></li>
+<li><code>cloudsql. instances. executeSqlReadOnly</code></li>
 <li><code>cloudsql.instances.export</code></li>
 <li><code>cloudsql.instances.failover</code></li>
 <li><code>cloudsql.instances.get</code></li>
@@ -310,6 +314,8 @@ This page lists the IAM roles and permissions for Cloud SQL. To search through a
 <p><code>cloudsql. blueGreenDeployments. create</code></p>
 <p><code>cloudsql. blueGreenDeployments. get</code></p>
 <p><code>cloudsql. blueGreenDeployments. list</code></p>
+<p><code>cloudsql. customerManagedCertificates. list</code></p>
+<p><code>cloudsql. customerManagedCertificates. update</code></p>
 <p><code>cloudsql.databases.create</code></p>
 <p><code>cloudsql.databases.get</code></p>
 <p><code>cloudsql.databases.list</code></p>
@@ -477,6 +483,7 @@ This page lists the IAM roles and permissions for Cloud SQL. To search through a
 <p>( <code>roles/ cloudsql.instanceUser</code> )</p>
 <p>Role allowing access to a Cloud SQL instance</p></td>
 <td><p><code>cloudsql.instances.executeSql</code></p>
+<p><code>cloudsql. instances. executeSqlReadOnly</code></p>
 <p><code>cloudsql.instances.get</code></p>
 <p><code>cloudsql.instances.login</code></p></td>
 </tr>
@@ -494,6 +501,7 @@ This page lists the IAM roles and permissions for Cloud SQL. To search through a
 <p><code>cloudsql.backupRuns.list</code></p>
 <p><code>cloudsql. blueGreenDeployments. get</code></p>
 <p><code>cloudsql. blueGreenDeployments. list</code></p>
+<p><code>cloudsql. customerManagedCertificates. list</code></p>
 <p><code>cloudsql.databases.get</code></p>
 <p><code>cloudsql.databases.list</code></p>
 <p><code>cloudsql.instances.get</code></p>

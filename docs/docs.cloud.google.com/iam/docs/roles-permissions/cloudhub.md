@@ -29,6 +29,8 @@ This page lists the IAM roles and permissions for Cloud Hub. To search through a
 <td><p><code>apphub.applications.get</code></p>
 <p><code>apphub. applications. getIamPolicy</code></p>
 <p><code>apphub.applications.list</code></p>
+<p><code>apphub. applications. listEffectiveTags</code></p>
+<p><code>apphub. applications. listTagBindings</code></p>
 <p><code>apphub.boundaries.get</code></p>
 <p><code>apphub.discoveredServices.get</code></p>
 <p><code>apphub.discoveredServices.list</code></p>

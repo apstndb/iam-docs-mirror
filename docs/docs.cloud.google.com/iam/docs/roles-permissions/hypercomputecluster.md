@@ -101,6 +101,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>compute.disks.setLabels</code></p>
 <p><code>compute.disks.update</code></p>
 <p><code>compute.disks.use</code></p>
+<p><code>compute.disks.useReadOnly</code></p>
 <p><code>compute. firewallPolicies. cloneRules</code></p>
 <p><code>compute. firewallPolicies. create</code></p>
 <p><code>compute. firewallPolicies. delete</code></p>

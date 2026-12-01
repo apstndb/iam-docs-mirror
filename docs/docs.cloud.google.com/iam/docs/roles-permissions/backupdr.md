@@ -133,6 +133,8 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <li><code>backupdr.bvbackups.update</code></li>
 <li><code>backupdr. bvbackups. useReadOnlyForAlloydbCluster</code></li>
 <li><code>backupdr. bvbackups. useReadOnlyForCloudSqlInstance</code></li>
+<li><code>backupdr. bvbackups. useReadOnlyForComputeDisk</code></li>
+<li><code>backupdr. bvbackups. useReadOnlyForComputeInstance</code></li>
 <li><code>backupdr. bvbackups. useReadOnlyForFilestoreInstance</code></li>
 <li><code>backupdr. bvbackups. useReadOnlyForNetappVolumes</code></li>
 </ul>
@@ -149,6 +151,8 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <li><code>backupdr.bvdataSources.update</code></li>
 <li><code>backupdr. bvdataSources. useReadOnlyForAlloydbCluster</code></li>
 <li><code>backupdr. bvdataSources. useReadOnlyForCloudSqlInstance</code></li>
+<li><code>backupdr. bvdataSources. useReadOnlyForComputeDisk</code></li>
+<li><code>backupdr. bvdataSources. useReadOnlyForComputeInstance</code></li>
 </ul>
 <p><code>backupdr. compute. restoreFromBackupVault</code></p>
 <p><code>backupdr. dataSourceReferences.*</code></p>
@@ -223,6 +227,65 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <li><code>backupdr.operations.delete</code></li>
 <li><code>backupdr.operations.get</code></li>
 <li><code>backupdr.operations.list</code></li>
+</ul>
+<p><code>backupdr. restoreTargets. useForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplateExecutions.*</code></p>
+<ul>
+<li><code>backupdr. restoreTemplateExecutions. getForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. getForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplateExecutions. getForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. list</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForComputeInstance</code></li>
+</ul>
+<p><code>backupdr.restoreTemplates.*</code></p>
+<ul>
+<li><code>backupdr. restoreTemplates. createForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. createForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. createForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplates. deleteForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. deleteForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. deleteForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplates. getForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. getForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. getForComputeInstance</code></li>
+<li><code>backupdr.restoreTemplates.list</code></li>
+<li><code>backupdr. restoreTemplates. runForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. runForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. runForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplates. runWithCleanupForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. runWithCleanupForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. runWithCleanupForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplates. updateForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. updateForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. updateForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplates. useForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. useForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. useForComputeInstance</code></li>
+</ul>
+<p><code>backupdr. restoreVerificationPlanAssociations.*</code></p>
+<ul>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. list</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForComputeInstance</code></li>
+</ul>
+<p><code>backupdr. restoreVerificationPlans.*</code></p>
+<ul>
+<li><code>backupdr. restoreVerificationPlans. create</code></li>
+<li><code>backupdr. restoreVerificationPlans. delete</code></li>
+<li><code>backupdr. restoreVerificationPlans. get</code></li>
+<li><code>backupdr. restoreVerificationPlans. list</code></li>
 </ul>
 <p><code>backupdr. serviceConfig. initialize</code></p>
 <p><code>backupdr.trial.*</code></p>
@@ -348,6 +411,8 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <li><code>backupdr.bvbackups.update</code></li>
 <li><code>backupdr. bvbackups. useReadOnlyForAlloydbCluster</code></li>
 <li><code>backupdr. bvbackups. useReadOnlyForCloudSqlInstance</code></li>
+<li><code>backupdr. bvbackups. useReadOnlyForComputeDisk</code></li>
+<li><code>backupdr. bvbackups. useReadOnlyForComputeInstance</code></li>
 <li><code>backupdr. bvbackups. useReadOnlyForFilestoreInstance</code></li>
 <li><code>backupdr. bvbackups. useReadOnlyForNetappVolumes</code></li>
 </ul>
@@ -364,6 +429,8 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <li><code>backupdr.bvdataSources.update</code></li>
 <li><code>backupdr. bvdataSources. useReadOnlyForAlloydbCluster</code></li>
 <li><code>backupdr. bvdataSources. useReadOnlyForCloudSqlInstance</code></li>
+<li><code>backupdr. bvdataSources. useReadOnlyForComputeDisk</code></li>
+<li><code>backupdr. bvdataSources. useReadOnlyForComputeInstance</code></li>
 </ul>
 <p><code>backupdr. compute. restoreFromBackupVault</code></p>
 <p><code>backupdr. dataSourceReferences.*</code></p>
@@ -431,6 +498,65 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <li><code>backupdr.operations.delete</code></li>
 <li><code>backupdr.operations.get</code></li>
 <li><code>backupdr.operations.list</code></li>
+</ul>
+<p><code>backupdr. restoreTargets. useForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplateExecutions.*</code></p>
+<ul>
+<li><code>backupdr. restoreTemplateExecutions. getForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. getForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplateExecutions. getForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. list</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForComputeInstance</code></li>
+</ul>
+<p><code>backupdr.restoreTemplates.*</code></p>
+<ul>
+<li><code>backupdr. restoreTemplates. createForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. createForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. createForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplates. deleteForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. deleteForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. deleteForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplates. getForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. getForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. getForComputeInstance</code></li>
+<li><code>backupdr.restoreTemplates.list</code></li>
+<li><code>backupdr. restoreTemplates. runForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. runForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. runForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplates. runWithCleanupForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. runWithCleanupForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. runWithCleanupForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplates. updateForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. updateForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. updateForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplates. useForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplates. useForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplates. useForComputeInstance</code></li>
+</ul>
+<p><code>backupdr. restoreVerificationPlanAssociations.*</code></p>
+<ul>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. list</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForComputeInstance</code></li>
+</ul>
+<p><code>backupdr. restoreVerificationPlans.*</code></p>
+<ul>
+<li><code>backupdr. restoreVerificationPlans. create</code></li>
+<li><code>backupdr. restoreVerificationPlans. delete</code></li>
+<li><code>backupdr. restoreVerificationPlans. get</code></li>
+<li><code>backupdr. restoreVerificationPlans. list</code></li>
 </ul>
 <p><code>backupdr. serviceConfig. initialize</code></p>
 <p><code>backupdr.trial.*</code></p>
@@ -519,6 +645,20 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <p><code>backupdr. managementServers. viewWorkflows</code></p>
 <p><code>backupdr.operations.get</code></p>
 <p><code>backupdr.operations.list</code></p>
+<p><code>backupdr. restoreTemplateExecutions. getForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplateExecutions. getForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplateExecutions. getForComputeInstance</code></p>
+<p><code>backupdr. restoreTemplateExecutions. list</code></p>
+<p><code>backupdr. restoreTemplates. getForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. getForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. getForComputeInstance</code></p>
+<p><code>backupdr.restoreTemplates.list</code></p>
+<p><code>backupdr. restoreVerificationPlanAssociations. getForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreVerificationPlanAssociations. getForComputeDisk</code></p>
+<p><code>backupdr. restoreVerificationPlanAssociations. getForComputeInstance</code></p>
+<p><code>backupdr. restoreVerificationPlanAssociations. list</code></p>
+<p><code>backupdr. restoreVerificationPlans. get</code></p>
+<p><code>backupdr. restoreVerificationPlans. list</code></p>
 <p><code>backupdr.trial.get</code></p>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
@@ -697,10 +837,14 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <p><code>backupdr.bvbackups.restore</code></p>
 <p><code>backupdr.bvbackups.update</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForCloudSqlInstance</code></p>
+<p><code>backupdr. bvbackups. useReadOnlyForComputeDisk</code></p>
+<p><code>backupdr. bvbackups. useReadOnlyForComputeInstance</code></p>
 <p><code>backupdr.bvdataSources.get</code></p>
 <p><code>backupdr.bvdataSources.list</code></p>
 <p><code>backupdr.bvdataSources.update</code></p>
 <p><code>backupdr. bvdataSources. useReadOnlyForCloudSqlInstance</code></p>
+<p><code>backupdr. bvdataSources. useReadOnlyForComputeDisk</code></p>
+<p><code>backupdr. bvdataSources. useReadOnlyForComputeInstance</code></p>
 <p><code>backupdr. compute. restoreFromBackupVault</code></p>
 <p><code>backupdr.locations.*</code></p>
 <ul>
@@ -912,12 +1056,16 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <p><code>backupdr.bvbackups.restore</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForAlloydbCluster</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForCloudSqlInstance</code></p>
+<p><code>backupdr. bvbackups. useReadOnlyForComputeDisk</code></p>
+<p><code>backupdr. bvbackups. useReadOnlyForComputeInstance</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForFilestoreInstance</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForNetappVolumes</code></p>
 <p><code>backupdr.bvdataSources.get</code></p>
 <p><code>backupdr.bvdataSources.list</code></p>
 <p><code>backupdr. bvdataSources. useReadOnlyForAlloydbCluster</code></p>
 <p><code>backupdr. bvdataSources. useReadOnlyForCloudSqlInstance</code></p>
+<p><code>backupdr. bvdataSources. useReadOnlyForComputeDisk</code></p>
+<p><code>backupdr. bvdataSources. useReadOnlyForComputeInstance</code></p>
 <p><code>backupdr. compute. restoreFromBackupVault</code></p>
 <p><code>backupdr. dataSourceReferences.*</code></p>
 <ul>
@@ -962,6 +1110,59 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <p><code>backupdr. managementServers. viewWorkflows</code></p>
 <p><code>backupdr.operations.get</code></p>
 <p><code>backupdr.operations.list</code></p>
+<p><code>backupdr. restoreTargets. useForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplateExecutions.*</code></p>
+<ul>
+<li><code>backupdr. restoreTemplateExecutions. getForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. getForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplateExecutions. getForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. list</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForComputeInstance</code></li>
+</ul>
+<p><code>backupdr. restoreTemplates. createForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. createForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. createForComputeInstance</code></p>
+<p><code>backupdr. restoreTemplates. deleteForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. deleteForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. deleteForComputeInstance</code></p>
+<p><code>backupdr. restoreTemplates. getForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. getForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. getForComputeInstance</code></p>
+<p><code>backupdr.restoreTemplates.list</code></p>
+<p><code>backupdr. restoreTemplates. runForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. runForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. runForComputeInstance</code></p>
+<p><code>backupdr. restoreTemplates. updateForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. updateForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. updateForComputeInstance</code></p>
+<p><code>backupdr. restoreTemplates. useForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. useForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. useForComputeInstance</code></p>
+<p><code>backupdr. restoreVerificationPlanAssociations.*</code></p>
+<ul>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. list</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForComputeInstance</code></li>
+</ul>
+<p><code>backupdr. restoreVerificationPlans.*</code></p>
+<ul>
+<li><code>backupdr. restoreVerificationPlans. create</code></li>
+<li><code>backupdr. restoreVerificationPlans. delete</code></li>
+<li><code>backupdr. restoreVerificationPlans. get</code></li>
+<li><code>backupdr. restoreVerificationPlans. list</code></li>
+</ul>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
 </tr>
@@ -1077,12 +1278,16 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <p><code>backupdr.bvbackups.restore</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForAlloydbCluster</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForCloudSqlInstance</code></p>
+<p><code>backupdr. bvbackups. useReadOnlyForComputeDisk</code></p>
+<p><code>backupdr. bvbackups. useReadOnlyForComputeInstance</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForFilestoreInstance</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForNetappVolumes</code></p>
 <p><code>backupdr.bvdataSources.get</code></p>
 <p><code>backupdr.bvdataSources.list</code></p>
 <p><code>backupdr. bvdataSources. useReadOnlyForAlloydbCluster</code></p>
 <p><code>backupdr. bvdataSources. useReadOnlyForCloudSqlInstance</code></p>
+<p><code>backupdr. bvdataSources. useReadOnlyForComputeDisk</code></p>
+<p><code>backupdr. bvdataSources. useReadOnlyForComputeInstance</code></p>
 <p><code>backupdr. compute. restoreFromBackupVault</code></p>
 <p><code>backupdr. dataSourceReferences.*</code></p>
 <ul>
@@ -1136,6 +1341,59 @@ This page lists the IAM roles and permissions for Backup and Disaster Recovery. 
 <p><code>backupdr. managementServers. viewWorkflows</code></p>
 <p><code>backupdr.operations.get</code></p>
 <p><code>backupdr.operations.list</code></p>
+<p><code>backupdr. restoreTargets. useForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplateExecutions.*</code></p>
+<ul>
+<li><code>backupdr. restoreTemplateExecutions. getForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. getForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplateExecutions. getForComputeInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. list</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForComputeDisk</code></li>
+<li><code>backupdr. restoreTemplateExecutions. triggerRestoreCleanupForComputeInstance</code></li>
+</ul>
+<p><code>backupdr. restoreTemplates. createForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. createForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. createForComputeInstance</code></p>
+<p><code>backupdr. restoreTemplates. deleteForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. deleteForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. deleteForComputeInstance</code></p>
+<p><code>backupdr. restoreTemplates. getForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. getForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. getForComputeInstance</code></p>
+<p><code>backupdr.restoreTemplates.list</code></p>
+<p><code>backupdr. restoreTemplates. runForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. runForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. runForComputeInstance</code></p>
+<p><code>backupdr. restoreTemplates. updateForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. updateForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. updateForComputeInstance</code></p>
+<p><code>backupdr. restoreTemplates. useForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. useForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. useForComputeInstance</code></p>
+<p><code>backupdr. restoreVerificationPlanAssociations.*</code></p>
+<ul>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. createForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. deleteForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. getForComputeInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. list</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForCloudSqlInstance</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForComputeDisk</code></li>
+<li><code>backupdr. restoreVerificationPlanAssociations. triggerRestoreVerificationForComputeInstance</code></li>
+</ul>
+<p><code>backupdr. restoreVerificationPlans.*</code></p>
+<ul>
+<li><code>backupdr. restoreVerificationPlans. create</code></li>
+<li><code>backupdr. restoreVerificationPlans. delete</code></li>
+<li><code>backupdr. restoreVerificationPlans. get</code></li>
+<li><code>backupdr. restoreVerificationPlans. list</code></li>
+</ul>
 <p><code>backupdr.trial.get</code></p>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
@@ -1176,8 +1434,13 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>backupdr.bvbackups.get</code></p>
 <p><code>backupdr.bvbackups.list</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForCloudSqlInstance</code></p>
+<p><code>backupdr. bvbackups. useReadOnlyForComputeDisk</code></p>
+<p><code>backupdr. bvbackups. useReadOnlyForComputeInstance</code></p>
 <p><code>backupdr.bvdataSources.get</code></p>
 <p><code>backupdr.operations.get</code></p>
+<p><code>backupdr. restoreTemplates. runWithCleanupForCloudSqlInstance</code></p>
+<p><code>backupdr. restoreTemplates. runWithCleanupForComputeDisk</code></p>
+<p><code>backupdr. restoreTemplates. runWithCleanupForComputeInstance</code></p>
 <p><code>cloudsql. instances. createBackupDrBackup</code></p>
 <p><code>cloudsql.instances.get</code></p>
 <p><code>compute.addresses.list</code></p>

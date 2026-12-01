@@ -34,6 +34,7 @@ This page lists the IAM roles and permissions for Device Streaming API. To searc
 <li><code>devicestreaming. deviceSessions. get</code></li>
 <li><code>devicestreaming. deviceSessions. list</code></li>
 <li><code>devicestreaming. deviceSessions. update</code></li>
+<li><code>devicestreaming. deviceSessions. use</code></li>
 </ul>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>

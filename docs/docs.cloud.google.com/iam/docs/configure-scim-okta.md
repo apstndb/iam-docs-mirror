@@ -112,7 +112,16 @@ When you provision groups in your IdP, make sure that each group's display name,
 
 ## Configure SCIM in Okta
 
-To configure SCIM in Okta, in your existing Okta application, do the following:
+> **Important:** Okta SCIM synchronization works only with the **Google Cloud Workforce Identity Federation** app integration from the Okta Integration Network (OIN) App Catalog. Custom Okta app integrations created with the App Integration Wizard aren't supported.
+>
+> If you already use a custom Okta app integration for user sign-in, install the **Google Cloud Workforce Identity Federation** OIN app and choose one of the following approaches:
+>
+> - **Use the OIN app only for SCIM synchronization:** Keep your existing custom app for authentication, and use the new OIN app exclusively for SCIM provisioning.
+> - **Use the OIN app for both sign-in and SCIM synchronization:** Update your workforce identity pool provider in Google Cloud with the OIN app's OIDC client credentials (client ID and client secret) or SAML metadata.
+>
+> If SCIM provisioning is enabled on your custom app, disable it before you enable the OIN app to prevent duplicate provisioning to the same SCIM tenant.
+
+To configure SCIM in Okta using the **Google Cloud Workforce Identity Federation** OIN app integration, do the following:
 
 1.  Sign in to the Okta Admin Console.
 
@@ -122,7 +131,7 @@ To configure SCIM in Okta, in your existing Okta application, do the following:
 
     - If you want to select an existing application, do the following:
 
-      1.  Click the name of the application you created using the Google Cloud Workforce Identity Federation template.
+      1.  Click the name of your **Google Cloud Workforce Identity Federation** OIN app integration.
 
       2.  In the **General** tab, do the following:
 
@@ -153,49 +162,20 @@ To configure SCIM in Okta, in your existing Okta application, do the following:
 
     2.  In the **To App** pane, click **Edit** .
 
-        1.  Select **Create Users** , **Update User Attributes** , and **Deactivate users** .
-        2.  Click **Save** .
+        1.  Select **Create Users** , **Update User Attributes** , and **Deactivate Users** .
+        2.  To prevent Okta from sending passwords in SCIM API requests, under **Create Users** , clear the **Set password when creating new users** checkbox.
+        3.  Click **Save** .
 
 ## Update the provider to enable SCIM
 
-To enable SCIM for a provider, set the `--scim-usage` flag based on your product target:
+To enable SCIM for a provider, set the `--scim-usage` flag to one of the following modes. We recommend that you use `enabled-for-users-groups` :
 
-- [**Enabled for groups ( `enabled-for-groups` )**](https://docs.cloud.google.com/iam/docs/configure-scim-okta#enable-scim-groups) : Used for Gemini Enterprise. Uses SCIM-synced groups for IAM authorization and policy evaluation. User attributes continue to be sourced from IdP login tokens.
-- [**Enabled for users and groups ( `enabled-for-users-groups` )**](https://docs.cloud.google.com/iam/docs/configure-scim-okta#enable-scim-users-groups) : Used for Gemini Enterprise and Looker. Uses SCIM-synced user and group data as the source of claims for IAM authorization in web sign-in and OAuth sign-in workflows.
+- [**Enabled for users and groups ( `enabled-for-users-groups` ) (recommended)**](https://docs.cloud.google.com/iam/docs/configure-scim-okta#enable-scim-users-groups) : Used for Gemini Enterprise and Looker. Uses SCIM-synced user and group data as the source of claims for IAM authorization in web sign-in and OAuth sign-in workflows. This flag is required to use [extended session length](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation) with SCIM.
+- [**Enabled for groups ( `enabled-for-groups` ) (not recommended)**](https://docs.cloud.google.com/iam/docs/configure-scim-okta#enable-scim-groups) : Used for Gemini Enterprise. Uses SCIM-synced groups for IAM authorization and policy evaluation. Google Cloud continues to source user attributes from IdP tokens. This flag doesn't support [extended session length](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation) .
 
-### Enable SCIM for groups (Gemini Enterprise)
+### Enable SCIM for users and groups (recommended)
 
-#### OIDC
-
-```
-      gcloud iam workforce-pools providers update-oidc PROVIDER_ID \
-          --workforce-pool=WORKFORCE_POOL_ID \
-          --location=global \
-          --scim-usage=enabled-for-groups
-    
-```
-
-Replace the following:
-
-- `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce pool
-
-#### SAML
-
-```
-      gcloud iam workforce-pools providers update-saml PROVIDER_ID \
-          --workforce-pool=WORKFORCE_POOL_ID \
-          --location=global \
-          --scim-usage=enabled-for-groups
-    
-```
-
-Replace the following:
-
-- `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce pool
-
-### Enable SCIM for users and groups (Gemini Enterprise and Looker)
+This mode applies to Gemini Enterprise and Looker.
 
 #### OIDC
 
@@ -219,6 +199,40 @@ Replace the following:
           --workforce-pool=WORKFORCE_POOL_ID \
           --location=global \
           --scim-usage=enabled-for-users-groups
+    
+```
+
+Replace the following:
+
+- `PROVIDER_ID` : the ID of the workforce identity pool provider
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
+
+### Enable SCIM for groups only (not recommended)
+
+This mode applies only to Gemini Enterprise. We recommend that you [enable SCIM for users and groups](https://docs.cloud.google.com/iam/docs/configure-scim-okta#enable-scim-users-groups) instead.
+
+#### OIDC
+
+```
+      gcloud iam workforce-pools providers update-oidc PROVIDER_ID \
+          --workforce-pool=WORKFORCE_POOL_ID \
+          --location=global \
+          --scim-usage=enabled-for-groups
+    
+```
+
+Replace the following:
+
+- `PROVIDER_ID` : the ID of the workforce identity pool provider
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
+
+#### SAML
+
+```
+      gcloud iam workforce-pools providers update-saml PROVIDER_ID \
+          --workforce-pool=WORKFORCE_POOL_ID \
+          --location=global \
+          --scim-usage=enabled-for-groups
     
 ```
 

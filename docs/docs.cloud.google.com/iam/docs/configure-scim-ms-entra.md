@@ -155,44 +155,14 @@ To configure SCIM in Microsoft Entra ID, do the following:
 
 ## Update the provider to enable SCIM
 
-To enable SCIM for a provider, set the `--scim-usage` flag based on your product target:
+To enable SCIM for a provider, set the `--scim-usage` flag to one of the following modes. We recommend that you use `enabled-for-users-groups` :
 
-- [**Enabled for groups ( `enabled-for-groups` )**](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra#enable-scim-groups) : Used for Gemini Enterprise. Uses SCIM-synced groups for IAM authorization and policy evaluation. User attributes continue to be sourced from IdP login tokens.
-- [**Enabled for users and groups ( `enabled-for-users-groups` )**](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra#enable-scim-users-groups) : Used for Gemini Enterprise and Looker. Uses SCIM-synced user and group data as the source of claims for IAM authorization in web sign-in and OAuth sign-in workflows.
+- [**Enabled for users and groups ( `enabled-for-users-groups` ) (recommended)**](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra#enable-scim-users-groups) : Used for Gemini Enterprise and Looker. Uses SCIM-synced user and group data as the source of claims for IAM authorization in web sign-in and OAuth sign-in workflows. This flag is required to use [extended session length](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation) with SCIM.
+- [**Enabled for groups ( `enabled-for-groups` ) (not recommended)**](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra#enable-scim-groups) : Used for Gemini Enterprise. Uses SCIM-synced groups for IAM authorization and policy evaluation. Google Cloud continues to source user attributes from IdP tokens. This flag doesn't support [extended session length](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation) .
 
-### Enable SCIM for groups (Gemini Enterprise)
+### Enable SCIM for users and groups (recommended)
 
-#### OIDC
-
-```
-      gcloud iam workforce-pools providers update-oidc PROVIDER_ID \
-          --workforce-pool=WORKFORCE_POOL_ID \
-          --location=global \
-          --scim-usage=enabled-for-groups
-    
-```
-
-Replace the following:
-
-- `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce pool
-
-#### SAML
-
-```
-      gcloud iam workforce-pools providers update-saml PROVIDER_ID \
-          --workforce-pool=WORKFORCE_POOL_ID \
-          --location=global \
-          --scim-usage=enabled-for-groups
-    
-```
-
-Replace the following:
-
-- `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce pool
-
-### Enable SCIM for users and groups (Gemini Enterprise and Looker)
+This mode applies to Gemini Enterprise and Looker.
 
 #### OIDC
 
@@ -216,6 +186,40 @@ Replace the following:
           --workforce-pool=WORKFORCE_POOL_ID \
           --location=global \
           --scim-usage=enabled-for-users-groups
+    
+```
+
+Replace the following:
+
+- `PROVIDER_ID` : the ID of the workforce identity pool provider
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
+
+### Enable SCIM for groups only (not recommended)
+
+This mode applies only to Gemini Enterprise. We recommend that you [enable SCIM for users and groups](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra#enable-scim-users-groups) instead.
+
+#### OIDC
+
+```
+      gcloud iam workforce-pools providers update-oidc PROVIDER_ID \
+          --workforce-pool=WORKFORCE_POOL_ID \
+          --location=global \
+          --scim-usage=enabled-for-groups
+    
+```
+
+Replace the following:
+
+- `PROVIDER_ID` : the ID of the workforce identity pool provider
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
+
+#### SAML
+
+```
+      gcloud iam workforce-pools providers update-saml PROVIDER_ID \
+          --workforce-pool=WORKFORCE_POOL_ID \
+          --location=global \
+          --scim-usage=enabled-for-groups
     
 ```
 

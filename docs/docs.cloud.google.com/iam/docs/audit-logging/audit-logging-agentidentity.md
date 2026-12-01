@@ -34,10 +34,10 @@ Each IAM permission has a `type` property, whose value is an enum that can be on
 
 API methods in the following list that are marked with (LRO) are long-running operations (LROs). These methods usually generate two audit log entries: one when the operation starts and another when it ends. For more information see [Audit logs for long-running operations](https://docs.cloud.google.com/logging/docs/audit/understanding-audit-logs#lro) .
 
-| Permission type | Methods                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `ADMIN_READ`    | `google.cloud.agentidentity.v1.AuthProviderService.GetAccessSummary` `google.cloud.agentidentity.v1.AuthProviderService.GetAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.GetAuthorization` `google.cloud.agentidentity.v1.AuthProviderService.ListAccessSummaries` `google.cloud.agentidentity.v1.AuthProviderService.ListAuthProviders` `google.cloud.agentidentity.v1.AuthProviderService.ListAuthorizations` `google.cloud.agentidentity.v1.AuthProviderService.QueryAuthProviders` `google.cloud.agentidentity.v1.AuthProviderService.QueryWorkloads` `google.cloud.agentidentity.v1alpha.AuthProviderService.GetAccessSummary` `google.cloud.agentidentity.v1alpha.AuthProviderService.GetAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.GetAuthorization` `google.cloud.agentidentity.v1alpha.AuthProviderService.ListAccessSummaries` `google.cloud.agentidentity.v1alpha.AuthProviderService.ListAuthProviders` `google.cloud.agentidentity.v1alpha.AuthProviderService.ListAuthorizations` `google.cloud.agentidentity.v1alpha.AuthProviderService.QueryAuthProviders` `google.cloud.agentidentity.v1alpha.AuthProviderService.QueryWorkloads` `google.cloud.agentidentity.v1beta.AuthProviderService.GetAccessSummary` `google.cloud.agentidentity.v1beta.AuthProviderService.GetAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.GetAuthorization` `google.cloud.agentidentity.v1beta.AuthProviderService.ListAccessSummaries` `google.cloud.agentidentity.v1beta.AuthProviderService.ListAuthProviders` `google.cloud.agentidentity.v1beta.AuthProviderService.ListAuthorizations` `google.cloud.agentidentity.v1beta.AuthProviderService.QueryAuthProviders` `google.cloud.agentidentity.v1beta.AuthProviderService.QueryWorkloads` `GetIamPolicy` |
-| `ADMIN_WRITE`   | `google.cloud.agentidentity.v1.AuthProviderService.CreateAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.DeleteAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.DisableAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.EnableAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.RevokeAuthorization` `google.cloud.agentidentity.v1.AuthProviderService.UndeleteAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.UpdateAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.CreateAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.DeleteAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.DisableAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.EnableAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.RevokeAuthorization` `google.cloud.agentidentity.v1alpha.AuthProviderService.UndeleteAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.UpdateAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.CreateAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.DeleteAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.DisableAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.EnableAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.RevokeAuthorization` `google.cloud.agentidentity.v1beta.AuthProviderService.UndeleteAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.UpdateAuthProvider` `SetIamPolicy`                                                                                                                                                                                  |
+| Permission type | Methods                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+|-----------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ADMIN_READ`    | `google.cloud.agentidentity.v1.AuthProviderService.GetAccessSummary` `google.cloud.agentidentity.v1.AuthProviderService.GetAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.GetAuthorization` `google.cloud.agentidentity.v1.AuthProviderService.ListAccessSummaries` `google.cloud.agentidentity.v1.AuthProviderService.ListAuthProviders` `google.cloud.agentidentity.v1.AuthProviderService.ListAuthorizations` `google.cloud.agentidentity.v1.AuthProviderService.QueryAuthProviders` `google.cloud.agentidentity.v1.AuthProviderService.QueryWorkloads` `google.cloud.agentidentity.v1alpha.AuthProviderService.GetAccessSummary` `google.cloud.agentidentity.v1alpha.AuthProviderService.GetAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.GetAuthorization` `google.cloud.agentidentity.v1alpha.AuthProviderService.ListAccessSummaries` `google.cloud.agentidentity.v1alpha.AuthProviderService.ListAuthProviders` `google.cloud.agentidentity.v1alpha.AuthProviderService.ListAuthorizations` `google.cloud.agentidentity.v1alpha.AuthProviderService.QueryAuthProviders` `google.cloud.agentidentity.v1alpha.AuthProviderService.QueryWorkloads` `google.cloud.agentidentity.v1beta.AuthProviderService.GetAccessSummary` `google.cloud.agentidentity.v1beta.AuthProviderService.GetAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.GetAuthorization` `google.cloud.agentidentity.v1beta.AuthProviderService.ListAccessSummaries` `google.cloud.agentidentity.v1beta.AuthProviderService.ListAuthProviders` `google.cloud.agentidentity.v1beta.AuthProviderService.ListAuthorizations` `google.cloud.agentidentity.v1beta.AuthProviderService.QueryAuthProviders` `google.cloud.agentidentity.v1beta.AuthProviderService.QueryWorkloads` `GetIamPolicy`                                                                                                                                                                                                                                                                                     |
+| `ADMIN_WRITE`   | `google.cloud.agentidentity.v1.AuthProviderService.CreateAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.DeleteAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.DeleteAuthorization` `google.cloud.agentidentity.v1.AuthProviderService.DisableAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.EnableAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.ResolveAuthorization` `google.cloud.agentidentity.v1.AuthProviderService.RevokeAuthorization` `google.cloud.agentidentity.v1.AuthProviderService.UndeleteAuthProvider` `google.cloud.agentidentity.v1.AuthProviderService.UpdateAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.CreateAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.DeleteAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.DeleteAuthorization` `google.cloud.agentidentity.v1alpha.AuthProviderService.DisableAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.EnableAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.ResolveAuthorization` `google.cloud.agentidentity.v1alpha.AuthProviderService.RevokeAuthorization` `google.cloud.agentidentity.v1alpha.AuthProviderService.UndeleteAuthProvider` `google.cloud.agentidentity.v1alpha.AuthProviderService.UpdateAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.CreateAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.DeleteAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.DeleteAuthorization` `google.cloud.agentidentity.v1beta.AuthProviderService.DisableAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.EnableAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.ResolveAuthorization` `google.cloud.agentidentity.v1beta.AuthProviderService.RevokeAuthorization` `google.cloud.agentidentity.v1beta.AuthProviderService.UndeleteAuthProvider` `google.cloud.agentidentity.v1beta.AuthProviderService.UpdateAuthProvider` `SetIamPolicy` |
 
 ## API interface audit logs
 
@@ -64,6 +64,15 @@ The following audit logs are associated with methods belonging to `google.cloud.
   - `agentidentity.authProviders.delete - ADMIN_WRITE`
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1.AuthProviderService.DeleteAuthProvider"`  
+
+#### `DeleteAuthorization`
+
+- **Method** : `google.cloud.agentidentity.v1.AuthProviderService.DeleteAuthorization`  
+- **Audit log type** : [Admin activity](https://docs.cloud.google.com/logging/docs/audit#admin-activity)  
+- **Permissions** :
+  - `agentidentity.authorizations.delete - ADMIN_WRITE`
+- **Method is a long-running or streaming operation** : No.  
+- **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1.AuthProviderService.DeleteAuthorization"`  
 
 #### `DisableAuthProvider`
 
@@ -155,6 +164,15 @@ The following audit logs are associated with methods belonging to `google.cloud.
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1.AuthProviderService.QueryWorkloads"`  
 
+#### `ResolveAuthorization`
+
+- **Method** : `google.cloud.agentidentity.v1.AuthProviderService.ResolveAuthorization`  
+- **Audit log type** : [Admin activity](https://docs.cloud.google.com/logging/docs/audit#admin-activity)  
+- **Permissions** :
+  - `agentidentity.authorizations.create - ADMIN_WRITE`
+- **Method is a long-running or streaming operation** : No.  
+- **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1.AuthProviderService.ResolveAuthorization"`  
+
 #### `RevokeAuthorization`
 
 - **Method** : `google.cloud.agentidentity.v1.AuthProviderService.RevokeAuthorization`  
@@ -203,6 +221,15 @@ The following audit logs are associated with methods belonging to `google.cloud.
   - `agentidentity.authProviders.delete - ADMIN_WRITE`
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1alpha.AuthProviderService.DeleteAuthProvider"`  
+
+#### `DeleteAuthorization`
+
+- **Method** : `google.cloud.agentidentity.v1alpha.AuthProviderService.DeleteAuthorization`  
+- **Audit log type** : [Admin activity](https://docs.cloud.google.com/logging/docs/audit#admin-activity)  
+- **Permissions** :
+  - `agentidentity.authorizations.delete - ADMIN_WRITE`
+- **Method is a long-running or streaming operation** : No.  
+- **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1alpha.AuthProviderService.DeleteAuthorization"`  
 
 #### `DisableAuthProvider`
 
@@ -294,6 +321,15 @@ The following audit logs are associated with methods belonging to `google.cloud.
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1alpha.AuthProviderService.QueryWorkloads"`  
 
+#### `ResolveAuthorization`
+
+- **Method** : `google.cloud.agentidentity.v1alpha.AuthProviderService.ResolveAuthorization`  
+- **Audit log type** : [Admin activity](https://docs.cloud.google.com/logging/docs/audit#admin-activity)  
+- **Permissions** :
+  - `agentidentity.authorizations.create - ADMIN_WRITE`
+- **Method is a long-running or streaming operation** : No.  
+- **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1alpha.AuthProviderService.ResolveAuthorization"`  
+
 #### `RevokeAuthorization`
 
 - **Method** : `google.cloud.agentidentity.v1alpha.AuthProviderService.RevokeAuthorization`  
@@ -342,6 +378,15 @@ The following audit logs are associated with methods belonging to `google.cloud.
   - `agentidentity.authProviders.delete - ADMIN_WRITE`
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1beta.AuthProviderService.DeleteAuthProvider"`  
+
+#### `DeleteAuthorization`
+
+- **Method** : `google.cloud.agentidentity.v1beta.AuthProviderService.DeleteAuthorization`  
+- **Audit log type** : [Admin activity](https://docs.cloud.google.com/logging/docs/audit#admin-activity)  
+- **Permissions** :
+  - `agentidentity.authorizations.delete - ADMIN_WRITE`
+- **Method is a long-running or streaming operation** : No.  
+- **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1beta.AuthProviderService.DeleteAuthorization"`  
 
 #### `DisableAuthProvider`
 
@@ -432,6 +477,15 @@ The following audit logs are associated with methods belonging to `google.cloud.
   - `agentidentity.authProviders.queryWorkloads - ADMIN_READ`
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1beta.AuthProviderService.QueryWorkloads"`  
+
+#### `ResolveAuthorization`
+
+- **Method** : `google.cloud.agentidentity.v1beta.AuthProviderService.ResolveAuthorization`  
+- **Audit log type** : [Admin activity](https://docs.cloud.google.com/logging/docs/audit#admin-activity)  
+- **Permissions** :
+  - `agentidentity.authorizations.create - ADMIN_WRITE`
+- **Method is a long-running or streaming operation** : No.  
+- **Filter for this method** : `protoPayload.methodName="google.cloud.agentidentity.v1beta.AuthProviderService.ResolveAuthorization"`  
 
 #### `RevokeAuthorization`
 

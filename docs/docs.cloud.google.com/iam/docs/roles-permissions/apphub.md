@@ -29,10 +29,14 @@ This page lists the IAM roles and permissions for App Hub. To search through all
 <td><p><code>apphub.*</code></p>
 <ul>
 <li><code>apphub.applications.create</code></li>
+<li><code>apphub. applications. createTagBinding</code></li>
 <li><code>apphub.applications.delete</code></li>
+<li><code>apphub. applications. deleteTagBinding</code></li>
 <li><code>apphub.applications.get</code></li>
 <li><code>apphub. applications. getIamPolicy</code></li>
 <li><code>apphub.applications.list</code></li>
+<li><code>apphub. applications. listEffectiveTags</code></li>
+<li><code>apphub. applications. listTagBindings</code></li>
 <li><code>apphub. applications. setIamPolicy</code></li>
 <li><code>apphub.applications.update</code></li>
 <li><code>apphub.boundaries.attach</code></li>
@@ -82,6 +86,8 @@ This page lists the IAM roles and permissions for App Hub. To search through all
 <p><code>apphub.applications.get</code></p>
 <p><code>apphub. applications. getIamPolicy</code></p>
 <p><code>apphub.applications.list</code></p>
+<p><code>apphub. applications. listEffectiveTags</code></p>
+<p><code>apphub. applications. listTagBindings</code></p>
 <p><code>apphub.applications.update</code></p>
 <p><code>apphub.boundaries.get</code></p>
 <p><code>apphub.discoveredServices.*</code></p>
@@ -144,6 +150,8 @@ This page lists the IAM roles and permissions for App Hub. To search through all
 <td><p><code>apphub.applications.get</code></p>
 <p><code>apphub. applications. getIamPolicy</code></p>
 <p><code>apphub.applications.list</code></p>
+<p><code>apphub. applications. listEffectiveTags</code></p>
+<p><code>apphub. applications. listTagBindings</code></p>
 <p><code>apphub.boundaries.get</code></p>
 <p><code>apphub.discoveredServices.get</code></p>
 <p><code>apphub.discoveredServices.list</code></p>
@@ -178,6 +186,8 @@ This page lists the IAM roles and permissions for App Hub. To search through all
 <td><p><code>apphub.applications.get</code></p>
 <p><code>apphub. applications. getIamPolicy</code></p>
 <p><code>apphub.applications.list</code></p>
+<p><code>apphub. applications. listEffectiveTags</code></p>
+<p><code>apphub. applications. listTagBindings</code></p>
 <p><code>apphub.boundaries.get</code></p>
 <p><code>apphub.discoveredServices.get</code></p>
 <p><code>apphub.discoveredServices.list</code></p>
