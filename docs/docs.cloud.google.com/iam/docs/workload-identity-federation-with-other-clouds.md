@@ -6,18 +6,9 @@ description: Authenticate AWS and Azure VMs to {{dynamic_data.site_values.cloud_
 data_source: docs.cloud.google.com
 ---
 
-This guide describes how to use Workload Identity Federation to let AWS and Azure VM workloads authenticate to Google Cloud without a service account key.
+Workload Identity Federation lets you authenticate workloads running on Amazon Web Services (AWS) and Microsoft Azure virtual machines (VMs) to Google Cloud APIs without service account keys. Workloads can exchange environment-specific credentials, such as [temporary credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html) from Amazon Elastic Compute Cloud (Amazon EC2) instance profiles or Azure access tokens from Azure VM [managed identities](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview) , for short-lived Google Cloud Security Token Service tokens to access Google Cloud APIs.
 
-If you use Amazon Elastic Kubernetes Service (Amazon EKS) or Azure Kubernetes Service (AKS), see [Configure Workload Identity Federation with Kubernetes](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-kubernetes) to learn how to configure Workload Identity Federation for your clusters. This page covers only configuring Workload Identity Federation for AWS and Azure VMs.
-
-By using Workload Identity Federation, workloads that run on AWS EC2 and Azure VMs can exchange their environment-specific credentials for short-lived Google Cloud Security Token Service tokens.
-
-Environment-specific credentials include the following:
-
-- AWS EC2 instances can use instance profiles to request [temporary credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_request.html) .
-- Azure VMs can use [managed identities](https://docs.microsoft.com/en-us/azure/active-directory/managed-identities-azure-resources/overview) to obtain Azure access tokens.
-
-By setting up Workload Identity Federation, you can let these workloads exchange these environment-specific credentials against short-lived Google Cloud credentials. Workloads can use these short-lived credentials to access Google Cloud APIs.
+This document covers only AWS and Azure VMs. If you use Amazon Elastic Kubernetes Service (Amazon EKS) or Azure Kubernetes Service (AKS), see [Configure Workload Identity Federation with Kubernetes](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-kubernetes) to configure Workload Identity Federation for your clusters.
 
 ## Before you begin
 
@@ -112,7 +103,7 @@ To start configuring Workload Identity Federation, do the following:
 
 It's best to [use a dedicated project to manage workload identity pools and providers](https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation#dedicated-project) .
 
-1.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+1.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 Enable the IAM, Resource Manager, Service Account Credentials, and Security Token Service APIs, if any are not already enabled.
 

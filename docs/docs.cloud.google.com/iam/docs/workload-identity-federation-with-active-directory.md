@@ -6,21 +6,16 @@ description: Fine-grained access control and visibility for centrally managing c
 data_source: docs.cloud.google.com
 ---
 
-This guide describes how to use Workload Identity Federation to let workloads use Active Directory credentials to authenticate to Google Cloud.
+Workload Identity Federation lets you authenticate Windows Server workloads in an Active Directory environment to Google Cloud APIs without using service account keys. This approach applies to workloads that have access to Active Directory credentials, such as Windows Services that log on as domain users or Internet Information Services (IIS) applications that run as group managed service accounts (gMSAs).
 
-If you're running Windows Server workloads in an Active Directory environment, then these workloads might have access to Active Directory credentials. For example:
+When you connect Active Directory Federation Services (AD FS) to Workload Identity Federation, workloads can exchange their Active Directory Kerberos credentials for short-lived Google Cloud credentials. You can automate this token exchange without modifying application code by using the [Workload Authenticator for Windows](https://github.com/GoogleCloudPlatform/iam-windows-authenticator) .
 
-- A Windows Service might be configured to log on as a domain user.
-- An IIS application might be configured to run as a group managed service account (gMSA).
+## Architectural overview
 
-By using Workload Identity Federation in combination with Active Directory Federation Services (AD FS), you can let these workloads exchange their Active Directory Kerberos credentials for short-lived Google Cloud credentials. Workloads can use these short-lived credentials to access Google Cloud APIs.
-
-Exchanging Active Directory credentials against short-lived Google Cloud credentials works by [chaining two token exchanges](https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation#additional-token-exchange) :
+Exchanging Active Directory credentials for short-lived Google Cloud credentials works by [chaining two token exchanges](https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation#additional-token-exchange) :
 
 1.  A workload uses OpenID Connect (OIDC), SAML-POST, or WS-Trust to request an OIDC token or SAML assertion from AD FS. To authenticate to AD FS, the workload uses [integrated Windows authentication (IWA)](https://docs.microsoft.com/en-us/aspnet/web-api/overview/security/integrated-windows-authentication) and its existing Active Directory credentials.
-2.  The workload then uses Workload Identity Federation to exchange the OIDC token or SAML assertion against an Security Token Service token and, optionally, to impersonate a Google Cloud service account.
-
-This document shows you how you can automate this process in a way that doesn't require changes to your application by using the [Workload Authenticator for Windows](https://github.com/GoogleCloudPlatform/iam-windows-authenticator) .
+2.  The workload then uses Workload Identity Federation to exchange the OIDC token or SAML assertion for a Security Token Service token and, optionally, to impersonate a Google Cloud service account.
 
 ## Prepare AD FS
 
@@ -258,7 +253,7 @@ To start configuring Workload Identity Federation, do the following:
 
 It's best to [use a dedicated project to manage workload identity pools and providers](https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation#dedicated-project) .
 
-1.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+1.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 Enable the IAM, Resource Manager, Service Account Credentials, and Security Token Service APIs, if any are not already enabled.
 

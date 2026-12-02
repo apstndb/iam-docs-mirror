@@ -38,7 +38,7 @@ Unified Access Policies (UAPs) let you grant and deny principals access to Googl
 
     For more information, see [Authenticate for using REST](https://docs.cloud.google.com/docs/authentication/rest) in the Google Cloud authentication documentation.
 
-2.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+2.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 3.  Optional: Read the [overview of UAPs](https://docs.cloud.google.com/iam/docs/unified-access-policies) .
 

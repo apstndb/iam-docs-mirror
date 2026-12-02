@@ -6,21 +6,13 @@ description: Fine-grained access control and visibility for centrally managing c
 data_source: docs.cloud.google.com
 ---
 
-This guide describes how to use Workload Identity Federation with other identity providers (IdPs).
+Workload Identity Federation lets you authenticate workloads that run outside of Google Cloud by exchanging environment-specific credentials from an external identity provider (IdP) for short-lived Google Cloud credentials. Workloads can use OpenID Connect (OIDC) tokens or Security Assertion Markup Language (SAML) 2.0 assertions from your existing IdP instead of service account keys, which helps you [reduce the number of credentials that require rotation](https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation#reduce-number-of-credentials) .
 
-To authenticate to Google Cloud, you can let the workload exchange its environment-specific credentials for short-lived Google Cloud credentials by using Workload Identity Federation.
+Depending on your environment, use the following guidance:
 
-Workloads that run outside of Google Cloud might have access to existing, environment-specific credentials, for example:
-
-- A workload might be able to obtain an OpenID Connect (OIDC) assertion token from an IdP.
-
-- A workload might be able to obtain a SAML assertion token from an identity provider (IdP).
-
-Using Workload Identity Federation can help you [reduce the number of credentials that require rotation](https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation#reduce-number-of-credentials) .
-
-The following sections describe how you can use Workload Identity Federation with IdPs that support either OpenID Connect (OIDC) or SAML authentication protocols.
-
-> **Note:** If your workloads run on AWS or Azure, see [Configure Workload Identity Federation with AWS or Azure](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds) instead. If you're using Active Directory Federation Services (AD FS) as an IdP, see [Configure Workload Identity Federation with Active Directory](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-active-directory) . If you've configured AWS with [outbound identity federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_getting_started.html) , continue with the following OIDC instructions on this page.
+- If your workloads run on Amazon Web Services (AWS) or Microsoft Azure, see [Configure Workload Identity Federation with AWS or Azure](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-clouds) instead.
+- If you use Active Directory Federation Services (AD FS) as an IdP, see [Configure Workload Identity Federation with Active Directory](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-active-directory) .
+- If you configured AWS with [outbound identity federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound_getting_started.html) , continue with the OIDC instructions in this document.
 
 ## Prepare your external IdP
 
@@ -187,7 +179,7 @@ To start configuring Workload Identity Federation, do the following:
 
 It's best to [use a dedicated project to manage workload identity pools and providers](https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation#dedicated-project) .
 
-1.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+1.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 Enable the IAM, Resource Manager, Service Account Credentials, and Security Token Service APIs, if any are not already enabled.
 

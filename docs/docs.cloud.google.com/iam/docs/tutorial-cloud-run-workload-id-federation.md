@@ -68,7 +68,7 @@ When you finish the tasks that are described in this document, you can avoid con
 
     > **Note** : If you don't plan to keep the resources that you create in this procedure, create a project instead of selecting an existing project. After you finish these steps, you can delete the project, removing all resources associated with the project.
 
-3.  [Verify that billing is enabled for your Google Cloud project](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) .
+3.  Verify that [billing is enabled](https://docs.cloud.google.com/billing/docs/how-to/verify-billing-enabled#confirm_billing_is_enabled_on_a_project) for your Google Cloud project.
 
 4.  Set up a microservice on Cloud Run. For more information, see [Quickstart: Deploy a container to Cloud Run](https://docs.cloud.google.com/run/docs/quickstarts/deploy-container) .
 

@@ -14,6 +14,14 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/iam-release-notes.xml) directly.
 
+## November 23, 2026
+
+Feature
+
+Authenticating agents on Google Cloud to external services and workloads hosted on Cloud Run or Google Kubernetes Engine (GKE) by using an agent's own identity is [generally available](https://cloud.google.com/products#product-launch-stages) . Agent Identity issues OpenID Connect (OIDC) ID tokens that external APIs, third-party cloud platforms, and on-premises backends can verify through public Security Token Service discovery and JSON Web Key Set (JWKS) endpoints.
+
+For more information, see [Authenticate to external services using an agent's own identity](https://docs.cloud.google.com/iam/docs/auth-agent-own-identity-external) .
+
 ## November 16, 2026
 
 Feature
