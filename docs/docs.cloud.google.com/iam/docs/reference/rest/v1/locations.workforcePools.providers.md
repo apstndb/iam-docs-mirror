@@ -57,6 +57,7 @@ A configuration for an external identity provider.
     object (ExtraAttributesOAuth2Client)
   },
   "scimUsage": enum (ScimUsage),
+  "attributeSyncInterval": string,
   "vendorType": enum (VendorType),
 
   // The following is a list of mutually exclusive fields. At most one of the
@@ -181,25 +182,31 @@ A configuration for an external identity provider.
 <p>The <code>scimUsage</code> and <code>extendedAttributesOauth2Client</code> fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error.</p></td>
 </tr>
 <tr class="odd">
+<td><code>attributeSyncInterval</code></td>
+<td><p><code>string ( </code><a href="https://protobuf.dev/reference/protobuf/google.protobuf/#duration"><code>Duration</code></a><code> format)</code></p>
+<p>Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and <code>attributeSyncInterval</code> is not configured, attributes are synced after a default interval of 30 minutes (1800s).</p>
+<p>A duration in seconds with up to nine fractional digits, ending with ' <code>s</code> '. Example: <code>"3.5s"</code> .</p></td>
+</tr>
+<tr class="even">
 <td><code>vendorType</code></td>
 <td><p><code>enum ( </code><a href="https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers#VendorType"><code>VendorType</code></a><code> )</code></p>
 <p>Optional. The vendor type of the third-party identity provider.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>The following is a list of mutually exclusive fields. At most one of the fields will be set in a response:</td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>saml</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers#Saml"><code>Saml</code></a><code> )</code></p>
 <p>A SAML identity provider configuration.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>oidc</code></td>
 <td><p><code>object ( </code><a href="https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers#Oidc"><code>Oidc</code></a><code> )</code></p>
 <p>An OpenID Connect 1.0 identity provider configuration.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>End of mutually exclusive fields.</td>
 <td></td>
 </tr>

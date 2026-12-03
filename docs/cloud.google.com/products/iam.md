@@ -80,7 +80,7 @@ Give every agent a unique, short-lived identity using the [SPIFFE framework](htt
 - [Configure Workforce Identity Federation to use single sign-on (SSO) to access Google Cloud](https://cloud.google.com/iam/docs/workforce-identity-federation)
 - [Read the documentation: create an agent with agent identity](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/agent-identity#create-agent-identity)
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
@@ -102,7 +102,7 @@ Use [Gemini Role Picker](https://docs.cloud.google.com/iam/docs/role-picker-gemi
 - [See how to add IAM Roles and Permissions on Google Cloud](https://www.youtube.com/watch?v=Sdt-i-Q7tyA)
 - [Learn how to design secure resource hierarchies and enforce least privilege](https://www.skills.google/course_templates/1515)
 
-![{msg desc="Alternative text for a build icon"}build{/msg}](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
+![build](https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/build/wght100fill1/20px.svg)
 
 #### Tutorials, quickstarts, & labs
 
