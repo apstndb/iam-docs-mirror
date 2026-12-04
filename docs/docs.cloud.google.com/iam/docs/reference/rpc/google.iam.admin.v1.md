@@ -3670,21 +3670,26 @@ A configuration for an external identity provider.
 <p>The <code>scim_usage</code> and <code>extended_attributes_oauth2_client</code> fields are mutually exclusive. A request that enables both fields on the same workforce identity pool provider will produce an error.</p></td>
 </tr>
 <tr class="odd">
+<td><code>attribute_sync_interval</code></td>
+<td><p><a href="https://protobuf.dev/reference/protobuf/google.protobuf/#duration"><code>Duration</code></a></p>
+<p>Optional. An interval that determines how often user attributes are synced from the IdP. Must be between 30 minutes (1800s) and 12 hours (43200s). This configuration is used only when the Google Cloud session length policy is configured. When Google Cloud session length policy is configured and <code>attribute_sync_interval</code> is not configured, attributes are synced after a default interval of 30 minutes (1800s).</p></td>
+</tr>
+<tr class="even">
 <td><code>vendor_type</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/reference/rpc/google.iam.admin.v1#google.iam.admin.v1.WorkforcePoolProvider.VendorType"><code>VendorType</code></a></p>
 <p>Optional. The vendor type of the third-party identity provider.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><p>Union field <code>provider_config</code> .</p>
 <p><code>provider_config</code> can be only one of the following:</p></td>
 <td></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>saml</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/reference/rpc/google.iam.admin.v1#google.iam.admin.v1.WorkforcePoolProvider.Saml"><code>Saml</code></a></p>
 <p>A SAML identity provider configuration.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>oidc</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/reference/rpc/google.iam.admin.v1#google.iam.admin.v1.WorkforcePoolProvider.Oidc"><code>Oidc</code></a></p>
 <p>An OpenID Connect 1.0 identity provider configuration.</p></td>

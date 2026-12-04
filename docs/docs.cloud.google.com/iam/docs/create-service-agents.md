@@ -6,9 +6,9 @@ description: How to create a service agent and grant it IAM roles.
 data_source: docs.cloud.google.com
 ---
 
-In Google Cloud, project-level, folder-level, and organization-level [service agents](https://docs.cloud.google.com/iam/docs/service-account-types#service-agents) are created automatically as you enable and use Google Cloud services. Sometimes, these service agents are also automatically granted roles that allow them to create and access resources on your behalf.
+In Google Cloud, project-level, folder-level, and organization-level [service agents](https://docs.cloud.google.com/iam/docs/service-account-types#service-agents) are created automatically when you use Google Cloud services that require them. Sometimes, these service agents are also automatically granted roles that allow them to create and access resources on your behalf.
 
-If necessary, you can also ask Google Cloud to create project-level, folder-level, and organization-level service agents for a service before you use the service. Asking Google Cloud to create service agents lets you grant roles to service agents before you use a service. If a service agent hasn't been created yet, then you can't grant roles to the service agent.
+If necessary, you can also ask Google Cloud to create project-level, folder-level, and organization-level service agents before a service requires them. For example, you can ask Google Cloud to create service agents if you want to proactively grant IAM roles to those service agents, because you can't grant roles to service agents that don't exist yet.
 
 This option is useful if you use one of the following strategies to manage your allow policies:
 

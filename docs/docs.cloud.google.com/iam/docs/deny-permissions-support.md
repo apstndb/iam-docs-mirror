@@ -6469,7 +6469,7 @@ Enter the desired service or permission name in the text box to search:
 <td></td>
 </tr>
 <tr class="odd">
-<td>Gemini Enterprise for Customer Experience</td>
+<td>Gemini for customer experience</td>
 <td><p><code>ces.googleapis.com/agents.*</code></p></td>
 </tr>
 <tr class="even">

@@ -103,17 +103,17 @@ Your [audit logs](https://docs.cloud.google.com/iam/docs/audit-logging) for IAM 
 
 This service account manages the roles that are granted to other service agents. It is visible only in audit logs.
 
-For example, if you use a new API, Google Cloud might automatically create a new service agent and grant it roles on your project. Granting these roles generates an audit log entry, which shows that `service-agent-manager@system.gserviceaccount.com` set the allow policy for the project.
+For example, when you use a service for the first time, Google Cloud might automatically create a new service agent and grant it roles on your project. Granting these roles generates an audit log entry, which shows that `service-agent-manager@system.gserviceaccount.com` set the allow policy for the project.
 
 ## Service agent creation
 
-The exact time that a service agent is created depends on what type of resource it's associated with.
+The exact time that a service agent is created depends on what type of resource it's associated with:
 
-Service agents that are associated with a service-specific resource are created when you create the resource. For more information on how to identify and configure these service agents, review the documentation for the associated resource.
+- Service agents that are associated with service-specific resources, such as a Cloud SQL instance, are created when you create the resource. For more information on how to identify and configure these service agents, review the documentation for the associated resource.
 
-Service agents that are associated with projects, folders, and organizations are created as you need them, usually when you first use a service. If necessary, you can also ask Google Cloud to create service agents for a service before you use the service. For more information, see [Create and grant roles to service agents](https://docs.cloud.google.com/iam/docs/create-service-agents) .
+- Service agents that are associated with projects, folders, and organizations are typically created the first time you make a request that requires them. If necessary, you can ask Google Cloud to create service agents for a service before you use the service. For more information, see [Create and grant roles to service agents](https://docs.cloud.google.com/iam/docs/create-service-agents) .
 
-> **Note:** If multiple service agents are created at the same time, then you might get a [concurrent policy change error](https://docs.cloud.google.com/iam/docs/allow-policies#etag) while the [Service Agent Manager](https://docs.cloud.google.com/iam/docs/service-account-types#role-manager) tries to grant roles to the service agents. No action is required to resolve this error—the Service Agent Manager automatically retries the action until all service agents have the correct roles.
+> **Note:** If multiple service agents are created at the same time, then you might get a [concurrent policy change error](https://docs.cloud.google.com/iam/docs/allow-policies#etag) while the [role manager for service agents](https://docs.cloud.google.com/iam/docs/service-account-types#role-manager) tries to grant roles to the service agents. No action is required to resolve this error—the role manager for service agents automatically retries the action until all service agents have the correct roles.
 
 ## IAM roles for service agents
 
