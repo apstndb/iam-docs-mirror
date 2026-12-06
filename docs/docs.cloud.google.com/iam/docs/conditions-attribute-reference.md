@@ -1573,7 +1573,6 @@ IAM provides the following API attribute:
 <li>Cloud Run functions</li>
 <li>Cloud Healthcare API</li>
 <li>Cloud Key Management Service</li>
-<li>Cloud Run</li>
 <li>Cloud Runtime Configuration API</li>
 <li>Cloud Storage</li>
 <li>Compute Engine</li>

@@ -41,7 +41,7 @@ https://docs.cloud.google.com/iam/docs/cloud-oauth-exchange-tokens	2026-11-04T06
 https://docs.cloud.google.com/iam/docs/cloud-oauth-groups	2026-11-04T06:27:50Z
 https://docs.cloud.google.com/iam/docs/cloud-oauth-userinfo	2026-11-04T06:27:57Z
 https://docs.cloud.google.com/iam/docs/compare-agent-identity-service-accounts	2026-11-16T21:55:45Z
-https://docs.cloud.google.com/iam/docs/conditions-attribute-reference	2026-11-16T18:02:19Z
+https://docs.cloud.google.com/iam/docs/conditions-attribute-reference	2026-12-06T05:54:46Z
 https://docs.cloud.google.com/iam/docs/conditions-overview	2026-11-16T18:02:31Z
 https://docs.cloud.google.com/iam/docs/conditions-resource-attributes	2026-11-16T18:02:19Z
 https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra	2026-12-01T06:44:22Z
