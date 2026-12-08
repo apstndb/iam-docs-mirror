@@ -5,7 +5,6 @@ https://docs.cloud.google.com/iam/docs/agent-identity-custom-constraints	2026-11
 https://docs.cloud.google.com/iam/docs/agent-identity-locations	2026-10-02T06:11:42Z
 https://docs.cloud.google.com/iam/docs/agent-identity-overview	2026-11-16T21:55:45Z
 https://docs.cloud.google.com/iam/docs/allow-policies	2026-10-02T06:11:42Z
-https://docs.cloud.google.com/iam/docs/analyze-access	2026-10-02T06:11:42Z
 https://docs.cloud.google.com/iam/docs/apis	2026-11-16T18:02:19Z
 https://docs.cloud.google.com/iam/docs/attach-service-accounts	2026-11-16T18:02:05Z
 https://docs.cloud.google.com/iam/docs/audit-logging	2026-11-16T18:02:19Z
@@ -54,7 +53,6 @@ https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials
 https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-compute	2026-11-12T04:58:41Z
 https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke	2026-11-17T05:06:26Z
 https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-load-balancing	2026-10-02T06:13:11Z
-https://docs.cloud.google.com/iam/docs/create-service-agents	2026-12-04T06:18:43Z
 https://docs.cloud.google.com/iam/docs/create-short-lived-credentials-delegated	2026-10-02T06:13:11Z
 https://docs.cloud.google.com/iam/docs/create-short-lived-credentials-direct	2026-11-16T18:02:31Z
 https://docs.cloud.google.com/iam/docs/creating-custom-roles	2026-11-16T18:02:31Z
@@ -200,7 +198,6 @@ https://docs.cloud.google.com/iam/docs/reference/cloudoauth/rest/v1/Jwks	2026-11
 https://docs.cloud.google.com/iam/docs/reference/cloudoauth/rest/v1/RevokeTokenResponse	2026-11-04T07:47:31Z
 https://docs.cloud.google.com/iam/docs/reference/cloudoauth/rest/v1/common	2026-11-04T07:47:31Z
 https://docs.cloud.google.com/iam/docs/reference/cloudoauth/rest/v1/common.well-known	2026-11-04T07:47:31Z
-https://docs.cloud.google.com/iam/docs/reference/cloudoauth/rest/v1/common/groups	2026-11-04T07:47:31Z
 https://docs.cloud.google.com/iam/docs/reference/cloudoauth/rest/v1/common/revoke	2026-11-04T07:47:31Z
 https://docs.cloud.google.com/iam/docs/reference/cloudoauth/rest/v1/common/token	2026-11-04T07:47:31Z
 https://docs.cloud.google.com/iam/docs/reference/cloudoauth/rest/v1/common/userinfo	2026-09-16T15:16:56Z
@@ -262,7 +259,6 @@ https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1/folders.locations.e
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1/folders.locations.entitlements.grants/search	2025-10-17T21:13:43Z
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1/folders.locations.entitlements/create	2025-10-17T21:14:32Z
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1/folders.locations.entitlements/delete	2025-10-17T21:14:13Z
-https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1/folders.locations.entitlements/get	2025-10-17T21:14:13Z
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1/folders.locations.entitlements/list	2025-10-17T21:13:43Z
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1/folders.locations.entitlements/patch	2025-10-17T21:14:27Z
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1/folders.locations.entitlements/search	2025-10-17T21:13:43Z
@@ -401,7 +397,6 @@ https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1beta/projects.locati
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1beta/projects.locations.entitlements/patch	2025-10-17T21:14:21Z
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1beta/projects.locations.entitlements/search	2025-10-17T21:13:51Z
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1beta/projects.locations.operations	2025-10-17T21:13:43Z
-https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1beta/projects.locations.operations/delete	2025-10-17T21:14:27Z
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1beta/projects.locations.operations/get	2025-10-17T21:14:13Z
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1beta/projects.locations.operations/list	2026-04-13T05:54:15Z
 https://docs.cloud.google.com/iam/docs/reference/pam/rest/v1beta/projects.locations/checkOnboardingStatus	2025-10-17T21:13:59Z
@@ -452,7 +447,6 @@ https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePool
 https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers.scimTenants.tokens/delete	2026-11-17T06:37:27Z
 https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers.scimTenants.tokens/get	2026-11-17T06:37:27Z
 https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers.scimTenants.tokens/list	2026-11-17T06:37:27Z
-https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers.scimTenants.tokens/patch	2026-11-17T06:37:27Z
 https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers.scimTenants/create	2026-11-17T06:37:27Z
 https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers.scimTenants/delete	2026-11-17T06:37:27Z
 https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers.scimTenants/get	2026-11-17T06:37:27Z
