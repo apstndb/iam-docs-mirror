@@ -95,6 +95,39 @@ Google Accounts Service accounts Service agents Google groups Domains allAuthent
 </ul></td>
 </tr>
 <tr class="odd">
+<td><a href="https://docs.cloud.google.com/iam/docs/principals-overview#service-account">A set of service accounts</a></td>
+<td>All service accounts in a project, folder, or organization.</td>
+<td>Principal set that contains service accounts.</td>
+<td>Google-managed</td>
+<td><p>The following policy types support a set of service accounts:</p>
+<ul>
+<li><strong>Allow</strong></li>
+<li><strong>Deny</strong></li>
+<li><strong>UAP</strong></li>
+</ul>
+<p>The following policy types don't support a set of service accounts:</p>
+<ul>
+<li><strong>Principal Access Boundary</strong></li>
+</ul></td>
+</tr>
+<tr class="even">
+<td><a href="https://docs.cloud.google.com/iam/docs/principals-overview#service-account">A set of service agents</a></td>
+<td>All Google-managed service accounts (service agents) associated with a project, folder, or organization.</td>
+<td>Principal set that contains service agents.</td>
+<td>Google-managed</td>
+<td><p>The following policy types support a set of service agents:</p>
+<ul>
+<li><strong>Deny</strong></li>
+<li><strong>UAP deny rules</strong></li>
+</ul>
+<p>The following policy types don't support a set of service agents:</p>
+<ul>
+<li><strong>Allow</strong></li>
+<li><strong>Principal Access Boundary</strong></li>
+<li><strong>UAP allow rules</strong></li>
+</ul></td>
+</tr>
+<tr class="odd">
 <td><a href="https://docs.cloud.google.com/iam/docs/principals-overview#google-group">Google groups</a></td>
 <td>A named collection of human or machine users with Google Accounts.</td>
 <td><p>Principal set that can contain the following:</p>
@@ -330,11 +363,27 @@ A service account is an account for an application or compute workload instead o
 
 - Some Google Cloud services need access to your resources so they can act on your behalf. Google creates and manages service agents to meet this need.
 
-The following examples show how you might identify a service account in different types of policies:
+You can reference service accounts and service agents in the following ways:
 
-- **Allow policies** : `serviceAccount:my-service-account@my-project.iam.gserviceaccount.com`
-- **Deny policies** : `principal://iam.googleapis.com/projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com`
-- **UAPs** : `principal://iam.googleapis.com/projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com`
+- A single service account
+- All service accounts in a project
+- All service agents associated with a project
+- All service accounts in all projects in a folder
+- All service agents associated with a folder and its descendants
+- All service accounts in all projects in an organization
+- All service agents associated with an organization and its descendants
+
+The following examples show how you can identify an individual service account in different types of policies:
+
+- **A service account in allow policies** : `serviceAccount:my-service-account@my-project.iam.gserviceaccount.com`
+- **A service account in deny policies** : `principal://iam.googleapis.com/projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com`
+- **A service account in UAPs** : `principal://iam.googleapis.com/projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com`
+
+The following examples show how you can identify all service accounts for a project, folder, or organization in different types of policies:
+
+- **All service accounts for a project in allow policies** : `principalSet://cloudresourcemanager.googleapis.com/projects/123456789012/type/ServiceAccount`
+- **All service agents associated with a folder in deny policies** : `principalSet://cloudresourcemanager.googleapis.com/folders/123456789012/type/ServiceAgent`
+- **All service accounts for an organization in UAPs** : `principalSet://cloudresourcemanager.googleapis.com/organizations/123456789012/type/ServiceAccount`
 
 To learn more about principal identifier formats, see [Principal identifiers](https://docs.cloud.google.com/iam/docs/principal-identifiers) .
 

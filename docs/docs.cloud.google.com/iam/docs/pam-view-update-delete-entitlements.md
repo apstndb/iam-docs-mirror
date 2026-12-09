@@ -110,7 +110,7 @@ You might also be able to get these permissions with [custom roles](https://docs
 
     - The updated entitlement configuration only applies to grants requested after the update is made. Approver changes, however, also apply to existing grant requests that haven't yet been approved or denied.
 
-    - To make changes to an entitlement's approval workflow that require a second level of approval, or more than one approval in any level, you must have the Security Command Center Premium or Enterprise tier activated. This feature is available in [preview](https://docs.cloud.google.com/products#product-launch-stages) .
+    - You can make changes to an entitlement's approval workflow that require a second level of approval, or more than one approval in any level. This feature is available in [preview](https://docs.cloud.google.com/products#product-launch-stages) .
 
     - You can make the following structural changes to an entitlement's approval workflow only if no grants for that entitlement are awaiting approval:
 
@@ -576,7 +576,7 @@ Keep the following things in mind when updating an entitlement:
 
 - The updated entitlement configuration only applies to grants requested after the update is made. Approver changes, however, also apply to existing grant requests that haven't yet been approved or denied.
 
-- To make changes to an entitlement's approval workflow that require a second level of approval, or more than one approval in any level, you must have the Security Command Center Premium or Enterprise tier activated. This feature is available in [preview](https://docs.cloud.google.com/products#product-launch-stages) .
+- You can make changes to an entitlement's approval workflow that require a second level of approval, or more than one approval in any level. This feature is available in [preview](https://docs.cloud.google.com/products#product-launch-stages) .
 
 - You can make the following structural changes to an entitlement's approval workflow only if no grants for that entitlement are awaiting approval:
 

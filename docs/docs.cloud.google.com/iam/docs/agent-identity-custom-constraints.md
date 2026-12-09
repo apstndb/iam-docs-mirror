@@ -41,20 +41,29 @@ You might also be able to get the required permissions through [custom roles](ht
 
 The following table lists the Agent Identity resources that you can reference in custom constraints.
 
-| Resource                                                              | Field                    |
-|-----------------------------------------------------------------------|--------------------------|
-| agentidentity.googleapis.com/AuthProvider                             | `resource.allowedScopes` |
-| `resource.authProviderTypeParams.threeLeggedOauth.authorizationUrl`   |                          |
-| `resource.authProviderTypeParams.threeLeggedOauth.clientId`           |                          |
-| `resource.authProviderTypeParams.threeLeggedOauth.defaultContinueUri` |                          |
-| `resource.authProviderTypeParams.threeLeggedOauth.enablePkce`         |                          |
-| `resource.authProviderTypeParams.threeLeggedOauth.tokenUrl`           |                          |
-| `resource.authProviderTypeParams.twoLeggedOauth.clientId`             |                          |
-| `resource.authProviderTypeParams.twoLeggedOauth.tokenUrl`             |                          |
-| `resource.blockedScopes`                                              |                          |
-| `resource.description`                                                |                          |
-| `resource.name`                                                       |                          |
-| `resource.workloadIds`                                                |                          |
+| Resource                                                                              | Field                    |
+|---------------------------------------------------------------------------------------|--------------------------|
+| agentidentity.googleapis.com/AuthProvider                                             | `resource.allowedScopes` |
+| `resource.authProviderTypeParams.connectorReferenceAuthProvider.authorizationDetails` |                          |
+| `resource.authProviderTypeParams.connectorReferenceAuthProvider.connector`            |                          |
+| `resource.authProviderTypeParams.threeLeggedOauth.authorizationUrl`                   |                          |
+| `resource.authProviderTypeParams.threeLeggedOauth.clientId`                           |                          |
+| `resource.authProviderTypeParams.threeLeggedOauth.defaultContinueUri`                 |                          |
+| `resource.authProviderTypeParams.threeLeggedOauth.enablePkce`                         |                          |
+| `resource.authProviderTypeParams.threeLeggedOauth.tokenUrl`                           |                          |
+| `resource.authProviderTypeParams.twoLeggedOauth.clientId`                             |                          |
+| `resource.authProviderTypeParams.twoLeggedOauth.tokenUrl`                             |                          |
+| `resource.authProviderTypeParams.xaaAuthProvider.additionalParameters`                |                          |
+| `resource.authProviderTypeParams.xaaAuthProvider.clientAssertionJwtAuth.clientId`     |                          |
+| `resource.authProviderTypeParams.xaaAuthProvider.clientSecretAuth.clientId`           |                          |
+| `resource.authProviderTypeParams.xaaAuthProvider.customIssuer.issuer`                 |                          |
+| `resource.authProviderTypeParams.xaaAuthProvider.customIssuer.tokenUrl`               |                          |
+| `resource.authProviderTypeParams.xaaAuthProvider.idTokenInput.idJagAdditionalClaims`  |                          |
+| `resource.authProviderTypeParams.xaaAuthProvider.idTokenInput.idJagAuthProvider`      |                          |
+| `resource.blockedScopes`                                                              |                          |
+| `resource.description`                                                                |                          |
+| `resource.name`                                                                       |                          |
+| `resource.workloadIds`                                                                |                          |
 
 ## Set up a custom constraint
 

@@ -82,8 +82,6 @@ Privileged Access Manager events, such as creation of entitlements, requisition 
 >
 > This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-> **Note:** This feature is available with either the [Enterprise or Premium tier](https://docs.cloud.google.com/security-command-center/docs/service-tiers) of Security Command Center.
-
 Privileged Access Manager administrators can set up multi-level and multi-party approvals. This is useful for use cases that involve the following:
 
 - High-risk operations such as modifying critical infrastructure or accessing sensitive data
@@ -97,8 +95,6 @@ With this feature, Privileged Access Manager administrators can mandate more tha
 > **Preview — Scope customization**
 >
 > This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
-
-> **Note:** This feature is available with either the [Enterprise or Premium tier](https://docs.cloud.google.com/security-command-center/docs/service-tiers) of Security Command Center.
 
 Requesters can customize the scope of their grant requests to include only the specific roles and resources that they need within the scope of their entitlement. For more information, see [Request temporary elevated access](https://docs.cloud.google.com/iam/docs/pam-request-temporary-elevated-access) .
 

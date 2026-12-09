@@ -14,9 +14,9 @@ When you approve or deny a grant request against an entitlement, the following r
 
 - You can't approve your own request.
 
-- If the Security Command Center Premium or Enterprise tier is activated, the approval workflow can have two levels of approvals. This feature is available in [preview](https://docs.cloud.google.com/products#product-launch-stages) .
+- An approval workflow can have two levels of approvals. This feature is available in [preview](https://docs.cloud.google.com/products#product-launch-stages) .
   - An approver can be in one or both approval levels, but can only approve once.
-  - After the required number of first-level approvals are received, Privileged Access Manager sends email notifications to second-level approvers. After the required number of second-level approvals are received, the grant moves to the `active` state.
+  - After the first-level approvals reach the required number, Privileged Access Manager sends an email notification to each of the second-level approvers. After second-level approvals reach the required number, the grant moves to the `active` state.
   - If any approver denies the grant, the grant moves to the `denied` state and isn't sent to any additional approvers.
 
 - If a request isn't approved or denied, its status changes to `expired` as follows:

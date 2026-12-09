@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 Workload Identity Federation lets your deployment pipelines authenticate to Google Cloud by using OpenID Connect (OIDC) tokens to obtain short-lived Google Cloud credentials. This approach helps you avoid the maintenance overhead and security risks of managing [service account keys](https://docs.cloud.google.com/iam/docs/service-account-creds#key-types) .
 
-You can configure federation for continuous integration and continuous delivery (CI/CD) platforms such as [Azure DevOps](https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure#create-an-azure-resource-manager-service-connection-that-uses-workload-identity-federation) , [GitHub Actions](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/about-security-hardening-with-openid-connect) , [GitLab SaaS](https://docs.gitlab.com/ee/ci/secrets/id_token_authentication.html) , and [HCP Terraform](https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials/workload-identity-tokens) .
+You can configure federation for continuous integration and continuous delivery (CI/CD) platforms such as [Azure DevOps](https://learn.microsoft.com/en-us/azure/devops/pipelines/library/connect-to-azure#create-an-azure-resource-manager-service-connection-that-uses-workload-identity-federation) , [Bitbucket Pipelines](https://support.atlassian.com/bitbucket-cloud/docs/integrate-pipelines-with-resource-servers-using-oidc/) , [GitHub Actions](https://docs.github.com/en/actions/deployment/security-hardening-your-deployments/about-security-hardening-with-openid-connect) , [GitLab SaaS](https://docs.gitlab.com/ee/ci/secrets/id_token_authentication.html) , and [HCP Terraform](https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials/workload-identity-tokens) .
 
 ## Before you begin
 
@@ -101,6 +101,21 @@ Azure DevOps automatically grants the service connection's service principal acc
 2.  Click **Role assignments** .
 3.  Find the role assignment for the service connection and remove it or replace it with a role assignment that uses a less-privileged role.
 
+### Bitbucket Pipelines
+
+To configure a workload identity provider for Bitbucket Pipelines, you must obtain your workspace-specific OIDC issuer URL and audience:
+
+1.  In Bitbucket, go to your workspace or repository settings.
+
+2.  Under **Pipelines** , click **OpenID Connect** .
+
+3.  Note the following values:
+
+    - **Identity provider URL** : The workspace issuer URL, formatted as `https://api.bitbucket.org/2.0/workspaces/ `` WORKSPACE `` /pipelines-config/identity/oidc` .
+    - **Audience** : The workspace Atlassian Resource Identifier (ARI), formatted as `ari:cloud:bitbucket::workspace/ `` WORKSPACE_UUID` .
+
+Save these values for the configuration steps.
+
 ### GitHub Actions
 
 You don't need to make any configuration changes in your GitHub account.
@@ -121,7 +136,7 @@ After you [configure](https://docs.cloud.google.com/iam/docs/workload-identity-f
 
 ## Configure Workload Identity Federation
 
-Perform these steps for each Azure DevOps project, GitHub organization, GitLab group, or HCP Terraform organization.
+Perform these steps for each Azure DevOps project, Bitbucket workspace, GitHub organization, GitLab group, or HCP Terraform organization.
 
 To start configuring Workload Identity Federation, do the following:
 
@@ -163,6 +178,31 @@ google.subject=assertion.sub.split('/sc/')[1]
 ```
 
 This mapping uses the part of the `sub` claim following `/sc/` as the subject, which uniquely identifies the service connection. When you grant roles to the external identity, use the part of the **Subject identifier** that follows `/sc/` (as shown in your service connection details) as the subject.
+
+### Bitbucket Pipelines
+
+Your attribute mappings can use any of the [claims in the Bitbucket Pipelines OIDC token](https://support.atlassian.com/bitbucket-cloud/docs/integrate-pipelines-with-resource-servers-using-oidc/) . Bitbucket controls these token claim keys and values.
+
+At minimum, you must map `google.subject` to `assertion.sub` :
+
+```
+google.subject=assertion.sub
+```
+
+Other claim attributes can include the following:
+
+- `repositoryUuid` : The unique UUID of the repository—for example, `"{12345678-1234-1234-1234-123456789abc}"` .
+- `workspaceUuid` : The unique UUID of the workspace—for example, `"{87654321-4321-4321-4321-cba987654321}"` .
+- `branchName` : The name of the Git branch running the pipeline—for example, `"main"` .
+- `deploymentEnvironmentUuid` : The UUID of the deployment environment, if configured.
+
+The following attribute mapping sets `google.subject` and includes additional attributes for repository and workspace UUIDs:
+
+```
+google.subject=assertion.sub
+attribute.repository_uuid=assertion.repositoryUuid
+attribute.workspace_uuid=assertion.workspaceUuid
+```
 
 ### GitHub Actions
 
@@ -215,7 +255,7 @@ attribute.namespace_id=assertion.namespace_id
 
 ### HCP Terraform
 
-Your attribute mappings can use the claims embedded in the HCP Terraform OIDC token, including the following
+Your attribute mappings can use the claims embedded in the HCP Terraform OIDC token, including the following:
 
 - `terraform_organization_id` : Contains the unique ID of the organization—for example `org-xxxxxxxxxxxxxxxx` .
 - `terraform_workspace_id` : Contains the [unique ID of the workspace](https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings#id) —for example `ws-xxxxxxxxxxxxxxxx` .
@@ -245,6 +285,22 @@ assertion.oid=='APPLICATION_OBJECT_ID'
 ```
 
 Replace `APPLICATION_OBJECT_ID` with the Entra object ID of the Azure DevOps application.
+
+### Bitbucket Pipelines
+
+Use the following attribute condition to restrict access to tokens issued by your Bitbucket repository:
+
+```
+assertion.repositoryUuid=='REPOSITORY_UUID'
+```
+
+Replace `REPOSITORY_UUID` with the UUID of your Bitbucket repository (including the enclosing curly braces)—for example, `'{12345678-1234-1234-1234-123456789abc}'` .
+
+Optionally, extend the attribute condition to restrict access to a specific branch or deployment environment:
+
+```
+assertion.repositoryUuid=='REPOSITORY_UUID' && assertion.branchName=='main'
+```
 
 ### GitHub Actions
 
@@ -327,6 +383,14 @@ You've now collected all the information you need to create a workload identity 
 
       This ID is the application ID of the Azure Token Exchange Endpoint.
 
+    ### Bitbucket Pipelines
+
+    - **Select a provider** : **OpenID Connect (OIDC)** .
+    - **Provider name** : Name for the provider.
+    - **Provider ID** : ID for the provider. You cannot change the provider ID later.
+    - **Issuer URL** : The workspace issuer URL that [you looked up previously](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#prepare) —for example, `https://api.bitbucket.org/2.0/workspaces/ `` WORKSPACE `` /pipelines-config/identity/oidc` .
+    - **Audiences** : Select **Allowed audiences** and enter the workspace audience that [you looked up previously](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#prepare) —for example, `ari:cloud:bitbucket::workspace/ `` WORKSPACE_UUID` .
+
     ### GitHub Actions
 
     - **Select a provider** : **OpenID Connect (OIDC)** .
@@ -399,6 +463,27 @@ You've now collected all the information you need to create a workload identity 
     - `MAPPINGS` : a comma-separated list of [attribute mappings that you've identified previously](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#mappings-and-conditions)
     - `CONDITIONS` : the [attribute condition that you identified previously](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#mappings-and-conditions)
 
+    ### Bitbucket Pipelines
+
+    ```
+    gcloud iam workload-identity-pools providers create-oidc PROVIDER_ID \
+        --location="global" \
+        --workload-identity-pool="POOL_ID" \
+        --issuer-uri="ISSUER" \
+        --allowed-audiences="AUDIENCE" \
+        --attribute-mapping="MAPPINGS" \
+        --attribute-condition="CONDITIONS"
+    ```
+
+    Replace the following values:
+
+    - `PROVIDER_ID` : the unique ID for the provider
+    - `POOL_ID` : the ID of the pool
+    - `ISSUER` : the workspace issuer URL that [you looked up previously](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#prepare) —for example, `https://api.bitbucket.org/2.0/workspaces/ `` WORKSPACE `` /pipelines-config/identity/oidc`
+    - `AUDIENCE` : the workspace audience that [you looked up previously](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#prepare) —for example, `ari:cloud:bitbucket::workspace/ `` WORKSPACE_UUID`
+    - `MAPPINGS` : a comma-separated list of [attribute mappings that you've identified previously](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#mappings-and-conditions)
+    - `CONDITIONS` : the [attribute condition that you identified previously](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#mappings-and-conditions)
+
     ### GitHub Actions
 
     ```
@@ -457,7 +542,7 @@ You've now collected all the information you need to create a workload identity 
 
 ### Update attribute condition on a workload identity provider
 
-This section describes how you can update the attribute condition on an existing workload identity pool provider to restrict access to tokens issued by your GitHub organization, GitLab group, or HCP Terraform organization.
+This section describes how you can update the attribute condition on an existing workload identity pool provider to restrict access to tokens issued by your Azure DevOps organization, Bitbucket repository, GitHub organization, GitLab group, or HCP Terraform organization.
 
 To find the recommended attribute condition for your pipeline, see [Define an attribute condition](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-deployment-pipelines#conditions) .
 
@@ -492,7 +577,7 @@ Replace the following values:
 
 ## Authenticate a deployment pipeline
 
-You must perform these steps for each GitHub Actions workflow or Terraform Cloud workspace.
+You must perform these steps for each Azure DevOps pipeline, Bitbucket repository, GitHub Actions workflow, GitLab CI/CD job, or HCP Terraform workspace.
 
 ### Allow your external workload to access Google Cloud resources
 
@@ -833,6 +918,52 @@ The configuration does the following:
 3.  Creates a credential configuration file that instructs client libraries to read the ID token from `.workload_identity.jwt` and uses it to impersonate a service account.
 4.  Sets the environment variable `GOOGLE_APPLICATION_CREDENTIALS` to point to the credential configuration file.
 5.  Verifies the configuration by authenticating to Google Cloud and printing an access token.
+
+### Bitbucket Pipelines
+
+Edit your `bitbucket-pipelines.yml` file and enable OpenID Connect (OIDC) on the step:
+
+```yaml
+pipelines:
+  default:
+    - step:
+        name: Deploy to Google Cloud
+        oidc: true
+        script:
+          - WORKLOAD_IDENTITY_DIR="$(mktemp -d)"
+          - echo $BITBUCKET_STEP_OIDC_TOKEN > "$WORKLOAD_IDENTITY_DIR/.workload_identity.jwt"
+          - |
+            cat << EOF > "$WORKLOAD_IDENTITY_DIR/.workload_identity.wlconfig"
+            {
+              "type": "external_account",
+              "audience": "//iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/providers/PROVIDER_ID",
+              "subject_token_type": "urn:ietf:params:oauth:token-type:jwt",
+              "token_url": "https://sts.REGION.rep.googleapis.com/v1/token",
+              "credential_source": {
+                "file": "$WORKLOAD_IDENTITY_DIR/.workload_identity.jwt"
+              },
+              "service_account_impersonation_url": "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/SERVICE_ACCOUNT_EMAIL:generateAccessToken"
+            }
+            EOF
+          - export GOOGLE_APPLICATION_CREDENTIALS="$WORKLOAD_IDENTITY_DIR/.workload_identity.wlconfig"
+          - gcloud auth login --cred-file="$GOOGLE_APPLICATION_CREDENTIALS"
+```
+
+Replace the following values:
+
+- `PROJECT_NUMBER` : The project number of the project that contains the workload identity pool.
+- `POOL_ID` : The ID of the workload identity pool.
+- `PROVIDER_ID` : The ID of the workload identity pool provider.
+- `SERVICE_ACCOUNT_EMAIL` : The email address of the service account, if you use service account impersonation. If you use direct resource access, omit `service_account_impersonation_url` .
+- `REGION` : A region for [regional STS endpoints](https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation#sts-regional-endpoints) , if they are available. If regional endpoints aren't available, you can use `https://sts.googleapis.com/v1/token` .
+
+The configuration does the following:
+
+1.  Sets `oidc: true` to instruct Bitbucket to generate an OIDC ID token for the step in the `$BITBUCKET_STEP_OIDC_TOKEN` environment variable.
+2.  Saves the ID token to a temporary file named `.workload_identity.jwt` .
+3.  Creates an external account credential configuration file that instructs tools and client libraries to exchange the Bitbucket ID token for a federated token and impersonate the service account.
+4.  Sets `GOOGLE_APPLICATION_CREDENTIALS` to point to the configuration file.
+5.  Authenticates to Google Cloud using `gcloud` .
 
 ### GitHub Actions
 

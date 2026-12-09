@@ -17,9 +17,9 @@ Before you create an entitlement, review the following requirements and constrai
   - For [basic roles](https://docs.cloud.google.com/iam/docs/roles-overview#basic) , only `Admin` ( `roles/admin` ), `Writer` ( `roles/writer` ), and `Reader` ( `roles/reader` ) are supported. The [legacy basic roles](https://docs.cloud.google.com/iam/docs/roles-overview#legacy-basic) `Owner` , `Editor` , and `Viewer` aren't supported.
   - Don't grant service agent roles in entitlements. Some service agent roles contain very powerful permissions, and the permissions within these roles can change without notice. Instead, choose a different [predefined role](https://docs.cloud.google.com/iam/docs/roles-permissions) , or create a [custom role](https://docs.cloud.google.com/iam/docs/understanding-custom-roles) with the permissions you need.
 - **Requesters and approvers** :
-  - You can add up to 20 principals as requesters and up to 20 principals per approval level as approvers. If you add a group as a requester or approver, all group members can request or review grants, but only the individual account requesting a grant receives elevated privileges.
+  - You can add up to 20 principals as requesters and up to 20 principals per approval level as approvers. If you add a group as a requester or an approver, then all group members can request or review grants. However, only the individual account that requests a grant receives elevated privileges.
   - If automated approvals are enabled for the resource, you can add service accounts, agent identities, and workload pool identities as approvers ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ). For details, see [Configure Privileged Access Manager settings](https://docs.cloud.google.com/iam/docs/pam-configure-settings) .
-  - If Security Command Center Premium or Enterprise tier is activated, you can configure up to two sequential approval levels per entitlement and require up to five approvals per level ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ). Second-level approvers are notified after first-level approvals are complete, and the grant becomes `active` after second-level approvals are received. If any approver denies the request, the grant moves to the `denied` state without notifying additional approvers.
+  - You can configure up to two sequential approval levels per entitlement and require up to five approvals per level ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ). Privileged Access Manager notifies second-level approvers after first-level approvals are complete, and the grant moves to the `active` state after second-level approvals are received. If any approver denies the request, then the grant moves to the `denied` state, and Privileged Access Manager doesn't notify additional approvers.
 - **Existing access** : Creating an entitlement doesn't revoke permanent IAM role bindings that principals already have. To require just-in-time access, remove existing permanent role bindings separately.
 
 > **Caution:** If you include a role with `*setIamPolicy` or `iam.roles.update` permissions, such as Role Administrator ( `roles/iam.roleAdmin` ), a requester can modify IAM policies or roles during their grant window to retain permanent access after the grant expires.
@@ -103,8 +103,6 @@ You might also be able to get these permissions with [custom roles](https://docs
     - To allow role grants without approval, select **Activate access without approvals** .
 
     - To mandate approvals, do the following:
-
-      > **Note:** Adding second-level approvers and configuring the number of approvals required are available only if the [Security Command Center Premium or Enterprise tier](https://docs.cloud.google.com/security-command-center/docs/service-tiers) is activated.
 
       1.  Optional: To require approvers to enter justifications for approving requests, select **Justification required from approvers** .
 

@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/iam/docs/workforce-identity-federation-scim
 uri: https://docs.cloud.google.com/iam/docs/workforce-identity-federation-scim
 title: SCIM provisioning for Workforce Identity Federation
-description: Learn about SCIM support for Workforce Identity Federation; provision and manage users and groups in {{dynamic_data.site_values.cloud_name_short}} from your IdP.
+description: Learn about SCIM support for Workforce Identity Federation. Provision and manage users and groups in {{dynamic_data.site_values.cloud_name_short}} from your IdP.
 data_source: docs.cloud.google.com
 ---
 
@@ -15,8 +15,30 @@ If your identity provider (IdP) supports [System for Cross-domain Identity Manag
 Workforce Identity Federation SCIM support provides the following capabilities:
 
 - **Identity synchronization:** Syncs users and groups from your external IdP to Google Cloud to maintain a holistic view of workforce identities.
-- **Primary source for claims:** When SCIM is enabled for a workforce provider, Google Cloud uses the synchronized SCIM users and groups as the source of truth for both user attributes and group memberships for IAM policy evaluation.
+- **Primary source for claims:** When SCIM is enabled for a workforce identity pool provider, Google Cloud uses the synchronized SCIM users and groups as the source of truth for both user attributes and group memberships for Identity and Access Management (IAM) policy evaluation.
 - **Identity autocomplete:** Enables user and group autocomplete when granting access and sharing resources (such as Notebooks and Agents) in Gemini Enterprise.
+
+## Authentication methods
+
+Workforce Identity Federation SCIM tenants support two authentication methods for incoming SCIM provisioning requests from your IdP:
+
+- **Workload Identity Federation (Microsoft Entra ID only):** Microsoft Entra ID authenticates to Google Cloud using short-lived OAuth 2.0 access tokens from a token exchange with the Security Token Service ( `https://sts.googleapis.com/v1/token` ). Because tokens are short-lived, you don't need to store or rotate a static secret.
+
+  When you set `issuerUri` and `clientId` in `workloadIdentityFederationConfig` on a SCIM tenant, Google Cloud automatically provisions a managed workload identity pool and OIDC provider and outputs the provider `audience` URI. Google Cloud also grants the managed pool the [Workload Identity User](https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workloadIdentityUser) role on the SCIM tenant service agent ( `o- `` ORGANIZATION_ID `` - `` SCIM_TENANT_UID `` @gcp-sa-iamscim.iam.gserviceaccount.com` ).
+
+- **SCIM bearer tokens:** You generate a long-lived secret token on the SCIM tenant and configure it as a static bearer token in your IdP. This method is supported for all SCIM-compatible IdPs, including Okta and non-gallery Microsoft Entra ID applications, and requires periodic manual token rotation.
+
+> **Note:** Workload Identity Federation with short-lived credentials for SCIM is supported only for Microsoft Entra ID through the Microsoft Entra gallery applications.
+
+The following table compares the two authentication methods:
+
+| Feature                              | Workload Identity Federation                                                                                                                                | SCIM bearer token                                                                   |
+|--------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| **Credential type**                  | Short-lived OAuth 2.0 access token obtained through a token exchange with the Security Token Service ( `https://sts.googleapis.com/v1/token` )              | Long-lived bearer token ( `Authorization: Bearer `` SCIM_TOKEN` )                   |
+| **Secret rotation**                  | Not required (tokens are short-lived and managed automatically)                                                                                             | Manual rotation required                                                            |
+| **Supported IdP integrations**       | Microsoft Entra ID gallery applications ( **Google Cloud Workforce Identity Federation (SAML)** and **Google Cloud Workforce Identity Federation (OIDC)** ) | All supported IdPs (including Okta and non-gallery Microsoft Entra ID applications) |
+| **Credential limit per SCIM tenant** | One workload identity configuration ( `issuerUri` and `clientId` ) per SCIM tenant                                                                          | Up to two active SCIM tokens per SCIM tenant                                        |
+| **How to revoke or disable**         | Clear `workloadIdentityFederationConfig` on the SCIM tenant or turn off provisioning in the IdP                                                             | Delete the SCIM token on the SCIM tenant or turn off provisioning in the IdP        |
 
 ## Considerations
 
@@ -30,12 +52,15 @@ When you use Workforce Identity Federation SCIM support, the following considera
 - Each workforce identity pool supports only one SCIM tenant, linked to a single provider. You cannot enable SCIM usage ( `--scim-usage` ) on any other provider in the same pool. To configure a new SCIM tenant in the same workforce identity pool, you must first delete the existing one. To delete a SCIM tenant, use one of the following methods:
   - **Soft delete (default):** Deleting a SCIM tenant initiates a 30-day soft-delete period. During this time, the tenant is hidden and cannot be used, and you cannot create a new SCIM tenant in the same workforce identity pool.
   - **Hard delete:** To permanently and immediately delete a SCIM tenant, use the `--hard-delete` flag with the delete command. This action is irreversible and lets you create a new SCIM tenant in the same workforce identity pool immediately without waiting for the 30-day retention period. Alternatively, you can create a new workforce identity pool and a new SCIM tenant or use a workforce identity pool that hasn't previously been configured with a SCIM tenant.
+- **Disabling provisioning without deleting the SCIM tenant:** Don't delete a SCIM tenant solely to pause or stop provisioning. If SCIM usage ( `--scim-usage` ) is enabled on the workforce identity pool provider, then deleting the SCIM tenant causes all user sign-in attempts through that provider to fail. Instead, turn off provisioning in your IdP, or disable SCIM usage on the provider (by setting `--scim-usage=scim-usage-unspecified` or passing `--clear-scim-usage` ) before deleting the SCIM tenant.
+- **Workload Identity Federation configuration requirements:** When you first enable Workload Identity Federation on a new or existing SCIM tenant, you must specify both the OIDC issuer URI ( `issuerUri` ) and the client ID ( `clientId` ). The issuer URI must use the `https://` scheme, and the client ID can be up to 256 characters. Omitting either field fails with an HTTP `400 Bad Request` and `INVALID_ARGUMENT` error. Enabling or disabling Workload Identity Federation on a SCIM tenant doesn't affect existing SCIM bearer tokens on the same tenant.
 - **SCIM usage modes ( `--scim-usage` ):** We recommend that you use `enabled-for-users-groups` .
-  - **`enabled-for-users-groups` (Gemini Enterprise and Looker) (recommended):** Uses SCIM-synced user and group data as the source of claims for IAM authorization in web sign-in and OAuth sign-in workflows. Evaluates `google.subject` , `google.group` , and all configured user claims (such as `google.display_name` , `google.profile_photo` , `google.email` , `google.posix_username` , and custom `attribute.<var>KEY</var>` ). This flag is required to use [extended session length](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation) with SCIM.
+  - **`enabled-for-users-groups` (Gemini Enterprise and Looker) (recommended):** Uses SCIM-synced user and group data as the source of claims for IAM authorization in web sign-in and OAuth sign-in workflows. Evaluates `google.subject` , `google.group` , and all configured user claims (such as `google.display_name` , `google.profile_photo` , `google.email` , `google.posix_username` , and custom `attribute. `` KEY` ). This flag is required to use [extended session length](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation) with SCIM.
   - **`enabled-for-groups` (Gemini Enterprise) (not recommended):** Uses SCIM-synced groups for IAM authorization and policy evaluation. Google Cloud continues to source user attributes from IdP tokens and evaluates only `google.subject` and `google.group` mappings. This flag doesn't support [extended session length](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation) .
+  - **`scim-usage-unspecified` (default):** Disables SCIM usage on the provider so that Google Cloud sources user attributes and group memberships from IdP tokens instead of SCIM. When updating a provider, you can set `--scim-usage=scim-usage-unspecified` or pass `--clear-scim-usage` to disable SCIM usage (reported as `SCIM_USAGE_UNSPECIFIED` in API responses).
 - **Mutual exclusivity:** Setting `--scim-usage=enabled-for-users-groups` is mutually exclusive with Extra Attributes ( `extra_attributes_oauth2_client` ) and Extended Attributes ( `extended_attributes_oauth2_client` ).
 - **Extended session length:** To use [extended session length](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation) with SCIM, you must provision all users and groups and then set `--scim-usage=enabled-for-users-groups` . If `--scim-usage` is set to `enabled-for-groups` , users can still sign in, but their sessions aren't extended.
-- When you use SCIM, you map attributes in both the workforce identity pool provider and the SCIM tenant. The `google.subject` attribute must uniquely refer to the same identities. You specify `google.subject` in the workforce identity pool provider by using the `--attribute-mapping` flag and in the SCIM tenant using the `--claim-mapping` flag. Mapping non-unique identity values can cause Google Cloud to treat different IdP identities as the same identity. As a result, access that's granted to one user or group identity can extend to others, but revoking access from one might not remove it from all.
+- When you use SCIM, you map attributes in both the workforce identity pool provider and the SCIM tenant. The `google.subject` attribute must uniquely refer to the same identities. You specify `google.subject` in the workforce identity pool provider by using the `--attribute-mapping` flag and in the SCIM tenant by using the `--claim-mapping` flag. Mapping non-unique identity values can cause Google Cloud to treat different IdP identities as the same identity. As a result, access that's granted to one user or group identity can extend to others, but revoking access from one might not remove it from all.
 - If you enable SCIM usage on a provider without an attached SCIM tenant, sign-in attempts fail because Google Cloud can't find a SCIM tenant for that provider.
 - **Uniqueness enforcement:** Google Cloud validates and enforces uniqueness on attributes mapped to `google.subject` (users) and `google.group` (groups) in a SCIM tenant. If the mapped attributes provisioned by your IdP result in duplicate values for `google.subject` or `google.group` during synchronization, then provisioning fails with an HTTP `409 Conflict` error. If a mapped attribute evaluates to null or empty, provisioning fails with an HTTP `400 Bad Request` error.
 - **Attribute size limits:** The maximum size for serialized mapped user attributes (excluding `google.group` ) is 16 kB. If mapped attributes exceed this limit, sign-in attempts fail.
@@ -129,10 +154,11 @@ The following table lists the Google Cloud attributes that you can map in your S
 
 The evaluation of SCIM claim mappings depends on the `--scim-usage` mode configured on the workforce identity pool provider:
 
-- **`enabled-for-users-groups` (Gemini Enterprise and Looker) (recommended):** Evaluates `google.subject` , `google.group` , and all configured user claims (such as `google.display_name` , `google.profile_photo` , `google.email` , `google.posix_username` , and custom `attribute.<var>KEY</var>` ). Google Cloud uses SCIM claims in the following sign-in workflows:
+- **`enabled-for-users-groups` (Gemini Enterprise and Looker) (recommended):** Evaluates `google.subject` , `google.group` , and all configured user claims (such as `google.display_name` , `google.profile_photo` , `google.email` , `google.posix_username` , and custom `attribute. `` KEY` ). Google Cloud uses SCIM claims in the following sign-in workflows:
   - **Web sign-in:** When users sign in to Gemini Enterprise, Google Cloud uses the SCIM-synced user and group claims. When users sign in to other products, such as the Google Cloud console, Google Cloud uses the attributes mapped from the IdP token by the provider's `--attribute-mapping` flag.
   - **OAuth sign-in:** When users sign in to Gemini Enterprise and Looker applications that use the Workforce Identity Federation OAuth flow, Google Cloud uses the SCIM-synced user and group claims. When users sign in to other applications, Google Cloud uses the attributes mapped from the IdP token by the provider's `--attribute-mapping` flag.
 - **`enabled-for-groups` (Gemini Enterprise) (not recommended):** Evaluates only `google.subject` and `google.group` mappings and ignores any additional user claim mappings in `--claim-mapping` .
+- **`scim-usage-unspecified` (default):** Disables SCIM usage on the provider. Google Cloud ignores SCIM claim mappings and uses only the attributes mapped from the IdP token by the provider's `--attribute-mapping` flag. When updating a provider, you can set `--scim-usage=scim-usage-unspecified` or pass `--clear-scim-usage` to disable SCIM usage (reported as `SCIM_USAGE_UNSPECIFIED` in API responses).
 
 ### Example mappings for subject consistency
 
@@ -167,7 +193,7 @@ The IAM SCIM service supports the following standard SCIM protocol endpoints rel
 
 - `/ServiceProviderConfig` : retrieve the service provider configuration.
 
-> **Note:** SCIM integration with Okta does not support `Import Users` and `Import Groups` features from Google Cloud to Okta.
+> **Note:** SCIM integration with Okta does not support the **Import Users** and **Import Groups** features from Google Cloud to Okta.
 
 The following SCIM protocol endpoints aren't supported:
 
@@ -195,7 +221,7 @@ The following sections describe the limitations and deviations of the Workforce 
 
   - `totalResults` : the API does not return the actual total count of matching resources. The `totalResults` field in the response is always equal to the number of items that are returned in that response, with a maximum of 100.
 
-- **Get Group and list Groups without filter:** `GetGroup` and `ListGroups` APIs return an empty member list. To retrieve members for a specific group, use the `ListGroups` API with a member filter.
+- **Get Group and list Groups without filter:** The `GetGroup` and `ListGroups` APIs return an empty member list. To retrieve members for a specific group, use the `ListGroups` API with a member filter.
 
 - **Non-compliant JSON response with invalid tokens:** Requests that contain an invalid API token return an `HTTP 401` status code from Google Cloud. The response is not valid JSON as required by the SCIM specification.
 

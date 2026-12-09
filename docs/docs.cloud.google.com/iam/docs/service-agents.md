@@ -1424,53 +1424,58 @@ Google Cloud can introduce new service agents at any time, both for existing ser
 <p>Granted on the project.</p></td>
 </tr>
 <tr class="odd">
+<td>Google Cloud Dataproc Environment Build Service Agent Service agent for <code>dataproc.googleapis.com</code> .
+<p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-dataprocenvbld.iam.gserviceaccount.com</code></p></td>
+<td>None</td>
+</tr>
+<tr class="even">
 <td>Google Cloud Dataproc Resource Manager Node Service Agent <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>dataprocrm.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-dataprocrmnode.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dataprocrm#dataprocrm.nodeServiceAgent">Dataproc Resource Manager Node Service Agent</a><br />
 ( <code>roles/dataprocrm.nodeServiceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Google Cloud Dataproc Service Agent <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>dataproc.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @dataproc-accounts.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc#dataproc.serviceAgent">Dataproc Service Agent</a><br />
 ( <code>roles/dataproc.serviceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Google Cloud Functions Service Agent <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>cloudfunctions.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcf-admin-robot.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/cloudfunctions#cloudfunctions.serviceAgent">(Deprecated) Cloud Functions Service Agent</a><br />
 ( <code>roles/cloudfunctions.serviceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Google Cloud ML Engine Service Agent <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>ml.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @cloud-ml.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/ml#ml.serviceAgent">AI Platform Service Agent</a><br />
 ( <code>roles/ml.serviceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Google Cloud NetApp Volumes Service Account <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>netapp.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-netapp.iam.gserviceaccount.com</code></p></td>
 <td>None</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Google Cloud Network Security Authz Service Account Service agent for <code>networksecurity.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-ns-authz.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networksecurity#networksecurity.authzServiceAgent">Network Security Authz Service Agent</a><br />
 ( <code>roles/networksecurity.authzServiceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Google Cloud OS Config Rollout Service Agent Service agent for <code>osconfig.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-osconfig-rollout.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/osconfig#osconfig.rolloutServiceAgent">Cloud OS Config Rollout Service Agent</a><br />
 ( <code>roles/osconfig.rolloutServiceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Google Cloud OS Config Rollout Service Agent Service agent for <code>osconfig.googleapis.com</code> .
 <p>For the folder:</p>
 <ul>
@@ -1482,14 +1487,14 @@ Google Cloud can introduce new service agents at any time, both for existing ser
 </ul></td>
 <td>None</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Google Cloud OS Config Service Agent <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>osconfig.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-osconfig.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/osconfig#osconfig.serviceAgent">Cloud OS Config Service Agent</a><br />
 ( <code>roles/osconfig.serviceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Google Cloud OS Config Service Agent Service agent for <code>osconfig.googleapis.com</code> .
 <p>For the folder:</p>
 <ul>
@@ -1501,101 +1506,106 @@ Google Cloud can introduce new service agents at any time, both for existing ser
 </ul></td>
 <td>None</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Google Cloud Run AI Bundle Service Agent Service agent for <code>run.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-run-ai.iam.gserviceaccount.com</code></p></td>
 <td>None</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Google Cloud Run Service Agent <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>run.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @serverless-robot-prod.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/run#run.serviceAgent">Cloud Run Service Agent</a><br />
 ( <code>roles/run.serviceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Google Cloud Service Extensions Service Account Service agent for <code>networkservices.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-dep.iam.gserviceaccount.com</code></p></td>
 <td>None</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Google Container Registry Service Agent <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>containerregistry.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @containerregistry.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/containerregistry#containerregistry.ServiceAgent">Container Registry Service Agent</a><br />
 ( <code>roles/containerregistry.ServiceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Google Storage Service Agent Service agent for <code>storage.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gs-project-accounts.iam.gserviceaccount.com</code></p></td>
 <td>None</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>IAP Service Account <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>iap.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-iap.iam.gserviceaccount.com</code></p></td>
 <td>None</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Identity Pool Resource Identity Service agent for <code>iam.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-ri-identitypool.iam.gserviceaccount.com</code></p></td>
 <td>None</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Infra Spanner Production Service Account Service agent for <code>spanner.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-global-spanner.iam.gserviceaccount.com</code></p></td>
 <td>None</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Infrastructure Manager Service Account <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>config.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-config.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/cloudconfig#cloudconfig.serviceAgent">Infrastructure Manager Service Agent</a><br />
 ( <code>roles/cloudconfig.serviceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Infrastructure Manager Worker Service Account Service agent for <code>config.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-config-worker.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/config#config.agent">Cloud Infrastructure Manager Agent</a><br />
 ( <code>roles/config.agent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Integrated Vulnerability Scanner Service Account Service agent for <code>securitycenter.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-ivs.iam.gserviceaccount.com</code></p></td>
 <td>None</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Internal Cloud Firestore Spanner Service Agent Service agent for <code>firestore.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-fs-spanner.iam.gserviceaccount.com</code></p></td>
 <td>None</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>KRM API Hosting Service Account Service agent for <code>krmapihosting.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-krmapihosting.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/krmapihosting#krmapihosting.serviceAgent">KRM API Hosting Service Agent</a><br />
 ( <code>roles/krmapihosting.serviceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>KRM API Hosting Service Account Service agent for <code>krmapihosting.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-krmapihosting-dataplane.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/krmapihosting#krmapihosting.anthosApiEndpointServiceAgent">KRM API Hosting AnthosApiEndpoint Service Agent</a><br />
 ( <code>roles/krmapihosting.anthosApiEndpointServiceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Kubernetes Engine Node Service Agent Service agent for <code>container.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-gkenode.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/container#container.defaultNodeServiceAgent">Kubernetes Engine Default Node Service Agent</a><br />
 ( <code>roles/container.defaultNodeServiceAgent</code> )</p>
 <p>Granted on the project.</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Kubernetes Engine Service Agent <a href="https://docs.cloud.google.com/iam/docs/service-account-types#primary">Primary service agent</a> for <code>container.googleapis.com</code> .
 <p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @container-engine-robot.iam.gserviceaccount.com</code></p></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/container#container.serviceAgent">Kubernetes Engine Service Agent</a><br />
 ( <code>roles/container.serviceAgent</code> )</p>
 <p>Granted on the project.</p></td>
+</tr>
+<tr class="even">
+<td>Lakehouse Catalog-level Service Agent Service agent for <code>biglake.googleapis.com</code> .
+<p><code>c- </code><var translate="no"> PROJECT_NUMBER </var><code> - </code><var translate="no"> IDENTIFIER </var><code> @gcp-sa-lakehouse.iam.gserviceaccount.com</code></p></td>
+<td>None</td>
 </tr>
 <tr class="odd">
 <td>Lakehouse Service Agent Service agent for <code>biglake.googleapis.com</code> .
@@ -2079,6 +2089,16 @@ Google Cloud can introduce new service agents at any time, both for existing ser
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.tuningServiceAgent">Vertex AI Tuning Service Agent</a><br />
 ( <code>roles/aiplatform.tuningServiceAgent</code> )</p>
 <p>Granted on the project.</p></td>
+</tr>
+<tr class="even">
+<td>Vertex AI Managed RL Service Agent Service agent for <code>aiplatform.googleapis.com</code> .
+<p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-aiplatform-rl.iam.gserviceaccount.com</code></p></td>
+<td>None</td>
+</tr>
+<tr class="odd">
+<td>Vertex AI Managed RL Workload Service Agent Service agent for <code>aiplatform.googleapis.com</code> .
+<p><code>service- </code><var translate="no"> PROJECT_NUMBER </var><code> @gcp-sa-aiplatform-rlw.iam.gserviceaccount.com</code></p></td>
+<td>None</td>
 </tr>
 <tr class="even">
 <td>Vertex AI Model Monitoring Service Agent Service agent for <code>aiplatform.googleapis.com</code> .

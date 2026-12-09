@@ -43,7 +43,7 @@ When you request a grant against an entitlement, the following rules and limits 
 
     For entitlements that are inherited from a parent folder or organization, the scope of the grant is automatically adjusted to the selected organization, folder, or project. You can request a grant against the inherited entitlement at the child resource level. This feature is available in [preview](https://docs.cloud.google.com/products#product-launch-stages) .
 
-4.  If the Security Command Center Premium or Enterprise tier is activated, then you can customize the scope of your grant request to include only some specific roles and resources. This feature is available in [preview](https://docs.cloud.google.com/products#product-launch-stages) .
+4.  You can customize the scope of your grant request to include only some specific roles and resources. This feature is available in [preview](https://docs.cloud.google.com/products#product-launch-stages) .
 
     1.  Turn on the **Customize scope** toggle.
     2.  Add the required resource filters. You can add up to five resource filters.

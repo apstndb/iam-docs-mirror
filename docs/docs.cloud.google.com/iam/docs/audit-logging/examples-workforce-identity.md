@@ -274,7 +274,7 @@ The Cloud Audit Logs entry for SAML providers can additionally contain signing k
 
 ### Logs for failed sign-in
 
-This section provides an example Cloud Audit Logs entry that is logged as a result of a failed sign-in. In this example, the user, `user@example.com` attempts to sign-in using a provider `locations/global/workforcePools/my-pool/providers/my-provider` but is denied access due to an attribute condition not being satisfied. In this case, the following Cloud Audit Logs entry is generated:
+This section provides an example Cloud Audit Logs entry that is logged as a result of a failed sign-in. In this example, the user, `user@example.com` attempts to sign in using a provider `locations/global/workforcePools/my-pool/providers/my-provider` but is denied access due to an attribute condition not being satisfied. In this case, the following Cloud Audit Logs entry is generated:
 
 ```
 {
@@ -390,6 +390,197 @@ The following example shows an audit log entry for a request to exchange a token
   "resource": {
     "type": "audited_resource"
   }
+}
+```
+
+## Logs for extended session length and background attribute refresh
+
+When you configure [extended session length](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation) for Workforce Identity Federation, Google Cloud writes the following logs:
+
+- Cloud Audit Logs Data Access audit logs during OAuth sign-in and token exchange.
+- Platform logs in Cloud Logging when refreshing user attributes in the background.
+
+For troubleshooting guidance, see [Extended session length and background attribute refresh errors](https://docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation#extended-session-length-errors) .
+
+The following sections describe these logs in more detail and provide example log entries.
+
+### Logs for OAuth sign-in when Google Cloud doesn't extend the session
+
+Even when a session length policy in an Access Context Manager `GcpUserAccessBinding` resource matches an OAuth sign-in request, Google Cloud might not grant an extended session. When Google Cloud can't grant the extended session, Security Token Service ( `sts.googleapis.com` ) logs the reason in the `protoPayload.metadata.extendedSessionNotProvidedReason` field of the Data Access audit log entry for `OauthSignIn` . The reason is typically either the configuration of the workforce identity pool provider or a missing IdP refresh token. For example, the following audit log entry reports that Google Cloud didn't grant an extended session because a refresh token is missing:
+
+```
+{
+  "protoPayload": {
+    "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+    "status": {},
+    "authenticationInfo": {
+      "principalSubject": "eb532265-7206-4479-a6f6-44f08d6b2f0b"
+    },
+    "requestMetadata": {
+      "callerIp": "203.0.113.10",
+      "callerSuppliedUserAgent": "Mozilla/5.0"
+    },
+    "serviceName": "sts.googleapis.com",
+    "methodName": "google.identity.sts.SecurityTokenService.OauthSignIn",
+    "authorizationInfo": [
+      {
+        "resource": "locations/global/workforcePools/my-pool/providers/my-oidc-provider",
+        "permission": "sts.identityProviders.checkLogging",
+        "granted": true
+      }
+    ],
+    "resourceName": "locations/global/workforcePools/my-pool/providers/my-oidc-provider",
+    "request": {
+      "@type": "type.googleapis.com/google.identity.sts.SecurityTokenService.OauthSignInRequest",
+      "provider": "//iam.googleapis.com/locations/global/workforcePools/my-pool/providers/my-oidc-provider"
+    },
+    "metadata": {
+      "@type": "type.googleapis.com/google.protobuf.Struct",
+      "clientDisplayName": "Gemini Enterprise mobile Android",
+      "clientId": "1234567890-example.apps.googleusercontent.com",
+      "extendedSessionNotProvidedReason": "Google Cloud didn't apply the extended session length policy because the external identity provider didn't return an OAuth refresh token. Add the 'offline_access' scope to the workforce identity pool provider's 'additionalScopes' field and enable offline access in the external identity provider. For more information, see https://cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation.",
+      "mappedPrincipal": "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/alex@example.com",
+      "requestedScopes": [
+        "openid",
+        "offline_access",
+        "https://www.googleapis.com/auth/cloud-platform"
+      ]
+    }
+  },
+  "insertId": "7c6b5a4d3e",
+  "resource": {
+    "type": "audited_resource",
+    "labels": {
+      "method": "google.identity.sts.SecurityTokenService.OauthSignIn",
+      "service": "sts.googleapis.com"
+    }
+  },
+  "timestamp": "2026-10-23T08:00:00.000000000Z",
+  "severity": "INFO",
+  "logName": "organizations/123456789012/logs/cloudaudit.googleapis.com%2Fdata_access",
+  "receiveTimestamp": "2026-10-23T08:00:00.500000000Z"
+}
+```
+
+### Logs for OAuth token exchange with extended session length
+
+When an authorization code or refresh token is exchanged and a refresh token is issued for an extended session, the Data Access audit log entry for `ExchangeOauthToken` includes the `protoPayload.metadata.refresh_token_expire_time` field. This field indicates when the extended session expires, as shown in the following example:
+
+```
+{
+  "protoPayload": {
+    "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+    "status": {},
+    "authenticationInfo": {
+      "principalSubject": "alex@example.com"
+    },
+    "requestMetadata": {
+      "callerIp": "203.0.113.10",
+      "callerSuppliedUserAgent": "Mozilla/5.0"
+    },
+    "serviceName": "sts.googleapis.com",
+    "methodName": "google.identity.sts.v1.SecurityTokenService.ExchangeOauthToken",
+    "authorizationInfo": [
+      {
+        "resource": "locations/global/workforcePools/my-pool/providers/my-oidc-provider",
+        "permission": "sts.identityProviders.checkLogging",
+        "granted": true
+      }
+    ],
+    "resourceName": "locations/global/workforcePools/my-pool/providers/my-oidc-provider",
+    "metadata": {
+      "@type": "type.googleapis.com/google.protobuf.Struct",
+      "client_id": "1234567890-example.apps.googleusercontent.com",
+      "client_display_name": "Gemini Enterprise mobile Android",
+      "mapped_principal": "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/alex@example.com",
+      "refresh_token_expire_time": "2027-01-21T08:00:00Z",
+      "requested_scopes": [
+        "openid",
+        "offline_access",
+        "https://www.googleapis.com/auth/cloud-platform"
+      ]
+    }
+  },
+  "insertId": "1a2b3c4d5e",
+  "resource": {
+    "type": "audited_resource",
+    "labels": {
+      "method": "google.identity.sts.v1.SecurityTokenService.ExchangeOauthToken",
+      "service": "sts.googleapis.com"
+    }
+  },
+  "timestamp": "2026-10-23T08:00:01.000000000Z",
+  "severity": "INFO",
+  "logName": "organizations/123456789012/logs/cloudaudit.googleapis.com%2Fdata_access",
+  "receiveTimestamp": "2026-10-23T08:00:01.500000000Z"
+}
+```
+
+### Platform logs for background attribute refresh
+
+For OIDC workforce identity pool providers that use background attribute refresh, Workforce Identity Federation writes `WorkforcePoolAttributeSyncEventLog` platform log entries to the `iam.googleapis.com/workforce_pool_attribute_sync` log on the `iam.googleapis.com/WorkforcePoolProvider` monitored resource.
+
+#### Failed background attribute refresh
+
+Workforce Identity Federation writes a `severity=ERROR` platform log entry whenever a background attribute refresh fails for one of the following reasons:
+
+- An expired IdP refresh token
+- An unreachable IdP endpoint
+- A provider misconfiguration
+- An attribute mapping error
+
+The following example shows a platform log entry for a failed background attribute refresh:
+
+```
+{
+  "insertId": "9f8e7d6c5b",
+  "jsonPayload": {
+    "@type": "type.googleapis.com/google.iam.admin.v1.WorkforcePoolAttributeSyncEventLog",
+    "failureReason": "IDP_REFRESH_TOKEN_EXHAUSTED_OR_EXPIRED",
+    "message": "Workforce Identity Federation couldn't refresh user attributes because the OAuth refresh token from the external identity provider expired or was revoked. Ask the user to sign in again to establish a new session. For more information, see https://cloud.google.com/iam/docs/configuring-workforce-identity-federation.",
+    "subject": "alex@example.com"
+  },
+  "resource": {
+    "type": "iam.googleapis.com/WorkforcePoolProvider",
+    "labels": {
+      "location": "global",
+      "pool_id": "my-pool",
+      "provider_id": "my-oidc-provider",
+      "resource_container": "organizations/123456789012"
+    }
+  },
+  "timestamp": "2026-10-23T20:00:00.000000000Z",
+  "severity": "ERROR",
+  "logName": "organizations/123456789012/logs/iam.googleapis.com%2Fworkforce_pool_attribute_sync",
+  "receiveTimestamp": "2026-10-23T20:00:00.250000000Z"
+}
+```
+
+#### Successful background attribute refresh
+
+When you enable detailed audit logging ( `--detailed-audit-logging` ) on the workforce identity pool provider, Workforce Identity Federation writes a `severity=INFO` platform log entry that contains the updated attributes each time a background attribute refresh succeeds:
+
+```
+{
+  "insertId": "4b3a2c1d0e",
+  "jsonPayload": {
+    "@type": "type.googleapis.com/google.iam.admin.v1.WorkforcePoolAttributeSyncEventLog",
+    "message": "Workforce Identity Federation refreshed the user attributes from the external identity provider. Updated attributes: {\"google\":{\"display_name\":\"Alex Rivera\",\"groups\":[\"analysts\",\"eng\"],\"subject\":\"alex@example.com\"}}",
+    "subject": "alex@example.com"
+  },
+  "resource": {
+    "type": "iam.googleapis.com/WorkforcePoolProvider",
+    "labels": {
+      "location": "global",
+      "pool_id": "my-pool",
+      "provider_id": "my-oidc-provider",
+      "resource_container": "organizations/123456789012"
+    }
+  },
+  "timestamp": "2026-10-23T20:00:00.000000000Z",
+  "severity": "INFO",
+  "logName": "organizations/123456789012/logs/iam.googleapis.com%2Fworkforce_pool_attribute_sync",
+  "receiveTimestamp": "2026-10-23T20:00:00.250000000Z"
 }
 ```
 

@@ -6,11 +6,9 @@ description: Configure 3-legged OAuth auth providers in Agent Identity auth mana
 data_source: docs.cloud.google.com
 ---
 
-To grant your agent access to external tools and services (such as Jira tasks or GitHub repositories) on behalf of a specific end user, configure a 3-legged OAuth auth provider in the Agent Identity auth manager.
+Three-legged OAuth auth providers in the Agent Identity auth manager let your agents access external tools and services, such as Jira tasks or GitHub repositories, on behalf of a specific end user. Because the auth manager handles user consent, credentials, and token storage, you don't need to write custom code to manage authentication flows.
 
-By managing credentials and tokens, 3-legged OAuth auth providers remove the need for custom code to handle authentication flows.
-
-> **Important:** This document shows how to authenticate by using the Agent Identity API. We recommend using the Agent Identity API because the [IAM Connectors API](https://docs.cloud.google.com/iam/docs/auth-with-3lo) ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ) will not be [generally available](https://docs.cloud.google.com/products#product-launch-stages) . If you are using the IAM Connectors API, then [migrate to the Agent Identity API](https://docs.cloud.google.com/iam/docs/migrate-to-agent-identity-api) .
+> **Important:** This document shows how to authenticate by using the Agent Identity API. We recommend using the Agent Identity API because the [IAM Connectors API](https://docs.cloud.google.com/iam/docs/auth-with-3lo) ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ) won't be [generally available](https://docs.cloud.google.com/products#product-launch-stages) . If you're using the IAM Connectors API, then [migrate to the Agent Identity API](https://docs.cloud.google.com/iam/docs/migrate-to-agent-identity-api) .
 
 ## 3-legged OAuth workflow
 
@@ -381,7 +379,7 @@ If you're connecting to a third-party service outside of Google Cloud, obtain th
 
 When you configure your OAuth client credentials, you must register the auth provider's dedicated callback redirect URI.
 
-1.  Construct the redirect URI using the following template:
+1.  Construct the redirect URI by using the following template:
 
     ```
     https://agentidentitycredentials.googleapis.com/v1/projects/PROJECT_ID/locations/LOCATION/authProviders/AUTH_PROVIDER_NAME/oauthcallback
@@ -390,7 +388,7 @@ When you configure your OAuth client credentials, you must register the auth pro
     Replace the following:
 
     - `PROJECT_ID` : Your Google Cloud project ID.
-    - `LOCATION` : The region where your auth provider will be deployed (for example, `us-west1` ).
+    - `LOCATION` : The [region or multi-region](https://docs.cloud.google.com/iam/docs/agent-identity-locations) where your auth provider is deployed (for example, `us-west1` ).
     - `AUTH_PROVIDER_NAME` : The name of your auth provider.
 
     For example:
@@ -398,6 +396,8 @@ When you configure your OAuth client credentials, you must register the auth pro
     ```
     https://agentidentitycredentials.googleapis.com/v1/projects/my-project/locations/us-west1/authProviders/bigquery-mcp-3lo-authprovider/oauthcallback
     ```
+
+    > **Note:** This guide uses the default global endpoint. To help meet data residency or sovereignty requirements, see [Configure regional and multi-regional endpoints for Agent Identity](https://docs.cloud.google.com/iam/docs/configure-regional-endpoints#oauth-callback-host-matching) .
 
 2.  If you're connecting to Google Cloud services (such as BigQuery), you can configure the consent screen and create OAuth client credentials in the Google Cloud console:
 
@@ -755,7 +755,7 @@ Implement a validation endpoint on your web server (the same URI provided as `co
 
 1.  Receive `user_id_validation_state` , `auth_provider_name` , and `uuid` as query parameters.
 2.  Retrieve the `user_id` and `consent_nonce` values from your session storage. If multiple authorization flows run concurrently, use the `uuid` to match the correct session.
-3.  Call the auth provider's `FinalizeCredentials` API with these parameters.
+3.  Call the auth provider's `FinalizeCredentials` API method with these parameters.
 4.  Close the authorization window upon receiving a success response.
 
 ##### Example: FastAPI validation endpoint ( `main.py` )
@@ -831,7 +831,7 @@ When you deploy your agent to Google Cloud, ensure that Agent Identity is enable
 
 ### Agent CLI
 
-If you're using the Agent Development Kit (ADK) and the Agent CLI, do the following to deploy your agent with Agent Identity enabled:
+If you're using the ADK and the Agent CLI, do the following to deploy your agent with Agent Identity enabled:
 
 1.  In your agent application folder, create a configuration file named `.agent_engine_config.json` to enable Agent Identity:
 
@@ -904,6 +904,8 @@ Replace the following:
 
 - [Troubleshoot Agent Identity authentication issues](https://docs.cloud.google.com/iam/docs/troubleshoot-auth-manager)
 - [Agent Identity overview](https://docs.cloud.google.com/iam/docs/agent-identity-overview)
+- [Configure regional and multi-regional endpoints for Agent Identity](https://docs.cloud.google.com/iam/docs/configure-regional-endpoints)
+- [Agent Identity locations](https://docs.cloud.google.com/iam/docs/agent-identity-locations)
 - [Authenticate using 2-legged OAuth with auth manager](https://docs.cloud.google.com/iam/docs/auth-with-2lo-v2)
 - [Authenticate using API key with auth manager](https://docs.cloud.google.com/iam/docs/auth-with-api-key-v2)
 - [Manage Agent Identity auth providers](https://docs.cloud.google.com/iam/docs/manage-auth-providers-v2)

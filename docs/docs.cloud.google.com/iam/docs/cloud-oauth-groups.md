@@ -6,10 +6,6 @@ description: Retrieve enterprise group memberships for an authenticated workforc
 data_source: docs.cloud.google.com
 ---
 
-> **Preview**
->
-> This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
-
 This guide describes how to retrieve enterprise group memberships for authenticated workforce users by using the `/groups` endpoint in the Cloud OAuth API ( `cloudoauth.googleapis.com` ).
 
 The `/groups` endpoint serves as a distributed claims endpoint for OpenID Connect (OIDC) integrations, returning paginated enterprise group memberships for users in SCIM-enabled and non-SCIM workforce identity pools.

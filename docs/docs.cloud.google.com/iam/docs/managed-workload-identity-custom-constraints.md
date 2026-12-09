@@ -43,27 +43,25 @@ You might also be able to get the required permissions through [custom roles](ht
 
 The following table lists the Identity and Access Management resources that you can reference in custom constraints.
 
-| Resource                                                                              | Field                  |
-|---------------------------------------------------------------------------------------|------------------------|
-| iam.googleapis.com/WorkloadIdentityPool                                               | `resource.description` |
-| `resource.disabled`                                                                   |                        |
-| `resource.displayName`                                                                |                        |
-| `resource.inlineCertificateIssuanceConfig.caPools`                                    |                        |
-| `resource.inlineCertificateIssuanceConfig.keyAlgorithm`                               |                        |
-| `resource.inlineCertificateIssuanceConfig.lifetime`                                   |                        |
-| `resource.inlineCertificateIssuanceConfig.rotationWindowPercentage`                   |                        |
-| `resource.inlineCertificateIssuanceConfig.useDefaultSharedCa`                         |                        |
-| `resource.inlineTrustConfig.additionalTrustBundles[*].intermediateCas.pemCertificate` |                        |
-| `resource.inlineTrustConfig.additionalTrustBundles[*].trustAnchors.pemCertificate`    |                        |
-| `resource.inlineTrustConfig.additionalTrustBundles[*].trustDefaultSharedCa`           |                        |
-| `resource.mode`                                                                       |                        |
-| `resource.name`                                                                       |                        |
-| iam.googleapis.com/WorkloadIdentityPoolManagedIdentity                                | `resource.description` |
-| `resource.disabled`                                                                   |                        |
-| `resource.name`                                                                       |                        |
-| iam.googleapis.com/WorkloadIdentityPoolNamespace                                      | `resource.description` |
-| `resource.disabled`                                                                   |                        |
-| `resource.name`                                                                       |                        |
+| Resource                                                                    | Field                  |
+|-----------------------------------------------------------------------------|------------------------|
+| iam.googleapis.com/WorkloadIdentityPool                                     | `resource.description` |
+| `resource.disabled`                                                         |                        |
+| `resource.displayName`                                                      |                        |
+| `resource.inlineCertificateIssuanceConfig.caPools`                          |                        |
+| `resource.inlineCertificateIssuanceConfig.keyAlgorithm`                     |                        |
+| `resource.inlineCertificateIssuanceConfig.lifetime`                         |                        |
+| `resource.inlineCertificateIssuanceConfig.rotationWindowPercentage`         |                        |
+| `resource.inlineCertificateIssuanceConfig.useDefaultSharedCa`               |                        |
+| `resource.inlineTrustConfig.additionalTrustBundles[*].trustDefaultSharedCa` |                        |
+| `resource.mode`                                                             |                        |
+| `resource.name`                                                             |                        |
+| iam.googleapis.com/WorkloadIdentityPoolManagedIdentity                      | `resource.description` |
+| `resource.disabled`                                                         |                        |
+| `resource.name`                                                             |                        |
+| iam.googleapis.com/WorkloadIdentityPoolNamespace                            | `resource.description` |
+| `resource.disabled`                                                         |                        |
+| `resource.name`                                                             |                        |
 
 ## Set up a custom constraint
 

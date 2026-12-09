@@ -63,6 +63,18 @@ If the target resource and the resource that provides access logs for the simula
 
 If the target resource and some supported resources with relevant allow policies aren't in the same perimeter, the requests succeeds, but the results might be incomplete. For example, if you're simulating a policy for a project in a perimeter, the results won't include the allow policy of the project's parent organization, because organizations are always outside of VPC Service Controls perimeters. To get more complete results, you can configure [ingress and egress rules](https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules) for the perimeter.
 
+To run allow policy simulations on projects protected by a VPC Service Controls perimeter, you must also configure an [ingress rule](https://docs.cloud.google.com/vpc-service-controls/docs/ingress-egress-rules) on the perimeter that allows internal Policy Simulator service checks for those projects:
+
+- **From:**
+  - **Identity:** `ANY_IDENTITY` . Narrower identity types, specific principals, and access levels don't match because internal background replay checks don't include caller identity or source context.
+  - **Source:** All sources ( `*` ).
+- **To:**
+  - **Resources:** Only the specific target projects where you run allow policy simulations (don't use `*` ).
+  - **Roles (recommended):** Specify an organization-level [custom IAM role](https://docs.cloud.google.com/iam/docs/creating-custom-roles) in `ingressTo.roles` that contains only the `policysimulator.replays.create` permission. Project-level custom roles aren't supported in ingress rules. For details, see [Configure IAM roles in ingress and egress rules](https://docs.cloud.google.com/vpc-service-controls/docs/configure-iam-roles) .
+  - **Operations (alternative):** If you use `ingressTo.operations` instead of `ingressTo.roles` , specify service `policysimulator.googleapis.com` with all methods ( `*` ). Method-level and permission-level selectors aren't supported for `policysimulator.googleapis.com` in `ingressTo.operations` , so this option exposes all Policy Simulator API methods on the listed projects.
+
+> **Warning:** Pairing `ANY_IDENTITY` with all sources ( `*` ) disables VPC Service Controls identity and network-origin checks from outside the perimeter, including the public internet, for the allowed actions on the listed projects. Because internal background replay checks use the `policysimulator.replays.create` permission—the same permission required by `CreateReplay` —this ingress rule lets any external caller with `policysimulator.replays.create` on those projects run simulations from any origin (or call any Policy Simulator API method if you allow all methods for `policysimulator.googleapis.com` ). Because this workaround relies on IAM to restrict callers, scope **Resources** strictly to the affected projects, minimize IAM grants of `policysimulator.replays.create` on those projects, and prefer a minimal organization-level custom role in `ingressTo.roles` over `roles/policysimulator.admin` or all methods ( `*` ).
+
 For more details about how VPC Service Controls works with Policy Simulator, see the [Policy Simulator entry in the VPC Service Controls supported products table](https://docs.cloud.google.com/vpc-service-controls/docs/supported-products#table_iam_policy_simulator) .
 
 ## What's next

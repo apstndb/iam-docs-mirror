@@ -43,39 +43,35 @@ You might also be able to get the required permissions through [custom roles](ht
 
 The following table lists the Identity and Access Management resources that you can reference in custom constraints.
 
-| Resource                                                                              | Field                         |
-|---------------------------------------------------------------------------------------|-------------------------------|
-| iam.googleapis.com/WorkloadIdentityPool                                               | `resource.description`        |
-| `resource.disabled`                                                                   |                               |
-| `resource.displayName`                                                                |                               |
-| `resource.inlineCertificateIssuanceConfig.caPools`                                    |                               |
-| `resource.inlineCertificateIssuanceConfig.keyAlgorithm`                               |                               |
-| `resource.inlineCertificateIssuanceConfig.lifetime`                                   |                               |
-| `resource.inlineCertificateIssuanceConfig.rotationWindowPercentage`                   |                               |
-| `resource.inlineCertificateIssuanceConfig.useDefaultSharedCa`                         |                               |
-| `resource.inlineTrustConfig.additionalTrustBundles[*].intermediateCas.pemCertificate` |                               |
-| `resource.inlineTrustConfig.additionalTrustBundles[*].trustAnchors.pemCertificate`    |                               |
-| `resource.inlineTrustConfig.additionalTrustBundles[*].trustDefaultSharedCa`           |                               |
-| `resource.mode`                                                                       |                               |
-| `resource.name`                                                                       |                               |
-| iam.googleapis.com/WorkloadIdentityPoolProvider                                       | `resource.attributeCondition` |
-| `resource.attributeMapping`                                                           |                               |
-| `resource.aws.accountId`                                                              |                               |
-| `resource.aws.stsUri`                                                                 |                               |
-| `resource.description`                                                                |                               |
-| `resource.disabled`                                                                   |                               |
-| `resource.displayName`                                                                |                               |
-| `resource.name`                                                                       |                               |
-| `resource.oidc.allowedAudiences`                                                      |                               |
-| `resource.oidc.issuerUri`                                                             |                               |
-| `resource.oidc.jwksJson`                                                              |                               |
-| `resource.saml.idpMetadataXml`                                                        |                               |
-| `resource.x509.trustStore.intermediateCas.pemCertificate`                             |                               |
-| `resource.x509.trustStore.trustAnchors.pemCertificate`                                |                               |
-| `resource.x509.trustStore.trustDefaultSharedCa`                                       |                               |
-| iam.googleapis.com/WorkloadIdentityPoolProviderKey                                    | `resource.keyData.keySpec`    |
-| `resource.name`                                                                       |                               |
-| `resource.use`                                                                        |                               |
+| Resource                                                                    | Field                      |
+|-----------------------------------------------------------------------------|----------------------------|
+| iam.googleapis.com/WorkloadIdentityPool                                     | `resource.description`     |
+| `resource.disabled`                                                         |                            |
+| `resource.displayName`                                                      |                            |
+| `resource.inlineCertificateIssuanceConfig.caPools`                          |                            |
+| `resource.inlineCertificateIssuanceConfig.keyAlgorithm`                     |                            |
+| `resource.inlineCertificateIssuanceConfig.lifetime`                         |                            |
+| `resource.inlineCertificateIssuanceConfig.rotationWindowPercentage`         |                            |
+| `resource.inlineCertificateIssuanceConfig.useDefaultSharedCa`               |                            |
+| `resource.inlineTrustConfig.additionalTrustBundles[*].trustDefaultSharedCa` |                            |
+| `resource.mode`                                                             |                            |
+| `resource.name`                                                             |                            |
+| iam.googleapis.com/WorkloadIdentityPoolProvider                             | `resource.actorProviders`  |
+| `resource.attributeCondition`                                               |                            |
+| `resource.attributeMapping`                                                 |                            |
+| `resource.aws.accountId`                                                    |                            |
+| `resource.aws.stsUri`                                                       |                            |
+| `resource.description`                                                      |                            |
+| `resource.disabled`                                                         |                            |
+| `resource.displayName`                                                      |                            |
+| `resource.name`                                                             |                            |
+| `resource.oidc.allowedAudiences`                                            |                            |
+| `resource.oidc.discoveryUri`                                                |                            |
+| `resource.oidc.issuerUri`                                                   |                            |
+| `resource.x509.trustStore.trustDefaultSharedCa`                             |                            |
+| iam.googleapis.com/WorkloadIdentityPoolProviderKey                          | `resource.keyData.keySpec` |
+| `resource.name`                                                             |                            |
+| `resource.use`                                                              |                            |
 
 ## Set up a custom constraint
 

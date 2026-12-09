@@ -136,6 +136,43 @@ To resolve this error, grant the **Agent Identity User** ( `roles/agentidentity.
 - If this error occurs during local development ( `uv run adk web` or `uvicorn` ), ensure that you have granted the role to your personal user account ( `user: `` USER_EMAIL` ).
 - If this error occurs when interacting with a deployed agent, ensure that you have granted the role to your agent's SPIFFE ID principal ( `principal://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/resources/aiplatform/projects/ `` PROJECT_NUMBER `` /locations/ `` LOCATION `` /reasoningEngines/ `` ENGINE_ID` ).
 
+## Global endpoint requests blocked ( `constraints/gcp.restrictEndpointUsage` )
+
+If you send requests to the default global endpoint ( `agentidentity.googleapis.com` or `agentidentitycredentials.googleapis.com` ), the following `403 Forbidden` ( `PERMISSION_DENIED` ) error might occur:
+
+```
+Access to projects/PROJECT_ID through endpoint agentidentity.googleapis.com was denied by
+the constraints/gcp.restrictEndpointUsage organization policy constraint. To
+access this resource, please use an allowed endpoint.
+```
+
+This error occurs because your organization enforces the `constraints/gcp.restrictEndpointUsage` organization policy constraint to block requests to global API endpoints.
+
+To resolve this error, configure your tools and SDKs to send requests to a [supported regional or multi-regional endpoint](https://docs.cloud.google.com/iam/docs/agent-identity-locations) :
+
+- If you use the Google Cloud CLI to manage agent identities or auth providers, set the `CLOUDSDK_API_ENDPOINT_OVERRIDES_AGENTIDENTITY` environment variable:
+
+  ```
+  export CLOUDSDK_API_ENDPOINT_OVERRIDES_AGENTIDENTITY="https://agentidentity.LOCATION.rep.googleapis.com/"
+  ```
+
+  Alternatively, set the `api_endpoint_overrides/agentidentity` property in your active gcloud CLI configuration:
+
+  ```
+  gcloud config set api_endpoint_overrides/agentidentity \
+      https://agentidentity.LOCATION.rep.googleapis.com/
+  ```
+
+- If you use the Agent Development Kit (ADK) to retrieve credentials in your agent, set the `AGENT_IDENTITY_CREDENTIALS_TARGET_HOST` environment variable in your agent environment:
+
+  ```
+  export AGENT_IDENTITY_CREDENTIALS_TARGET_HOST="agentidentitycredentials.LOCATION.rep.googleapis.com"
+  ```
+
+Replace `LOCATION` with a supported region or multi-region (for example, `us-central1` , `us` , or `eu` ).
+
+For more information, see [Configure regional and multi-regional endpoints for Agent Identity](https://docs.cloud.google.com/iam/docs/configure-regional-endpoints) and [Restrict endpoint usage](https://docs.cloud.google.com/assured-workloads/docs/restrict-endpoint-usage) in the Assured Workloads documentation.
+
 ## Generic deployment failure
 
 When deploying your agent using `uv run adk deploy` , the command might fail with a generic error message.
@@ -238,4 +275,5 @@ To resolve this issue, configure your verifier so that when it receives a token 
 - [Authenticate using 3-legged OAuth with auth manager](https://docs.cloud.google.com/iam/docs/auth-with-3lo-v2)
 - [Authenticate using 2-legged OAuth with auth manager](https://docs.cloud.google.com/iam/docs/auth-with-2lo-v2)
 - [Authenticate using API key with auth manager](https://docs.cloud.google.com/iam/docs/auth-with-api-key-v2)
+- [Configure regional and multi-regional endpoints for Agent Identity](https://docs.cloud.google.com/iam/docs/configure-regional-endpoints)
 - [Manage Agent Identity auth providers](https://docs.cloud.google.com/iam/docs/manage-auth-providers-v2)

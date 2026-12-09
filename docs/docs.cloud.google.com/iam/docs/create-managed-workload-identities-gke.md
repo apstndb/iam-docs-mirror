@@ -656,11 +656,13 @@ The trust config file contains a set of trust anchors that managed workload iden
 
 ### Update the workload identity pool with trust configuration
 
+### Project-level pools
+
 ```
-gcloud iam workload-identity-pools update TRUST_DOMAIN_NAME \
-    --location="global" \
-    --inline-trust-config-file=TC_JSON_FILE_PATH \
-    --project=PROJECT_ID
+  gcloud iam workload-identity-pools update TRUST_DOMAIN_NAME \
+      --location="global" \
+      --inline-trust-config-file=TC_JSON_FILE_PATH \
+      --project=PROJECT_ID
 ```
 
 Replace the following:
@@ -668,6 +670,23 @@ Replace the following:
 - ` TRUST_DOMAIN_NAME ` : The name of the trust domain.
 - ` TC_JSON_FILE_PATH ` : The path to the JSON-formatted trust config file ( `tc.json` ) that you created.
 - ` PROJECT_ID ` : The project ID.
+
+### Organization-level pools
+
+> **Preview:** Organization-level pool commands are in preview.
+
+```
+  gcloud alpha iam workload-identity-pools update TRUST_DOMAIN_NAME \
+      --location="global" \
+      --inline-trust-config-file=TC_JSON_FILE_PATH \
+      --organization=ORGANIZATION_ID
+```
+
+Replace the following:
+
+- ` TRUST_DOMAIN_NAME ` : The name of the trust domain. Example of an organization-level trust domain is agents.global.org- ` ORGANIZATION_ID ` .system.id.goog.
+- ` TC_JSON_FILE_PATH ` : The path to the JSON-formatted trust config file ( `tc.json` ) that you created.
+- ` ORGANIZATION_ID ` : The organization ID.
 
 ## What's next
 

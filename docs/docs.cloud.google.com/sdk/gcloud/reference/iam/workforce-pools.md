@@ -28,6 +28,9 @@ GROUPS
 
 `GROUP` is one of the following:
 
+[`installed-apps`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workforce-pools/installed-apps)  
+Create and manage Workforce Pool Installed Apps.
+
 [`operations`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workforce-pools/operations)  
 Manage IAM workforce pool long-running operations.
 
