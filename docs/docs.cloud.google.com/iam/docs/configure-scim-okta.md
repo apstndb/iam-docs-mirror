@@ -18,7 +18,7 @@ System for Cross-domain Identity Management (SCIM) provisioning with Okta lets y
 
 ## Configure a SCIM tenant and token in Google Cloud
 
-To configure a SCIM tenant and bearer token in Google Cloud, do the following:
+To configure a SCIM tenant in Google Cloud, do the following:
 
 1.  Create a SCIM tenant.
 
@@ -37,7 +37,7 @@ To configure a SCIM tenant and bearer token in Google Cloud, do the following:
 
     - `SCIM_TENANT_ID` : an ID for your SCIM tenant.
 
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool that you created earlier in this document.
+    - `WORKFORCE_POOL_ID` : the ID of the workforce pool that you created earlier in this document.
 
     - `PROVIDER_ID` : the ID of the workforce identity pool provider that you created earlier in this document.
 
@@ -74,7 +74,7 @@ To configure a SCIM tenant and bearer token in Google Cloud, do the following:
 
     - `SCIM_TOKEN_ID` : an ID for the SCIM token
     - `DISPLAY_NAME` : the display name of the SCIM token
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+    - `WORKFORCE_POOL_ID` : the ID of the workforce pool
     - `SCIM_TENANT_ID` : the ID of the SCIM tenant
     - `PROVIDER_ID` : the ID of the workforce identity pool provider
 
@@ -105,8 +105,8 @@ To configure a SCIM tenant and bearer token in Google Cloud, do the following:
 
     Replace the following:
 
-    - `ORGANIZATION_ID` : the ID of the organization.
-    - `SERVICE_AGENT_EMAIL` : the email address of the service agent. The email address is in the following format: `o- `` ORGANIZATION_ID `` - `` SCIM_TENANT_UID `` @gcp-sa-iamscim.iam.gserviceaccount.com` . `SCIM_TENANT_UID` is returned when you create the SCIM tenant.
+    - ` ORGANIZATION_ID ` : the ID of the organization.
+    - ` SERVICE_AGENT_EMAIL ` : the email address of the service agent. The email address is in the following format: `o- `` ORGANIZATION_ID `` - `` SCIM_TENANT_UID `` @gcp-sa-iamscim.iam.gserviceaccount.com` . ` SCIM_TENANT_UID ` is returned when you create the SCIM tenant.
 
 When you provision groups in your IdP, make sure that each group's display name, as provided in the `displayName` field, is unique within a SCIM tenant. To learn more about groups and SCIM in Microsoft Entra ID, see [Groups](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups#groups) .
 
@@ -190,7 +190,7 @@ This mode applies to Gemini Enterprise and Looker.
 Replace the following:
 
 - `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
 #### SAML
 
@@ -205,7 +205,7 @@ Replace the following:
 Replace the following:
 
 - `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
 ### Enable SCIM for groups only (not recommended)
 
@@ -224,7 +224,7 @@ This mode applies only to Gemini Enterprise. We recommend that you [enable SCIM 
 Replace the following:
 
 - `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
 #### SAML
 
@@ -239,7 +239,7 @@ Replace the following:
 Replace the following:
 
 - `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
 To verify SCIM synchronization, see [Verify SCIM synchronization](https://docs.cloud.google.com/iam/docs/configure-scim-okta#verify-sync) .
 
@@ -437,8 +437,6 @@ Example response if the user is not a member:
 
 ## Force delete a SCIM tenant
 
-> **Caution:** Don't delete a SCIM tenant solely to pause or stop provisioning. If SCIM usage ( `--scim-usage` ) is enabled on your workforce identity pool provider, then deleting the SCIM tenant causes all user sign-ins through that provider to fail. Unless you pass `--hard-delete` , a deleted tenant remains in a soft-deleted state for 30 days, preventing you from creating a new SCIM tenant in the same workforce identity pool during that period. To stop provisioning without deleting the tenant, turn off provisioning in your IdP.
-
 To force delete a SCIM tenant, do the following:
 
 1.  If `--scim-usage=enabled-for-groups` or `--scim-usage=enabled-for-users-groups` is set for your provider, disable it from the provider configuration:
@@ -455,7 +453,7 @@ To force delete a SCIM tenant, do the following:
     Replace the following:
 
     - `PROVIDER_ID` : the ID of the workforce identity pool provider
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+    - `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
     ### SAML
 
@@ -469,7 +467,7 @@ To force delete a SCIM tenant, do the following:
     Replace the following:
 
     - `PROVIDER_ID` : the ID of the workforce identity pool provider
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+    - `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
 2.  Delete the SCIM tenant:
 
@@ -484,7 +482,7 @@ To force delete a SCIM tenant, do the following:
     Replace the following:
 
     - `SCIM_TENANT_ID` : the ID of the SCIM tenant to delete
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+    - `WORKFORCE_POOL_ID` : the ID of the workforce pool
     - `PROVIDER_ID` : the ID of the workforce identity pool provider
 
     To learn more about SCIM, including deleting SCIM tenants, see [SCIM support](https://docs.cloud.google.com/iam/docs/workforce-identity-federation-scim) .

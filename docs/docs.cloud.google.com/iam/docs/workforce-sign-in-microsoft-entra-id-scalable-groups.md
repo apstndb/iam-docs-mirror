@@ -76,83 +76,65 @@ If you're configuring permissions in a development or test environment—but not
 
 ## Create a Microsoft Entra ID application
 
-This section shows you how to create a Microsoft Entra ID application by using the Microsoft Entra admin center. You can add the preconfigured Workforce Identity Federation application from the Microsoft Entra gallery, create a custom application registration, or update an existing application. We recommend adding the application from the Microsoft Entra gallery, especially if you plan to [configure automatic SCIM user and group provisioning](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra) . For additional details, see [Establish applications in the Microsoft Entra ID ecosystem](https://learn.microsoft.com/en-us/entra/architecture/establish-applications) .
+This section shows you how to create a Microsoft Entra ID application using the Microsoft Entra admin center. Alternatively, you can update your existing application. For additional details, see [Establish applications in the Microsoft Entra ID ecosystem](https://learn.microsoft.com/en-us/entra/architecture/establish-applications) .
 
 Workforce identity pools support federation using both OIDC and SAML protocols.
 
 ### OIDC
 
-To configure a Microsoft Entra ID application that uses the OIDC protocol, either add **Google Cloud Workforce Identity Federation (OIDC)** from the Microsoft Entra gallery or create a custom application registration:
+To create a Microsoft Entra ID application registration that uses the OIDC protocol, do the following:
 
 1.  Sign in to the Microsoft Entra admin center.
 
-2.  Create the application by using one of the following options:
+2.  Go to **Entra ID** \> **App registrations** .
 
-    - **Add from the Microsoft Entra gallery (recommended):**
+3.  To begin configuring the application registration, do the following:
 
-      1.  Go to **Entra ID** \> **Enterprise applications** \> **New application** .
+    1.  Click **New registration** .
 
-      2.  In the **Add from the gallery** search box, enter **Google Cloud Workforce Identity Federation (OIDC)** .
+    2.  Enter a name for your application.
 
-      3.  Select **Google Cloud Workforce Identity Federation (OIDC)** from the results, and then click **Create** .
+    3.  In **Supported account types** , select an option.
 
-      4.  Go to **Entra ID** \> **App registrations** , and then open the application registration for **Google Cloud Workforce Identity Federation (OIDC)** .
+    4.  In the **Redirect URI** section, in the **Select a platform** drop-down list, select **Web** .
 
-      5.  Click **Authentication** . In the **Web** section, in **Redirect URIs** , add the redirect URI shown in the next step, and then click **Save** .
+    5.  In the text field, enter a redirect URL. Your users are redirected to this URL after they successfully sign in. If you are configuring access to the [console (federated)](https://docs.cloud.google.com/iam/docs/workforce-identity-federation#console-federated) , use the following URL format:
 
-      6.  Optional: To enable SP-initiated sign-in when users select the application in Microsoft My Apps, click **Branding & properties** , and then set the **Home page URL** field to the following URL:
+        ```
+        https://auth.cloud.google/signin-callback/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID
+        ```
 
-          ```
-          https://auth.cloud.google/signin/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID?continueUrl=https://console.cloud.google/
-          ```
+        Replace the following:
 
-    - **Create a custom application registration:**
+        - `WORKFORCE_POOL_ID` : a workforce identity pool ID that you use when creating the workforce identity pool later in this document—for example, `entra-id-oidc-pool` .
 
-      1.  Go to **Entra ID** \> **App registrations** \> **New registration** .
-      2.  Enter a name for your application.
-      3.  In **Supported account types** , select an option.
-      4.  In the **Redirect URI** section, in the **Select a platform** list, select **Web** , enter the redirect URI shown in the next step, and then click **Register** .
+        - `WORKFORCE_PROVIDER_ID` : a workforce identity pool provider ID that you use when creating the workforce identity pool provider later in this document—for example, `entra-id-oidc-pool-provider` .
 
-3.  Microsoft Entra ID redirects users to the **Redirect URI** after they sign in. If you are configuring access to the [console (federated)](https://docs.cloud.google.com/iam/docs/workforce-identity-federation#console-federated) , use the following URL format:
+          For information on formatting the ID, see the [Query parameters](https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers/create#query-parameters) section in the API documentation.
 
-    ```
-    https://auth.cloud.google/signin-callback/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID
-    ```
+    6.  To create the application registration, click **Register** .
 
-    Replace the following:
-
-    - `WORKFORCE_POOL_ID` : a workforce identity pool ID that you use when creating the workforce identity pool later in this document—for example, `entra-id-oidc-pool` .
-
-    - `WORKFORCE_PROVIDER_ID` : a workforce identity pool provider ID that you use when creating the workforce identity pool provider later in this document—for example, `entra-id-oidc-pool-provider` .
-
-      For information about formatting the ID, see the [Query parameters](https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers/create#query-parameters) section in the API documentation.
-
-4.  To use the example attribute mapping that is provided later in this document, you must create a custom `department` attribute.
-
-5.  Go to **Entra ID** \> **Enterprise applications** , open your application, and [assign users or groups to the application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal) .
+    7.  To use the example attribute mapping that is provided later in this document, you must create a custom `department` attribute.
 
 ### SAML
 
-To configure a Microsoft Entra ID enterprise application that uses the SAML protocol, either add **Google Cloud Workforce Identity Federation (SAML)** from the Microsoft Entra gallery or create a custom non-gallery application:
+To create a Microsoft Entra ID application registration that uses the SAML protocol, do the following:
 
 1.  Sign in to the Microsoft Entra admin center.
 
-2.  Go to **Entra ID** \> **Enterprise applications** \> **New application** .
+2.  Go to **Entra ID** \> **Enterprise applications** .
 
-3.  Create the enterprise application by using one of the following options:
+3.  To begin configuring the enterprise application, do the following:
 
-    - **Add from the Microsoft Entra gallery (recommended):**
-      1.  In the **Add from the gallery** search box, enter **Google Cloud Workforce Identity Federation (SAML)** .
-      2.  Select **Google Cloud Workforce Identity Federation (SAML)** from the results, and then click **Create** .
-    - **Create a custom non-gallery application:**
-      1.  Click **Create your own application** .
-      2.  In the **Create your own application** pane that appears, enter a name for your application, select **Integrate any other application you don't find in the gallery (Non-gallery)** , and then click **Create** .
+    1.  Click **New application** \> **Create your own application** .
 
-4.  Configure SAML single sign-on on the enterprise application:
+    2.  In the **Create your own application** pane that appears, enter a name for your application.
 
-    1.  Go to **Single sign-on** \> **SAML** .
+    3.  Click **Create** .
 
-    2.  Update the **Basic SAML Configuration** as follows:
+    4.  Go to **Single sign-on** \> **SAML** .
+
+    5.  Update the **Basic SAML Configuration** as follows:
 
         1.  In the **Identifier (Entity ID)** field, enter the following value:
 
@@ -166,7 +148,7 @@ To configure a Microsoft Entra ID enterprise application that uses the SAML prot
 
             - `WORKFORCE_PROVIDER_ID` : a workforce identity pool provider ID that you use when creating the workforce identity pool provider later in this document—for example, `entra-id-saml-pool-provider` .
 
-              For information about formatting the ID, see the [Query parameters](https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers/create#query-parameters) section in the API documentation.
+              For information on formatting the ID, see the [Query parameters](https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers/create#query-parameters) section in the API documentation.
 
         2.  In the **Reply URL (Assertion Consumer Service URL)** field, enter a redirect URL. Your users are redirected to this URL after they successfully sign in. If you are configuring access to the [console (federated)](https://docs.cloud.google.com/iam/docs/workforce-identity-federation#console-federated) , use the following URL format:
 
@@ -179,23 +161,17 @@ To configure a Microsoft Entra ID enterprise application that uses the SAML prot
             - `WORKFORCE_POOL_ID` : the workforce identity pool ID.
             - `WORKFORCE_PROVIDER_ID` : the workforce identity pool provider ID.
 
-        3.  Optional: To enable SP-initiated sign-in from Microsoft My Apps, set the **Sign-on URL** field to the following URL:
-
-            ```
-            https://auth.cloud.google/signin/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID?continueUrl=https://console.cloud.google/
-            ```
-
-        4.  To enable IdP-initiated sign-in, keep the **Sign-on URL** field empty if you want Microsoft My Apps to use IdP-initiated sign-in with **Relay State** , and set the **Relay State** field to the following value:
+        3.  To enable IdP-initiated sign-on, set the **Relay State** field to the following value:
 
             ```
             https://console.cloud.google/
             ```
 
-        5.  To save the SAML application configuration, click **Save** .
+        4.  To save the SAML application configuration, click **Save** .
 
-    3.  To use the example attribute mapping that is provided later in this document, you must create a custom `department` attribute.
+    6.  To use the example attribute mapping that is provided later in this document, you must create a custom `department` attribute.
 
-5.  [Assign users or groups to the application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal) .
+4.  [Assign users or groups to the application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal) .
 
 ## Configure large numbers of groups with Microsoft Entra ID
 

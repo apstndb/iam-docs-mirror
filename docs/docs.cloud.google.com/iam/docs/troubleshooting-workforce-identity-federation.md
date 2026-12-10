@@ -2,7 +2,7 @@
 name: documents/docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation
 uri: https://docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation
 title: Troubleshoot Workforce Identity Federation
-description: Resolve issues with Workforce Identity Federation.
+description: Resolve issues with Workforce identity federation
 data_source: docs.cloud.google.com
 ---
 
@@ -184,7 +184,7 @@ In this case, you see the error if the list of groups sent in the `groups` attri
 
 To resolve this error, perform the following steps:
 
-1.  [Describe the provider](https://docs.cloud.google.com/iam/docs/manage-workforce-identity-pools-providers#describe_a_provider) that was used to sign in, and check that the `attributeCondition` is correct. For information about operations that are supported in conditions, see the [Language Definition](https://github.com/google/cel-spec/blob/master/doc/langdef.md) .
+1.  [Describe the provider](https://docs.cloud.google.com/iam/docs/manage-workforce-identity-pools-providers#describe_a_provider) that was used to sign in, and check that the `attributeCondition` is correct. For information on operations that are supported in conditions, see the [Language Definition](https://github.com/google/cel-spec/blob/master/doc/langdef.md) .
 
 2.  Follow the steps in [inspect the IdP response](https://docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation#inspect-idp-response) to see the attributes that are returned by the IdP, and confirm if the attribute condition is well-formed and accurate.
 
@@ -313,7 +313,7 @@ If your users aren't seeing the expected groups, ensure that the groups are corr
 
 ### OIDC sign-in errors
 
-This section provides suggestions to fix OIDC-specific errors that a Workforce Identity Federation user might encounter when they sign in.
+This section provides suggestions to fix OIDC specific errors that a Workforce Identity Federation user might encounter when they sign in.
 
 #### Error connecting to the given credential's issuer
 
@@ -346,7 +346,7 @@ To resolve this error, perform the following steps:
 
 ### SAML sign-in errors
 
-This section provides suggestions to fix SAML-specific errors that a Workforce Identity Federation user might encounter when they sign in.
+This section provides suggestions to fix SAML specific errors that a Workforce Identity Federation user might encounter when they sign in.
 
 #### Failed to verify the signature in SAMLResponse
 
@@ -354,7 +354,7 @@ This error occurs for a SAML workforce identity pool provider when the signature
 
 To resolve this error, perform the following steps:
 
-1.  Optional: Follow the steps in [inspect the IdP response](https://docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation#inspect-idp-response) to see the response returned by the IdP and locate the `X509Certificate` field in it. [Describe the provider](https://docs.cloud.google.com/iam/docs/manage-workforce-identity-pools-providers#describe_a_provider) that you used to sign in, and inspect the `X509Certificate` field present in the `idpMetadataXml` value that is set on the workforce identity pool provider. Compare the certificate with the one seen in the response returned by your IdP. The certificates must match.
+1.  Optional: follow the steps in [inspect the IdP response](https://docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation#inspect-idp-response) to see the response returned by the IdP and locate the `X509Certificate` field in it. [Describe the provider](https://docs.cloud.google.com/iam/docs/manage-workforce-identity-pools-providers#describe_a_provider) that you used to sign in, and inspect the `X509Certificate` field present in the `idpMetadataXml` value that is set on the workforce identity pool provider. Compare the certificate with the one seen in the response returned by your IdP. The certificates must match.
 
 2.  Log in to your IdP's admin console, and download the latest metadata XML.
 
@@ -366,7 +366,7 @@ To resolve this error, perform the following steps:
 
 This error occurs for a SAML workforce identity pool provider when the IdP response contains an incorrect value for the `Recipient` field on the `SubjectConfirmationData` tag.
 
-To resolve this error, update the `Recipient URL` , `Redirect URL` , or the equivalent field in your IdP's configuration to use the redirect URL described in the [Set up redirect URLs in your IdP](https://docs.cloud.google.com/iam/docs/workforce-console-sso#set-up-redirect) , and retry sign-in.
+To resolve this error, update the `Recipient URL` / `Redirect URL` or the equivalent field in your IdP's configuration to use the redirect URL described in the [Set up redirect URLs in your IdP](https://docs.cloud.google.com/iam/docs/workforce-console-sso#set-up-redirect) , and retry sign-in.
 
 Follow the steps in [inspect the IdP response](https://docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation#inspect-idp-response) to see the response returned by the IdP, and confirm that the `Recipient` field is correct.
 
@@ -380,11 +380,11 @@ For example, for the workforce identity pool provider `locations/global/workforc
 
 This error occurs for a SAML workforce identity pool provider when the IdP response contains an incorrect value for the `Destination` field on the `Response` tag.
 
-To resolve this error, update the `Destination URL` , `Redirect URL` , or the equivalent field in your IdP's configuration to use the redirect URL described in [Set up redirect URLs in your IdP](https://docs.cloud.google.com/iam/docs/workforce-console-sso#set-up-redirect) .
+To resolve this error, update the `Destination URL` / `Redirect URL` or the equivalent field in your IdP's configuration to use the redirect URL described in [Set up redirect URLs in your IdP](https://docs.cloud.google.com/iam/docs/workforce-console-sso#set-up-redirect) .
 
 Follow the steps in [inspect the IdP response](https://docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation#inspect-idp-response) to see the response returned by the IdP and confirm that the `Destination` field is correct.
 
-For example, for a workforce identity pool provider `locations/global/workforcePools/example-pool/providers/example-provider` , the `Destination` containing the redirect URL would appear in the IdP's SAML response as follows:
+For example, for a workforce identity pool provider `locations/global/workforcePools/example-pool/providers/example-provider` , the `Destination` containing redirect URL would appear in the IdP's SAML response as follows:
 
 ```
 <Response Destination="https://auth.cloud.google/signin-callback/locations/global/workforcePools/example-pool/providers/example-provider"
@@ -392,9 +392,9 @@ For example, for a workforce identity pool provider `locations/global/workforceP
 
 #### Invalid assertion: missing or empty NameID
 
-This error occurs when the SAML response received from your IdP doesn't contain the `NameID` field or it has an empty value.
+This error occurs when the SAML response received from your IdP doesn't contain the `NameId` field or it has an empty value.
 
-To resolve this error, consult your IdP documentation to configure it to send the `NameID` , which is the subject of a SAML assertion, typically the user who is being authenticated.
+To resolve this error, consult your IdP documentation to configure it to send the `NameID` which is the subject of a SAML assertion, typically the user who is being authenticated.
 
 > **Note:** `NameID` is required even if you decide to map a different attribute to `google.subject` in the attribute mapping.
 
@@ -484,73 +484,10 @@ To resolve this issue, do the following:
 
     - `SCIM_TOKEN_ID` : an ID for the new SCIM token.
     - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool.
-    - `PROVIDER_ID` : the ID of the workforce identity pool provider.
+    - `PROVIDER_ID` : the ID of the workforce pool provider.
     - `SCIM_TENANT_ID` : the ID of the SCIM tenant.
 
 3.  Update the secret token in your IdP configuration.
-
-### Workload Identity Federation token exchange failure
-
-This error occurs when Microsoft Entra ID fails to exchange an OAuth token for a short-lived Google Cloud access token during SCIM connection testing or provisioning and reports the following error:
-
-`An error occurred when attaining an access token from the third-party`
-
-Common causes include the following:
-
-- The **Audience** field in the **Admin credentials** section in Microsoft Entra ID doesn't match the `workloadIdentityFederationConfig.audience` value of the SCIM tenant.
-- The SCIM tenant's `issuerUri` ( `--workload-identity-federation-issuer-uri` ) or `clientId` ( `--workload-identity-federation-client-id` ) doesn't match the **Token Issuer ( `iss` claim)** or **Audience ( `aud` claim)** value in the **Configure trust in the target application** section in Microsoft Entra ID.
-- The **Service account email** field in Microsoft Entra ID doesn't match the `serviceAgent` email address of the SCIM tenant, or the **OAuth token endpoint** field isn't set to `https://sts.googleapis.com/v1/token` .
-- Workload Identity Federation was disabled on the SCIM tenant.
-
-To resolve this issue, do the following:
-
-1.  Inspect your SCIM tenant configuration in Google Cloud:
-
-    ```
-    gcloud iam workforce-pools providers scim-tenants describe SCIM_TENANT_ID \
-        --workforce-pool="WORKFORCE_POOL_ID" \
-        --provider="PROVIDER_ID" \
-        --location="global"
-    ```
-
-    Replace the following:
-
-    - `SCIM_TENANT_ID` : the ID of the SCIM tenant.
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool.
-    - `PROVIDER_ID` : the ID of the workforce identity pool provider.
-
-2.  In the output, verify that `workloadIdentityFederationConfig.issuerUri` matches the **Token Issuer ( `iss` claim)** value and `workloadIdentityFederationConfig.clientId` matches the **Audience ( `aud` claim)** value in the **Configure trust in the target application** section in Microsoft Entra ID. If either value is incorrect, then update the SCIM tenant:
-
-    ```
-    gcloud iam workforce-pools providers scim-tenants update SCIM_TENANT_ID \
-        --workforce-pool="WORKFORCE_POOL_ID" \
-        --provider="PROVIDER_ID" \
-        --workload-identity-federation-issuer-uri="ISSUER_URI" \
-        --workload-identity-federation-client-id="AUDIENCE_CLAIM" \
-        --location="global"
-    ```
-
-    Replace the following:
-
-    - `ISSUER_URI` : the **Token Issuer ( `iss` claim)** value from Microsoft Entra ID—for example, `https://login.microsoftonline.com/ `` ENTRA_TENANT_ID `` /v2.0` .
-    - `AUDIENCE_CLAIM` : the **Audience ( `aud` claim)** value from Microsoft Entra ID.
-
-3.  In Microsoft Entra ID, open your enterprise application, go to **Provisioning** \> **Admin credentials** , and verify that the fields match the SCIM tenant output:
-
-    - **Application API URL** : the `baseUri` value, which has the following format: `https://iamscim.googleapis.com/v1alpha1/tenants/ `` SCIM_TENANT_UID`
-    - **OAuth token endpoint** : `https://sts.googleapis.com/v1/token`
-    - **Audience** : the `workloadIdentityFederationConfig.audience` value, which has the following format: `//iam.googleapis.com/projects/ `` PROJECT_NUMBER `` /locations/global/workloadIdentityPools/scim-pool- `` SCIM_TENANT_UID `` /providers/scim-provider- `` SCIM_TENANT_UID`
-    - **Service account email** : the `serviceAgent` email address, which has the following format: `o- `` ORGANIZATION_ID `` - `` SCIM_TENANT_UID `` @gcp-sa-iamscim.iam.gserviceaccount.com`
-
-### SCIM tenant Workload Identity Federation configuration fails (HTTP 400)
-
-When you create or update a SCIM tenant with Workload Identity Federation settings, the request might fail with an HTTP `400 Bad Request` and `INVALID_ARGUMENT` error:
-
-| Error message                                                                                                                      | Cause                                                                                                                                                                                                                         | Resolution                                                                                                                                                                                                                                                             |
-|------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Missing Workload Identity Federation issuer URI.` or `Missing Workload Identity Federation client ID.`                            | You enabled Workload Identity Federation on a new or existing SCIM tenant and specified only one of `--workload-identity-federation-issuer-uri` ( `issuerUri` ) or `--workload-identity-federation-client-id` ( `clientId` ). | Provide both `--workload-identity-federation-issuer-uri` and `--workload-identity-federation-client-id` when you enable Workload Identity Federation on a SCIM tenant. You can update a single field only after you enable Workload Identity Federation on the tenant. |
-| `Invalid Workload Identity Federation issuer URI.` or `Invalid Workload Identity Federation issuer URI. The scheme must be https.` | The `issuerUri` value isn't a valid absolute URI or doesn't use the `https://` scheme.                                                                                                                                        | Specify a valid `https://` issuer URI matching the **Token Issuer ( `iss` claim)** value in Microsoft Entra ID—for example, `https://login.microsoftonline.com/ `` ENTRA_TENANT_ID `` /v2.0` .                                                                         |
-| `The maximum length of a Workload Identity Federation client ID is 256 characters.`                                                | The `clientId` value exceeds 256 characters.                                                                                                                                                                                  | Verify that you entered a valid **Audience ( `aud` claim)** value from the **Configure trust in the target application** section in Microsoft Entra ID. This value is a 36-character UUID, and the field supports up to 256 characters.                                |
 
 ### Rate limit exceeded (HTTP 429 Too Many Requests)
 
@@ -568,7 +505,7 @@ This error occurs when the `gcloud iam workforce-pools providers scim-tenants cr
 
 Common causes include the following:
 
-- A SCIM tenant already exists in the workforce identity pool. Each workforce identity pool supports only one SCIM tenant.
+- A SCIM tenant already exists in the workforce pool. Each workforce pool supports only one SCIM tenant.
 - A recently deleted SCIM tenant is still in its 30-day soft-delete period.
 - You don't have the IAM Workforce Pool Admin ( `roles/iam.workforcePoolAdmin` ) role.
 - The `--claim-mapping` flag contains unsupported Common Expression Language (CEL) expressions.
@@ -589,9 +526,9 @@ To resolve this issue, do the following:
     Replace the following:
 
     - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool.
-    - `PROVIDER_ID` : the ID of the workforce identity pool provider.
+    - `PROVIDER_ID` : the ID of the workforce pool provider.
 
-3.  If a previously deleted tenant is soft-deleted, then permanently delete it by using the `--hard-delete` flag:
+3.  If a previously deleted tenant is soft-deleted, permanently delete it using the `--hard-delete` flag:
 
     ```
     gcloud iam workforce-pools providers scim-tenants delete SCIM_TENANT_ID \
@@ -631,7 +568,7 @@ To resolve this issue, do the following:
     Replace the following:
 
     - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool.
-    - `PROVIDER_ID` : the ID of the workforce identity pool provider.
+    - `PROVIDER_ID` : the ID of the workforce pool provider.
     - `SCIM_TENANT_ID` : the ID of the SCIM tenant.
 
 3.  If the SCIM tenant already has two tokens, delete an unused or invalid token:
@@ -739,7 +676,7 @@ To resolve this issue, do the following:
 
     Replace the following:
 
-    - `PROVIDER_ID` : the ID of the workforce identity pool provider.
+    - `PROVIDER_ID` : the ID of the workforce pool provider.
     - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool.
 
     In the output, confirm that `scimUsage` is set to `ENABLED_FOR_USERS_GROUPS` (recommended) or `ENABLED_FOR_GROUPS` . If `scimUsage` is omitted or set to `SCIM_USAGE_UNSPECIFIED` , SCIM-synced user and group claims aren't evaluated for IAM access checks.
@@ -818,11 +755,11 @@ When a token exchange request fails, the Cloud OAuth API returns an HTTP `400 Ba
 
 When a request to the `/userinfo` or `/groups` endpoint fails, the Cloud OAuth API returns an HTTP `400 Bad Request` , `401 Unauthorized` , or `403 Forbidden` status with an OAuth 2.0 Bearer token error response (RFC 6750 / OpenID Connect Core). The `error` field indicates one of the following error codes:
 
-| Error code           | HTTP status                             | Description                                                                                                                                                  | Remediation                                                                                                         |
-|----------------------|-----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
-| `invalid_request`    | `400 Bad Request` or `401 Unauthorized` | The request is missing the required `Authorization` header or the header is malformed (for example, it does not start with `Bearer` ).                       | Verify that the `Authorization: Bearer `` ACCESS_TOKEN` header is formatted correctly.                              |
-| `invalid_token`      | `401 Unauthorized`                      | The provided access token is invalid, expired, or revoked.                                                                                                   | Refresh the access token using the `refresh_token` grant or repeat the authorization code flow.                     |
-| `insufficient_scope` | `403 Forbidden`                         | The access token lacks the required `openid` scope, or the token's tenant does not match the organization specified in the organization-scoped endpoint URL. | Verify that the token was requested with the required `openid` scope and that you are calling the correct endpoint. |
+| Error code           | HTTP status                            | Description                                                                                                                                                  | Remediation                                                                                                         |
+|----------------------|----------------------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------------|
+| `invalid_request`    | `400 Bad Request` / `401 Unauthorized` | The request is missing the required `Authorization` header or the header is malformed (for example, it does not start with `Bearer` ).                       | Verify that the `Authorization: Bearer `` ACCESS_TOKEN` header is formatted correctly.                              |
+| `invalid_token`      | `401 Unauthorized`                     | The provided access token is invalid, expired, or revoked.                                                                                                   | Refresh the access token using the `refresh_token` grant or repeat the authorization code flow.                     |
+| `insufficient_scope` | `403 Forbidden`                        | The access token lacks the required `openid` scope, or the token's tenant does not match the organization specified in the organization-scoped endpoint URL. | Verify that the token was requested with the required `openid` scope and that you are calling the correct endpoint. |
 
 ## Extended session length and background attribute refresh errors
 

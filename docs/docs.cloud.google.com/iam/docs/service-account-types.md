@@ -87,7 +87,7 @@ You can determine which type of resource a service agent is associated with by l
 
 Your project's allow policy is likely to refer to a service account named the Google APIs Service Agent, with an email address that uses the following format: `project-number `` @cloudservices.gserviceaccount.com` .
 
-This service account runs internal processes on your behalf, primarily for Compute Engine features. By default, the Google APIs Service Agent is granted the Instance Group Manager Service Agent role ( `roles/compute.instanceGroupManagerServiceAgent` ).
+This service account runs internal processes on your behalf, primarily for Compute Engine features. The service account is created for your project when you make a request that requires it or when you [enable the Compute Engine API](https://docs.cloud.google.com/service-usage/docs/enable-disable) at the project level. By default, the Google APIs Service Agent is granted the Instance Group Manager Service Agent role ( `roles/compute.instanceGroupManagerServiceAgent` ).
 
 However, in some cases, the Google APIs Service Agent might automatically be granted a different role:
 

@@ -49,12 +49,24 @@ To grant an agent access to a resource, use the Google Cloud console or the gclo
 1.  In the Google Cloud console, go to the **IAM** page for the resource that you want to grant access to.
     - For a project, go to the **IAM** page:
     - For other resources, go to the page for that resource and click the **Permissions** or **IAM** tab.
+
 2.  Click **Grant Access** .
+
 3.  In the **New principals** field, enter the principal identifier that matches the level of access you want to grant:
+
     - **A single agent** : `principal://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ resources/ aiplatform/ projects/ `` PROJECT_NUMBER `` / locations/ `` LOCATION `` / reasoningEngines/ `` ENGINE_ID`
-    - **All agents in a project** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ attribute.platformContainer/ aiplatform/ projects/ `` PROJECT_NUMBER`
+    - **All agents for a service in a project** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ attribute.platformContainer/ aiplatform/ projects/ `` PROJECT_NUMBER`
     - **All agents in an organization** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ *`
+
+    Replace the following:
+
+    - `ORGANIZATION_ID` : Your Google Cloud organization ID.
+    - `PROJECT_NUMBER` : The project number of the Google Cloud project that contains the agent.
+    - `LOCATION` : The location of your agent (for example, `us-central1` ).
+    - `ENGINE_ID` : The ID of your reasoning engine.
+
 4.  In the **Select a role** field, search for and select the role that you want to grant.
+
 5.  Click **Save** .
 
 ### Google Cloud CLI
@@ -69,17 +81,17 @@ gcloud SERVICE add-iam-policy-binding RESOURCE_NAME \
 
 Replace the following:
 
-- ` SERVICE ` : The Google Cloud service (for example, `storage` or `bigquery` ).
-- ` RESOURCE_NAME ` : The name of the resource (for example, the bucket name or dataset ID).
-- ` PRINCIPAL_IDENTIFIER ` : The principal identifier that matches the level of access that you want to grant:
+- `SERVICE` : The Google Cloud service (for example, `storage` or `bigquery` ).
+- `RESOURCE_NAME` : The name of the resource (for example, the bucket name or dataset ID).
+- `PRINCIPAL_IDENTIFIER` : The principal identifier that matches the level of access that you want to grant:
   - **A single agent** : `principal://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/resources/aiplatform/projects/ `` PROJECT_NUMBER `` /locations/ `` LOCATION `` /reasoningEngines/ `` ENGINE_ID`
-  - **All agents in a project** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/attribute.platformContainer/aiplatform/projects/ `` PROJECT_NUMBER`
+  - **All agents for a service in a project** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/attribute.platformContainer/aiplatform/projects/ `` PROJECT_NUMBER`
   - **All agents in an organization** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/*`
-- ` ORGANIZATION_ID ` : Your Google Cloud organization ID.
-- ` PROJECT_NUMBER ` : Your Google Cloud project number.
-- ` LOCATION ` : The location of your agent (for example, `us-central1` ). (Required only for single agent access.)
-- ` ENGINE_ID ` : The ID of your reasoning engine. (Required only for single agent access.)
-- ` ROLE ` : The IAM role that you want to grant.
+- `ORGANIZATION_ID` : Your Google Cloud organization ID.
+- `PROJECT_NUMBER` : Your Google Cloud project number.
+- `LOCATION` : The location of your agent (for example, `us-central1` ).
+- `ENGINE_ID` : The ID of your reasoning engine.
+- `ROLE` : The IAM role that you want to grant.
 
 ## Reference the agent identity in your code
 

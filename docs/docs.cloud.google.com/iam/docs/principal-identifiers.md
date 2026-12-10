@@ -133,39 +133,44 @@ When granting access to a new domain in the Google Cloud console, omit the <code
 </tr>
 <tr class="odd">
 <td>All agent identities in a project</td>
-<td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.platformContainer/aiplatform/projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
-<p><strong>Example:</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210</code></p></td>
+<td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.container/projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
+<p><strong>Example:</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.container/projects/9876543210</code></p></td>
 </tr>
 <tr class="even">
+<td>All agent identities for a service in a project</td>
+<td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.platformContainer/ </code><var translate="no"> SERVICE </var><code> /projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
+<p><strong>Example (Vertex AI Agent Engine):</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210</code></p></td>
+</tr>
+<tr class="odd">
 <td>All GKE Pods that use a specific Kubernetes service account</td>
 <td><p>By service account name: <code>principal://iam.googleapis.com/projects/ </code><var translate="no"> PROJECT_NUMBER </var><code> /locations/global/workloadIdentityPools/ </code><var translate="no"> PROJECT_ID </var><code> .svc.id.goog/subject/ns/ </code><var translate="no"> NAMESPACE </var><code> /sa/ </code><var translate="no"> KUBERNETES_SERVICE_ACCOUNT</var></p>
 <p>By service account ID: <code>principal://iam.googleapis.com/projects/ </code><var translate="no"> PROJECT_NUMBER </var><code> /locations/global/workloadIdentityPools/ </code><var translate="no"> PROJECT_ID </var><code> .svc.id.goog/kubernetes.serviceaccount.uid/ </code><var translate="no"> SERVICEACCOUNT_ID</var></p>
 <p>Legacy format: <code>serviceAccount: </code><var translate="no"> PROJECT_ID </var><code> .svc.id.goog[ </code><var translate="no"> NAMESPACE </var><code> / </code><var translate="no"> KUBERNETES_SERVICE_ACCOUNT </var><code> ]</code></p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>All GKE Pods in a Kubernetes namespace, regardless of service account or cluster</td>
 <td><code>principalSet://iam.googleapis.com/projects/ </code><var translate="no"> PROJECT_NUMBER </var><code> /locations/global/workloadIdentityPools/ </code><var translate="no"> PROJECT_ID </var><code> .svc.id.goog/namespace/ </code><var translate="no"> NAMESPACE</var></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>All GKE Pods in a specific cluster</td>
 <td><code>principalSet://iam.googleapis.com/projects/ </code><var translate="no"> PROJECT_NUMBER </var><code> /locations/global/workloadIdentityPools/ </code><var translate="no"> PROJECT_ID </var><code> .svc.id.goog/kubernetes.cluster/https://container.googleapis.com/v1/projects/ </code><var translate="no"> PROJECT_ID </var><code> /locations/ </code><var translate="no"> LOCATION </var><code> /clusters/ </code><var translate="no"> CLUSTER_NAME</var></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Deleted Google Account <sup>1</sup></td>
 <td><p><code>deleted:user: </code><var translate="no"> USER_EMAIL_ADDRESS </var><code> ?uid= </code><var translate="no"> UNIQUE_ID</var></p>
 <p><strong>Example:</strong> <code>deleted:user:alex@example.com?uid=123456789012345678901</code></p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Deleted service account <sup>1</sup></td>
 <td><p><code>deleted:serviceAccount: </code><var translate="no"> SA_EMAIL_ADDRESS </var><code> ?uid= </code><var translate="no"> UNIQUE_ID</var></p>
 <p><strong>Example:</strong> <code>deleted:serviceAccount:my-service-account@my-project.iam.gserviceaccount.com?uid=123456789012345678901</code></p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Deleted Google group <sup>1</sup></td>
 <td><p><code>deleted:group: </code><var translate="no"> GROUP_EMAIL_ADDRESS </var><code> ?uid= </code><var translate="no"> UNIQUE_ID</var></p>
 <p><strong>Example:</strong> <code>deleted:group:my-group@example.com?uid=123456789012345678901</code></p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Deleted single identity in a workforce identity pool <sup>1</sup></td>
 <td><p><code>deleted:principal://iam.googleapis.com/locations/global/workforcePools/ </code><var translate="no"> POOL_ID </var><code> /subject/ </code><var translate="no"> SUBJECT_ATTRIBUTE_VALUE</var></p>
 <p><strong>Example:</strong> <code>deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value</code></p></td>
@@ -289,25 +294,30 @@ The following table describes the principal identifiers for [deny policies](http
 </tr>
 <tr class="even">
 <td>All agent identities in a project</td>
-<td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.platformContainer/aiplatform/projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
-<p><strong>Example:</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210</code></p></td>
+<td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.container/projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
+<p><strong>Example:</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.container/projects/9876543210</code></p></td>
 </tr>
 <tr class="odd">
+<td>All agent identities for a service in a project</td>
+<td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.platformContainer/ </code><var translate="no"> SERVICE </var><code> /projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
+<p><strong>Example (Vertex AI Agent Engine):</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210</code></p></td>
+</tr>
+<tr class="even">
 <td>Deleted Google Account <sup>2</sup></td>
 <td><p><code>deleted:principal://goog/subject/ </code><var translate="no"> USER_EMAIL_ADDRESS </var><code> ?uid= </code><var translate="no"> UNIQUE_ID</var></p>
 <p><strong>Example:</strong> <code>deleted:principal://goog/subject/alex@example.com?uid=123456789012345678901</code></p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Deleted service account <sup>2</sup></td>
 <td><p><code>deleted:principal://iam.googleapis.com/projects/-/serviceAccounts/ </code><var translate="no"> SA_EMAIL_ADDRESS </var><code> ?uid= </code><var translate="no"> UNIQUE_ID</var></p>
 <p><strong>Example:</strong> <code>deleted:principal://iam.googleapis.com/projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com?uid=123456789012345678901</code></p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Deleted Google group <sup>2</sup></td>
 <td><p><code>deleted:principalSet://goog/group/ </code><var translate="no"> GROUP_EMAIL_ADDRESS </var><code> ?uid= </code><var translate="no"> UNIQUE_ID</var></p>
 <p><strong>Example:</strong> <code>deleted:principalSet://goog/group/my-group@example.com?uid=123456789012345678901</code></p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Deleted single identity in a workforce identity pool <sup>2</sup></td>
 <td><p><code>deleted:principal://iam.googleapis.com/locations/global/workforcePools/ </code><var translate="no"> POOL_ID </var><code> /subject/ </code><var translate="no"> SUBJECT_ATTRIBUTE_VALUE</var></p>
 <p><strong>Example:</strong> <code>deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value</code></p></td>
@@ -455,25 +465,30 @@ The following table describes the principal identifiers for [Unified Access Poli
 </tr>
 <tr class="even">
 <td>All agent identities in a project</td>
-<td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.platformContainer/aiplatform/projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
-<p><strong>Example:</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210</code></p></td>
+<td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.container/projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
+<p><strong>Example:</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.container/projects/9876543210</code></p></td>
 </tr>
 <tr class="odd">
+<td>All agent identities for a service in a project</td>
+<td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.platformContainer/ </code><var translate="no"> SERVICE </var><code> /projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
+<p><strong>Example (Vertex AI Agent Engine):</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210</code></p></td>
+</tr>
+<tr class="even">
 <td>Deleted Google Account <sup>2</sup></td>
 <td><p><code>deleted:principal://goog/subject/ </code><var translate="no"> USER_EMAIL_ADDRESS </var><code> ?uid= </code><var translate="no"> UNIQUE_ID</var></p>
 <p><strong>Example:</strong> <code>deleted:principal://goog/subject/alex@example.com?uid=123456789012345678901</code></p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Deleted service account <sup>2</sup></td>
 <td><p><code>deleted:principal://iam.googleapis.com/projects/-/serviceAccounts/ </code><var translate="no"> SA_EMAIL_ADDRESS </var><code> ?uid= </code><var translate="no"> UNIQUE_ID</var></p>
 <p><strong>Example:</strong> <code>deleted:principal://iam.googleapis.com/projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com?uid=123456789012345678901</code></p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Deleted Google group <sup>2</sup></td>
 <td><p><code>deleted:principalSet://goog/group/ </code><var translate="no"> GROUP_EMAIL_ADDRESS </var><code> ?uid= </code><var translate="no"> UNIQUE_ID</var></p>
 <p><strong>Example:</strong> <code>deleted:principalSet://goog/group/my-group@example.com?uid=123456789012345678901</code></p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Deleted single identity in a workforce identity pool <sup>2</sup></td>
 <td><p><code>deleted:principal://iam.googleapis.com/locations/global/workforcePools/ </code><var translate="no"> POOL_ID </var><code> /subject/ </code><var translate="no"> SUBJECT_ATTRIBUTE_VALUE</var></p>
 <p><strong>Example:</strong> <code>deleted:principal://iam.googleapis.com/locations/global/workforcePools/my-pool-id/subject/my-subject-attribute-value</code></p></td>

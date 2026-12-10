@@ -25,7 +25,7 @@ This page lists the IAM roles and permissions for Sensitive Data Protection. To 
 <tr class="odd">
 <td>DLP Administrator
 <p>( <code>roles/ dlp.admin</code> )</p>
-<p>Administer DLP including jobs and templates.</p></td>
+<p>Administers Sensitive Data Protection resources, including jobs and templates. Jobs read data using the Cloud Data Loss Prevention Service Agent. Principals with this role can read Cloud Storage, BigQuery, and Datastore resources accessible to the service agent without direct permissions.</p></td>
 <td><p><code>dlp.*</code></p>
 <ul>
 <li><code>dlp. analyzeRiskTemplates. create</code></li>
@@ -105,7 +105,7 @@ This page lists the IAM roles and permissions for Sensitive Data Protection. To 
 <tr class="even">
 <td>DLP Editor
 <p>( <code>roles/ dlp.editor</code> )</p>
-<p>Editor role for DLP</p></td>
+<p>Edits Sensitive Data Protection resources, including jobs and triggers. Jobs read data using the Cloud Data Loss Prevention Service Agent. Principals with this role can read Cloud Storage, BigQuery, and Datastore resources accessible to the service agent without direct permissions.</p></td>
 <td><p><code>dlp.analyzeRiskTemplates.*</code></p>
 <ul>
 <li><code>dlp. analyzeRiskTemplates. create</code></li>
@@ -495,7 +495,7 @@ This page lists the IAM roles and permissions for Sensitive Data Protection. To 
 <tr class="odd">
 <td>DLP Job Triggers Editor
 <p>( <code>roles/ dlp.jobTriggersEditor</code> )</p>
-<p>Edit job triggers configurations.</p></td>
+<p>Creates and edits Sensitive Data Protection job triggers. Triggered jobs read data using the Cloud Data Loss Prevention Service Agent. Principals with this role can read Cloud Storage, BigQuery, and Datastore resources accessible to the service agent without direct permissions.</p></td>
 <td><p><code>dlp.jobTriggers.*</code></p>
 <ul>
 <li><code>dlp.jobTriggers.create</code></li>
@@ -516,7 +516,7 @@ This page lists the IAM roles and permissions for Sensitive Data Protection. To 
 <tr class="odd">
 <td>DLP Jobs Editor
 <p>( <code>roles/ dlp.jobsEditor</code> )</p>
-<p>Edit and create jobs</p></td>
+<p>Creates and edits Sensitive Data Protection jobs. Jobs read data using the Cloud Data Loss Prevention Service Agent. Principals with this role can read Cloud Storage, BigQuery, and Datastore resources accessible to the service agent without direct permissions.</p></td>
 <td><p><code>dlp.jobs.*</code></p>
 <ul>
 <li><code>dlp.jobs.cancel</code></li>

@@ -18,98 +18,7 @@ System for Cross-domain Identity Management (SCIM) provisioning with Microsoft E
 
 ## Configure a SCIM tenant and token in Google Cloud
 
-You can authenticate SCIM provisioning requests from Microsoft Entra ID to Google Cloud by using either of the following methods:
-
-- **Workload Identity Federation (recommended):** Used with the **Google Cloud Workforce Identity Federation (SAML)** and **Google Cloud Workforce Identity Federation (OIDC)** gallery applications in Microsoft Entra ID. Microsoft Entra ID exchanges short-lived OAuth tokens for Google Cloud access tokens through the Security Token Service ( `https://sts.googleapis.com/v1/token` ), so you don't need to store or rotate a long-lived secret token.
-- **SCIM bearer token:** Used with non-gallery enterprise applications in Microsoft Entra ID. You generate a long-lived secret token on the SCIM tenant and paste it into Microsoft Entra ID.
-
-### Workload Identity Federation
-
-To configure a SCIM tenant with Workload Identity Federation for Microsoft Entra ID, do the following:
-
-1.  In the [Microsoft Entra admin center](https://entra.microsoft.com) , start configuring provisioning on your gallery application to obtain the trust claims needed by Google Cloud:
-
-    1.  Sign in as at least a Cloud Application Administrator or Application Administrator.
-    2.  If you haven't added the gallery application for single sign-on, go to **Entra ID** \> **Enterprise applications** \> **New application** . Search for and select **Google Cloud Workforce Identity Federation (SAML)** or **Google Cloud Workforce Identity Federation (OIDC)** , and then click **Create** . For full SSO setup instructions, see [Configure Workforce Identity Federation with Microsoft Entra ID and sign in users](https://docs.cloud.google.com/iam/docs/workforce-sign-in-microsoft-entra-id) .
-    3.  Open your gallery application, and then go to **Provisioning** \> **New configuration** .
-    4.  In the **Admin credentials** section, in the **Select authentication method** list, verify that **Workload identity based authentication** is selected.
-    5.  In the **Enter the Application API URL** section, in the **Application API URL** field, enter the SCIM `baseUri` of your SCIM tenant. If you haven't created a SCIM tenant yet, enter `https://iamscim.googleapis.com/v1alpha1/tenants/` as a placeholder. You replace it with the full `baseUri` in [Configure SCIM in Microsoft Entra ID](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra#configure-scim-idp) .
-    6.  In the **Register the workload identity app** section, click **Select workload identity** , and then either create an app registration on the **Register new** tab or select an existing one on the **Select existing** tab.
-    7.  In the **Configure trust in the target application** section, copy the **Token Issuer ( `iss` claim)** and **Audience ( `aud` claim)** values. You need both values in the next step. Keep this browser tab open so you can finish configuring provisioning after you create the SCIM tenant.
-
-2.  When you enable Workload Identity Federation, you must provide both the OIDC issuer URI and the client ID. Omitting either field fails with an HTTP `400 Bad Request` and `INVALID_ARGUMENT` error, such as `Missing Workload Identity Federation issuer URI.` or `Missing Workload Identity Federation client ID.`
-
-    To create a SCIM tenant in Google Cloud with Workload Identity Federation, run the following command:
-
-    ```
-    gcloud iam workforce-pools providers scim-tenants create SCIM_TENANT_ID \
-        --workforce-pool="WORKFORCE_POOL_ID" \
-        --provider="PROVIDER_ID" \
-        --display-name="SCIM_TENANT_DISPLAY_NAME" \
-        --description="SCIM_TENANT_DESCRIPTION" \
-        --claim-mapping="CLAIM_MAPPING" \
-        --workload-identity-federation-issuer-uri="ISSUER_URI" \
-        --workload-identity-federation-client-id="AUDIENCE_CLAIM" \
-        --location="global"
-            
-    ```
-
-    Replace the following:
-
-    - `SCIM_TENANT_ID` : an ID for your SCIM tenant.
-
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool.
-
-    - `PROVIDER_ID` : the ID of the workforce identity pool provider.
-
-    - `SCIM_TENANT_DISPLAY_NAME` : a display name for your SCIM tenant.
-
-    - `SCIM_TENANT_DESCRIPTION` : a description for your SCIM tenant.
-
-    - `CLAIM_MAPPING` : a comma-separated list of attribute mappings. For the extended list of mapping attributes, see [Claim mapping](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra#token-scim-mapping) . The `google.subject` attribute mapped in the SCIM tenant must uniquely refer to the same identity mapped in the workforce identity pool provider by using the `--attribute-mapping` flag:
-
-      - Microsoft Entra ID gallery applications map `google.subject` to the object ID by default ( `assertion.oid` for OIDC or `assertion.attributes['http://schemas.microsoft.com/identity/claims/objectidentifier'][0]` for SAML). If your provider uses this mapping, then use the following SCIM claim mapping:
-
-        ```
-        google.subject=user.externalId,google.group=group.externalId
-        ```
-
-      - If your provider maps `google.subject` to the user's email address, then use the following mapping:
-
-        ```
-        google.subject=user.emails[0].value.lowerAscii(),google.group=group.externalId
-        ```
-
-      After the SCIM tenant is created, you can't update the claim mapping. To replace it, you must [hard-delete the SCIM tenant](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra#delete-scim-tenant) and create a new one.
-
-    - `ISSUER_URI` : the **Token Issuer ( `iss` claim)** value from the **Configure trust in the target application** section in Microsoft Entra ID—for example, `https://login.microsoftonline.com/ `` ENTRA_TENANT_ID `` /v2.0` . The issuer URI must be a valid absolute URI that uses the `https://` scheme. Otherwise, the request fails with `Invalid Workload Identity Federation issuer URI. The scheme must be https.`
-
-    - `AUDIENCE_CLAIM` : the **Audience ( `aud` claim)** value from the **Configure trust in the target application** section in Microsoft Entra ID. The maximum length is 256 characters. Exceeding this limit fails with `The maximum length of a Workload Identity Federation client ID is 256 characters.`
-
-3.  When the command completes, save the following values from the output to enter in Microsoft Entra ID:
-
-    - `baseUri` , which has the following format: `https://iamscim.googleapis.com/v1alpha1/tenants/ `` SCIM_TENANT_UID` . If your workforce identity pool provider uses the `--vendor-type=entra-id` flag, then the output automatically includes `?aadOptscim062020` . Also save `SCIM_TENANT_UID` .
-    - `workloadIdentityFederationConfig.audience` , which has the following format: `//iam.googleapis.com/projects/ `` PROJECT_NUMBER `` /locations/global/workloadIdentityPools/scim-pool- `` SCIM_TENANT_UID `` /providers/scim-provider- `` SCIM_TENANT_UID` .
-    - `serviceAgent` , which has the following format: `o- `` ORGANIZATION_ID `` - `` SCIM_TENANT_UID `` @gcp-sa-iamscim.iam.gserviceaccount.com` .
-
-4.  Optional: Set an IAM allow policy for the SCIM service agent on the organization. If your organization policy restricts automatic role bindings for service agents, then grant the IAM SCIM Syncer role ( `roles/iam.scimSyncer` ) to the service agent:
-
-    ```
-    gcloud organizations add-iam-policy-binding ORGANIZATION_ID \
-        --member=serviceAccount:SERVICE_AGENT_EMAIL \
-        --role=roles/iam.scimSyncer
-            
-    ```
-
-    Replace `ORGANIZATION_ID` with your organization ID and `SERVICE_AGENT_EMAIL` with the `serviceAgent` email address returned when you created the SCIM tenant.
-
-5.  Optional: To enable or update Workload Identity Federation on an existing SCIM tenant, run `gcloud iam workforce-pools providers scim-tenants update `` SCIM_TENANT_ID` by using the `--workload-identity-federation-issuer-uri` and `--workload-identity-federation-client-id` flags. Both flags are required when you enable Workload Identity Federation for the first time on an existing tenant.
-
-6.  Optional: To disable Workload Identity Federation on an existing SCIM tenant, call the REST API method [`locations.workforcePools.providers.scimTenants.patch`](https://docs.cloud.google.com/iam/docs/reference/rest/v1/locations.workforcePools.providers.scimTenants/patch) with `updateMask=workloadIdentityFederationConfig` and an empty `workloadIdentityFederationConfig: {}` object.
-
-### SCIM bearer token
-
-To configure a SCIM tenant and bearer token in Google Cloud, do the following:
+To configure a SCIM tenant in Google Cloud, do the following:
 
 1.  Create a SCIM tenant.
 
@@ -128,7 +37,7 @@ To configure a SCIM tenant and bearer token in Google Cloud, do the following:
 
     - `SCIM_TENANT_ID` : an ID for your SCIM tenant.
 
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool that you created earlier in this document.
+    - `WORKFORCE_POOL_ID` : the ID of the workforce pool that you created earlier in this document.
 
     - `PROVIDER_ID` : the ID of the workforce identity pool provider that you created earlier in this document.
 
@@ -165,7 +74,7 @@ To configure a SCIM tenant and bearer token in Google Cloud, do the following:
 
     - `SCIM_TOKEN_ID` : an ID for the SCIM token
     - `DISPLAY_NAME` : the display name of the SCIM token
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+    - `WORKFORCE_POOL_ID` : the ID of the workforce pool
     - `SCIM_TENANT_ID` : the ID of the SCIM tenant
     - `PROVIDER_ID` : the ID of the workforce identity pool provider
 
@@ -196,48 +105,14 @@ To configure a SCIM tenant and bearer token in Google Cloud, do the following:
 
     Replace the following:
 
-    - `ORGANIZATION_ID` : the ID of the organization.
-    - `SERVICE_AGENT_EMAIL` : the email address of the service agent. The email address is in the following format: `o- `` ORGANIZATION_ID `` - `` SCIM_TENANT_UID `` @gcp-sa-iamscim.iam.gserviceaccount.com` . `SCIM_TENANT_UID` is returned when you create the SCIM tenant.
+    - ` ORGANIZATION_ID ` : the ID of the organization.
+    - ` SERVICE_AGENT_EMAIL ` : the email address of the service agent. The email address is in the following format: `o- `` ORGANIZATION_ID `` - `` SCIM_TENANT_UID `` @gcp-sa-iamscim.iam.gserviceaccount.com` . ` SCIM_TENANT_UID ` is returned when you create the SCIM tenant.
 
 When you provision groups in your IdP, make sure that each group's display name, as provided in the `displayName` field, is unique within a SCIM tenant. To learn more about groups and SCIM in Microsoft Entra ID, see [Groups](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/use-scim-to-provision-users-and-groups#groups) .
 
 ## Configure SCIM in Microsoft Entra ID
 
-Configure automatic user and group provisioning in Microsoft Entra ID by using either the gallery application with Workload Identity Federation or a non-gallery application with a SCIM bearer token:
-
-### Workload Identity Federation
-
-1.  Return to the **New provisioning configuration** page that you opened in the [Microsoft Entra admin center](https://entra.microsoft.com) in [Configure a SCIM tenant and token in Google Cloud](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra#configure-scim-tenant-token-gcp) .
-
-    If you closed the page, sign in as at least a Cloud Application Administrator or Application Administrator. Go to **Entra ID** \> **Enterprise applications** , open your **Google Cloud Workforce Identity Federation (SAML)** or **Google Cloud Workforce Identity Federation (OIDC)** gallery application, and then go to **Provisioning** \> **New configuration** .
-
-2.  In the **Admin credentials** section, in the **Select authentication method** list, verify that **Workload identity based authentication** is selected.
-
-3.  In the **Enter the Application API URL** section, in the **Application API URL** field, replace the placeholder URL with the full SCIM `baseUri` value that you saved when you created the SCIM tenant. The URI has the following format: `https://iamscim.googleapis.com/v1alpha1/tenants/ `` SCIM_TENANT_UID` .
-
-4.  In the **Register the workload identity app** section, verify that the workload identity app registration that you created or selected earlier is listed. If you reopened the page, click **Select workload identity** , and then select that app registration on the **Select existing** tab.
-
-5.  In the **Enter values from your application** section, enter the remaining values from your SCIM tenant output:
-
-    - **OAuth token endpoint:** Enter `https://sts.googleapis.com/v1/token` .
-    - **Audience:** Enter the `workloadIdentityFederationConfig.audience` value, which has the following format: `//iam.googleapis.com/projects/ `` PROJECT_NUMBER `` /locations/global/workloadIdentityPools/scim-pool- `` SCIM_TENANT_UID `` /providers/scim-provider- `` SCIM_TENANT_UID` .
-    - **Service account email:** Enter the `serviceAgent` email address, which has the following format: `o- `` ORGANIZATION_ID `` - `` SCIM_TENANT_UID `` @gcp-sa-iamscim.iam.gserviceaccount.com` .
-
-6.  Click **Test connection** . When the test succeeds, click **Create** .
-
-7.  In the **Settings** section, configure your provisioning preferences:
-
-    - **Scope:** Choose which users and groups Microsoft Entra ID provisions:
-      - **Sync all users and groups (recommended)** : provisions all users and groups in your Microsoft Entra ID directory.
-      - **Sync only assigned users and groups** : provisions only the users and groups explicitly assigned to the application.
-    - **Send an email notification when a failure occurs:** Optional. Enter an email address to receive provisioning failure alerts.
-    - **Prevent accidental deletion:** Recommended. Turn this setting on and set a deletion threshold appropriate for your directory size.
-
-8.  Optional: In the **Mappings** section, review the default attribute mappings. The gallery application maps `externalId` to `objectId` by default for both users ( **Provision Microsoft Entra ID Users** ) and groups ( **Provision Microsoft Entra ID Groups** ), matching `google.subject=user.externalId,google.group=group.externalId` .
-
-9.  To test provisioning before enabling full synchronization, use **Provision on demand** with a pilot user and group to verify that they sync without errors. If you selected **Sync only assigned users and groups** , assign the pilot user and group in the **Users and groups** section first. When you're ready, click **Start provisioning** on the **Provisioning** overview page.
-
-### SCIM bearer token
+To configure SCIM in Microsoft Entra ID, do the following:
 
 1.  Open the Azure portal and sign in as a user that has global administrator privileges.
 2.  Select **Microsoft Entra ID** \> **Enterprise Apps** .
@@ -272,10 +147,10 @@ Configure automatic user and group provisioning in Microsoft Entra ID by using e
 7.  In the **Manage** section, do the following:
     1.  Click **Attribute mapping** .
     2.  Click **Provision Microsoft Entra ID Users** .
-    3.  On the **Attribute Mapping** page, do the following:
-        1.  In the **Attribute mappings** table, find the row for `externalId` and click **Edit** in that row. On the **Edit attributes** page, do the following:
-            1.  In the **Source attribute** list, select `objectId` .
-            2.  Click **OK** .
+    3.  In the **Attribute Mapping** page, do the following:
+        1.  In the **Attribute mappings** table, find the row for ` externalId ` and click **Edit** in that row. In the **Edit attributes** page, do the following:
+            1.  In the **Source attribute** drop-down list, select `objectId` .
+            2.  Click **Ok** .
         2.  To save the attribute mapping, click **Save** .
 
 ## Update the provider to enable SCIM
@@ -302,7 +177,7 @@ This mode applies to Gemini Enterprise and Looker.
 Replace the following:
 
 - `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
 #### SAML
 
@@ -317,7 +192,7 @@ Replace the following:
 Replace the following:
 
 - `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
 ### Enable SCIM for groups only (not recommended)
 
@@ -336,7 +211,7 @@ This mode applies only to Gemini Enterprise. We recommend that you [enable SCIM 
 Replace the following:
 
 - `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
 #### SAML
 
@@ -351,7 +226,7 @@ Replace the following:
 Replace the following:
 
 - `PROVIDER_ID` : the ID of the workforce identity pool provider
-- `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+- `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
 To verify SCIM synchronization, see [Verify SCIM synchronization](https://docs.cloud.google.com/iam/docs/configure-scim-ms-entra#verify-sync) .
 
@@ -552,8 +427,6 @@ Example response if the user is not a member:
 
 ## Force delete a SCIM tenant
 
-> **Caution:** Don't delete a SCIM tenant solely to pause or stop provisioning. If SCIM usage ( `--scim-usage` ) is enabled on your workforce identity pool provider, then deleting the SCIM tenant causes all user sign-ins through that provider to fail. Unless you pass `--hard-delete` , a deleted tenant remains in a soft-deleted state for 30 days, preventing you from creating a new SCIM tenant in the same workforce identity pool during that period. To stop provisioning without deleting the tenant, turn off provisioning in your IdP.
-
 To force delete a SCIM tenant, do the following:
 
 1.  If `--scim-usage=enabled-for-groups` or `--scim-usage=enabled-for-users-groups` is set for your provider, disable it from the provider configuration:
@@ -570,7 +443,7 @@ To force delete a SCIM tenant, do the following:
     Replace the following:
 
     - `PROVIDER_ID` : the ID of the workforce identity pool provider
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+    - `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
     ### SAML
 
@@ -584,7 +457,7 @@ To force delete a SCIM tenant, do the following:
     Replace the following:
 
     - `PROVIDER_ID` : the ID of the workforce identity pool provider
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+    - `WORKFORCE_POOL_ID` : the ID of the workforce pool
 
 2.  Delete the SCIM tenant:
 
@@ -599,7 +472,7 @@ To force delete a SCIM tenant, do the following:
     Replace the following:
 
     - `SCIM_TENANT_ID` : the ID of the SCIM tenant to delete
-    - `WORKFORCE_POOL_ID` : the ID of the workforce identity pool
+    - `WORKFORCE_POOL_ID` : the ID of the workforce pool
     - `PROVIDER_ID` : the ID of the workforce identity pool provider
 
     To learn more about SCIM, including deleting SCIM tenants, see [SCIM support](https://docs.cloud.google.com/iam/docs/workforce-identity-federation-scim) .
