@@ -155,8 +155,8 @@ Replace the following:
 ### Custom CA
 
 1.  [Configure CA Service to issue certificates for managed workload identities](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke#configure_ca) .
-2.  [Bind the CAs to the workload identity pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke#bind-cas) .
-3.  [Authorize managed workload identities to request certificates from the CA pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke#authorize) .
+2.  [Authorize managed workload identities to request certificates from the CA pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke#authorize) .
+3.  [Bind the CAs to the workload identity pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke#bind-cas) .
 
 ### Configure CA Service to issue certificates for managed workload identities
 
@@ -282,100 +282,9 @@ To create a subordinate CA pool and subordinate CA, do the following:
 
     For more information about the `subject` fields for the CA, see [Subject](https://docs.cloud.google.com/certificate-authority-service/docs/using-cel#subject) .
 
-#### Create a certificate issuance configuration file
+### Authorize managed workload identities to request certificates from the CA pool
 
-Binding CAs to workload identity pools requires a [certificate issuance config](https://docs.cloud.google.com/certificate-manager/docs/core-components#issuance-configs) . If you need your workloads to authenticate across multiple trust domains, see [Enable trust federation between workload identity pools (Optional)](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke#enable-trust-federation) .
-
-To configure the [certificate issuance config](https://docs.cloud.google.com/certificate-manager/docs/how-it-works#issuance-configs) , you create a certificate issuance config file named `cic.json` . The format of the file is similar to the following:
-
-```
-{
-  "inlineCertificateIssuanceConfig": {
-      "caPools": {
-        "REGION1": "projects/CA_PROJECT_NUMBER1/locations/REGION1/caPools/SUBORDINATE_CA_POOL_ID1",
-        "REGION2": "projects/CA_PROJECT_NUMBER2/locations/REGION2/caPools/SUBORDINATE_CA_POOL_ID2"
-      },
-      "lifetime": "DURATION",
-      "rotationWindowPercentage": ROTATION_WINDOW_PERCENTAGE,
-      "keyAlgorithm": "ALGORITHM"
-  }
-}
-```
-
-Replace the following:
-
-- `REGION` : The regions where the CAs are located.
-
-- `CA_PROJECT_NUMBER` : The project number of the project that in which you created the subordinate CA pool. To get the project number from ` CA_PROJECT_ID ` project, run the following command:
-
-  ```
-  gcloud projects describe CA_PROJECT_ID --format="value(projectNumber)"
-  ```
-
-- `SUBORDINATE_CA_POOL_ID` : The name of the subordinate CA pool.
-
-- `ALGORITHM` : Optional. The encryption algorithm used to generate the private key. Valid values are `ECDSA_P256` , `ECDSA_P384` , `RSA_2048` , `RSA_3072` , `RSA_4096` . If not specified, `ECDSA_P256` is used as the default algorithm.
-
-- `DURATION` : Optional. The leaf certificate validity duration, in seconds. The value must be between 86400 (1 day) and 2592000 (30 days). If not specified, the default value of 86400 (1 day) is used. The actual validity of the issued certificate also depends on the issuing CA, because it can restrict the lifetime of the issued certificate.
-
-- `ROTATION_WINDOW_PERCENTAGE` : Optional: The percentage of the certificate's lifetime at which a renewal triggers. The value must be between 50 and 80. If not specified, 50 is used as the default value.
-
-### Bind the CAs to the workload identity pool
-
-After you create your CA hierarchy and create certificate issuance configs for each CA, you bind the CAs to the workload identity pool. To bind a CA to the workload identity pool, you update the workload identity pool with the CA's certificate issuance config. Then, you can verify that the pool was updated.
-
-#### Update the workload identity pool
-
-To update the pool, run the following command:
-
-```
-gcloud iam workload-identity-pools update TRUST_DOMAIN_NAME \
-    --location="global" \
-    --inline-certificate-issuance-config-file=CIC_JSON_FILE_PATH \
-    --project=PROJECT_ID
-```
-
-Replace the following:
-
-- `TRUST_DOMAIN_NAME` : The name of the trust domain. Depending on your pool type, format the name as follows:
-
-  - **Google-managed pool:** `PROJECT_ID `` .svc.id.goog`
-  - **Self-managed pool:** `POOL_NAME `` .global. `` POOL_HOST_PROJECT_NUMBER `` .workload.id.goog`
-
-- `CIC_JSON_FILE_PATH` : The path to the JSON-formatted certificate issuance config file ( `cic.json` ) that you created earlier.
-
-#### Verify that the workload identity pool was updated
-
-To verify that your workload identity pool was updated with the certificate issuance config, run the following command:
-
-```
-gcloud iam workload-identity-pools describe TRUST_DOMAIN_NAME \
-    --location="global" \
-    --project=PROJECT_ID
-```
-
-Replace `TRUST_DOMAIN_NAME` with the trust domain name that you used to [update the workload identity pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke#update-pool-cas) earlier in this document.
-
-The command output is similar to the following:
-
-```
-inlineCertificateIssuanceConfig:
-    caPools:
-      REGION1: projects/PROJECT_NUMBER1/locations/REGION1/caPools/SUBORDINATE_CA_POOL_ID1,
-      REGION2: projects/PROJECT_NUMBER2/locations/REGION2/caPools/SUBORDINATE_CA_POOL_ID2
-    keyAlgorithm: ALGORITHM
-    lifetime: DURATION
-    rotationWindowPercentage: ROTATION_WINDOW_PERCENTAGE
-mode: TRUST_DOMAIN
-name: TRUST_DOMAIN_NAME
-state: ACTIVE
-```
-
-If `inlineCertificateIssuanceConfig` isn't present in the command output, verify that you've correctly configured your gcloud CLI to use the correct project for billing and quota. You might need to update to a newer version of the gcloud CLI.
-
-## Authorize managed workload identities to request certificates from the CA pool
-
-After you bind the CAs to the workload identity pool, authorize managed workload identities to request certificates from the CA pool. To authorize these identities:
+Before you configure the CA pool in the workload identity pool, authorize managed workload identities to request certificates from the CA pool. To authorize these identities, do the following:
 
 1.  Grant the [**CA Service Workload Certificate Requester** ( `roles/privateca.workloadCertificateRequester` )](https://docs.cloud.google.com/iam/docs/roles-permissions/privateca#privateca.workloadCertificateRequester) IAM role on each subordinate CA pool to the trust domain. The following `gcloud privateca pools add-iam-policy-binding` command authorizes the trust domain to request certificates from the CA Service certificate chains.
 
@@ -429,6 +338,97 @@ After you bind the CAs to the workload identity pool, authorize managed workload
       - **Google-managed pool:** `PROJECT_ID `` .svc.id.goog`
       - **Self-managed pool:** `POOL_NAME `` .global. `` POOL_HOST_PROJECT_NUMBER `` .workload.id.goog`
     - `CA_PROJECT_ID` : The ID of the project where you created the subordinate CA.
+
+### Bind the CAs to the workload identity pool
+
+After you create your CA hierarchy and authorize the workload identity pool to request certificates from the CA pool, you bind the CAs to the workload identity pool. To bind a CA to the workload identity pool, you create a certificate issuance config and update the workload identity pool with it. Then, you can verify that the pool was updated.
+
+#### Create a certificate issuance configuration file
+
+Binding CAs to workload identity pools requires a [certificate issuance config](https://docs.cloud.google.com/certificate-manager/docs/core-components#issuance-configs) . If you need your workloads to authenticate across multiple trust domains, see [Enable trust federation between workload identity pools (Optional)](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke#enable-trust-federation) .
+
+To configure the [certificate issuance config](https://docs.cloud.google.com/certificate-manager/docs/how-it-works#issuance-configs) , you create a certificate issuance config file named `cic.json` . The format of the file is similar to the following:
+
+```
+{
+  "inlineCertificateIssuanceConfig": {
+      "caPools": {
+        "REGION1": "projects/CA_PROJECT_NUMBER1/locations/REGION1/caPools/SUBORDINATE_CA_POOL_ID1",
+        "REGION2": "projects/CA_PROJECT_NUMBER2/locations/REGION2/caPools/SUBORDINATE_CA_POOL_ID2"
+      },
+      "lifetime": "DURATION",
+      "rotationWindowPercentage": ROTATION_WINDOW_PERCENTAGE,
+      "keyAlgorithm": "ALGORITHM"
+  }
+}
+```
+
+Replace the following:
+
+- `REGION` : The regions where the CAs are located.
+
+- `CA_PROJECT_NUMBER` : The project number of the project that in which you created the subordinate CA pool. To get the project number from ` CA_PROJECT_ID ` project, run the following command:
+
+  ```
+  gcloud projects describe CA_PROJECT_ID --format="value(projectNumber)"
+  ```
+
+- `SUBORDINATE_CA_POOL_ID` : The name of the subordinate CA pool.
+
+- `ALGORITHM` : Optional. The encryption algorithm used to generate the private key. Valid values are `ECDSA_P256` , `ECDSA_P384` , `RSA_2048` , `RSA_3072` , `RSA_4096` . If not specified, `ECDSA_P256` is used as the default algorithm.
+
+- `DURATION` : Optional. The leaf certificate validity duration, in seconds. The value must be between 86400 (1 day) and 2592000 (30 days). If not specified, the default value of 86400 (1 day) is used. The actual validity of the issued certificate also depends on the issuing CA, because it can restrict the lifetime of the issued certificate.
+
+- `ROTATION_WINDOW_PERCENTAGE` : Optional: The percentage of the certificate's lifetime at which a renewal triggers. The value must be between 50 and 80. If not specified, 50 is used as the default value.
+
+#### Update the workload identity pool
+
+To update the pool, run the following command:
+
+```
+gcloud iam workload-identity-pools update TRUST_DOMAIN_NAME \
+    --location="global" \
+    --inline-certificate-issuance-config-file=CIC_JSON_FILE_PATH \
+    --project=PROJECT_ID
+```
+
+Replace the following:
+
+- `TRUST_DOMAIN_NAME` : The name of the trust domain. Depending on your pool type, format the name as follows:
+
+  - **Google-managed pool:** `PROJECT_ID `` .svc.id.goog`
+  - **Self-managed pool:** `POOL_NAME `` .global. `` POOL_HOST_PROJECT_NUMBER `` .workload.id.goog`
+
+- `CIC_JSON_FILE_PATH` : The path to the JSON-formatted certificate issuance config file ( `cic.json` ) that you created earlier.
+
+#### Verify that the workload identity pool was updated
+
+To verify that your workload identity pool was updated with the certificate issuance config, run the following command:
+
+```
+gcloud iam workload-identity-pools describe TRUST_DOMAIN_NAME \
+    --location="global" \
+    --project=PROJECT_ID
+```
+
+Replace `TRUST_DOMAIN_NAME` with the trust domain name that you used to [update the workload identity pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke#update-pool-cas) earlier in this document.
+
+The command output is similar to the following:
+
+```
+inlineCertificateIssuanceConfig:
+    caPools:
+      REGION1: projects/PROJECT_NUMBER1/locations/REGION1/caPools/SUBORDINATE_CA_POOL_ID1,
+      REGION2: projects/PROJECT_NUMBER2/locations/REGION2/caPools/SUBORDINATE_CA_POOL_ID2
+    keyAlgorithm: ALGORITHM
+    lifetime: DURATION
+    rotationWindowPercentage: ROTATION_WINDOW_PERCENTAGE
+mode: TRUST_DOMAIN
+name: TRUST_DOMAIN_NAME
+state: ACTIVE
+```
+
+If `inlineCertificateIssuanceConfig` isn't present in the command output, verify that you've correctly configured your gcloud CLI to use the correct project for billing and quota. You might need to update to a newer version of the gcloud CLI.
 
 ## Deploy workloads with managed workload identities
 

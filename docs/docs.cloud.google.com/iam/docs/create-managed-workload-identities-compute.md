@@ -152,8 +152,8 @@ Replace the following:
 To configure managed workload identities by using a custom CA, complete the following steps:
 
 1.  [Configure CA Service to issue certificates for managed workload identities](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-compute#configure_ca) .
-2.  [Bind the CAs to the workload identity pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-compute#bind-cas) .
-3.  [Authorize managed workload identities to request certificates from the CA pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-compute#grant-role-ca-pool) .
+2.  [Authorize managed workload identities to request certificates from the CA pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-compute#grant-role-ca-pool) .
+3.  [Bind the CAs to the workload identity pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-compute#bind-cas) .
 
 ### Configure CA Service to issue certificates for managed workload identities
 
@@ -261,43 +261,9 @@ Use the [`gcloud privateca pools create` command](https://docs.cloud.google.com/
 
     For more information, see [Creating CA pools](https://docs.cloud.google.com/certificate-authority-service/docs/creating-ca-pool) . For more information about the `subject` fields for the CA, see [Subject](https://docs.cloud.google.com/certificate-authority-service/docs/using-cel#subject) .
 
-### Bind the CAs to the workload identity pool
-
-After you create your CA hierarchy, you bind the CAs to the workload identity pool by updating the pool with each of the CA's certificate issuance config.
-
-1.  Create an `issuance-config.yaml` file with the following content:
-
-    ```
-    inlineCertificateIssuanceConfig:
-    caPools:
-    REGION: projects/PROJECT_ID/locations/REGION/caPools/SUBORDINATE_CA_POOL_ID
-    keyAlgorithm: RSA_2048
-    lifetime: 86400s
-    rotationWindowPercentage: 50
-    ```
-
-    Replace the following in the file:
-
-    - `REGION` : The region where the subordinate CA pool is located.
-    - `PROJECT_ID` : The ID of the project that contains the subordinate CA pool.
-    - `SUBORDINATE_CA_POOL_ID` : The ID of the subordinate CA pool.
-
-2.  Run the following command to update the workload identity pool:
-
-    ```
-    gcloud iam workload-identity-pools update POOL_ID \
-       --location="global" \
-       --inline-certificate-issuance-config-file=ISSUANCE_CONFIG_FILE
-    ```
-
-    Replace the following:
-
-    - `POOL_ID` : The unique ID for the pool.
-    - `ISSUANCE_CONFIG_FILE` : The path to the `issuance-config.yaml` file.
-
 ### Authorize managed workload identities to request certificates from the CA pool
 
-The managed workload identities require permissions to request certificates from the CA Service and get the public certificates.
+Before you configure the CA pool in the workload identity pool, you must grant the managed workload identities permissions to request certificates from the CA Service and get the public certificates.
 
 1.  Grant the [CA Service Workload Certificate Requester ( `roles/privateca.workloadCertificateRequester` )](https://docs.cloud.google.com/iam/docs/roles-permissions/privateca#privateca.workloadCertificateRequester) IAM role on each subordinate CA pool to the managed workload identity. The following [`gcloud privateca pools add-iam-policy-binding` command](https://docs.cloud.google.com/sdk/gcloud/reference/privateca/pools/add-iam-policy-binding) authorizes the managed workload identity to request certificates from the CA Service certificate chains.
 
@@ -330,6 +296,40 @@ The managed workload identities require permissions to request certificates from
     - ` REGION ` : the region of the subordinate CA pool.
     - ` PROJECT_NUMBER ` : the project number of the project that contains the workload identity pool.
     - ` POOL_ID ` : the ID of the workload identity pool.
+
+### Bind the CAs to the workload identity pool
+
+After you create your CA hierarchy and authorize the workload identity pool to request certificates from the CA pool, you bind the CAs to the workload identity pool by updating the pool with each of the CA's certificate issuance config.
+
+1.  Create an `issuance-config.yaml` file with the following content:
+
+    ```
+    inlineCertificateIssuanceConfig:
+    caPools:
+    REGION: projects/PROJECT_ID/locations/REGION/caPools/SUBORDINATE_CA_POOL_ID
+    keyAlgorithm: RSA_2048
+    lifetime: 86400s
+    rotationWindowPercentage: 50
+    ```
+
+    Replace the following in the file:
+
+    - `REGION` : The region where the subordinate CA pool is located.
+    - `PROJECT_ID` : The ID of the project that contains the subordinate CA pool.
+    - `SUBORDINATE_CA_POOL_ID` : The ID of the subordinate CA pool.
+
+2.  Run the following command to update the workload identity pool:
+
+    ```
+    gcloud iam workload-identity-pools update POOL_ID \
+       --location="global" \
+       --inline-certificate-issuance-config-file=ISSUANCE_CONFIG_FILE
+    ```
+
+    Replace the following:
+
+    - `POOL_ID` : The unique ID for the pool.
+    - `ISSUANCE_CONFIG_FILE` : The path to the `issuance-config.yaml` file.
 
 ## Create managed workload identities
 

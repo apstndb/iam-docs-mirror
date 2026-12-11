@@ -21,8 +21,9 @@ If you don't have a configured workload identity pool, you need to set up a work
 1.  Set up a workload identity pool.
 
     1.  Configure a Certificate Authority Service certificate authority (CA) pool to issue X.509 certificates for managed workload identities.
-    2.  Configure a trust domain by creating a workload identity pool with a namespace, a managed identity, an attestation policy, an inline certificate issuance config resource, and an inline trust config resource.
+    2.  Create a workload identity pool with a namespace, a managed identity, an attestation policy, an inline certificate issuance config resource, and an inline trust config resource.
     3.  Authorize managed workload identities to request certificates from the CA pool.
+    4.  Update the workload identity pool with the inline certificate issuance config and inline trust config resources.
 
 2.  Attach the managed workload identity to the backend service of the load balancer.
 
@@ -299,8 +300,6 @@ Replace the following:
 
 - `ALGORITHM` : the encryption algorithm used to generate the private key. Valid values for `ALGORITHM` are `ECDSA_P256` (default), `ECDSA_P384` , `RSA_2048` , `RSA_3072` , and `RSA_4096` . `ALGORITHM` is optional.
 
-After you create the inline certificate issuance configuration file, you need to [update the workload identity pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-load-balancing#update-wip) with the CA's certificate issuance config.
-
 ### Create an inline trust config (Optional)
 
 Workloads within the same workload identity pool trust domain receive certificates and trust anchors that enable authentication by default within the trust domain. If you want workloads that are in *different* trust domains to mutually authenticate, then you need to explicitly declare the trust relationship in the workload identity pool. You do this by creating an [`inlineTrustConfig`](https://docs.cloud.google.com/iam/docs/reference/rest/v1/projects.locations.workloadIdentityPools#inlinetrustconfig) that recognizes and accepts certificates from other trust domains, thereby enabling trust federation across different trust domains.
@@ -386,9 +385,59 @@ To create an inline trust config, do the following:
 
     After you create the inline trust config, you need to [update the workload identity pool](https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-load-balancing#update-wip) with the trust configuration.
 
+### Authorize managed workload identities to request X.509 certificates from the CA pool
+
+Before you configure the CA pool in the workload identity pool, grant the necessary IAM permissions on the CA pool to the workload identity pool's trust domain. This lets the managed workload identities to request X.509 certificates from the CA pool.
+
+1.  Grant the [CA Service Workload Certificate Requester role](https://docs.cloud.google.com/iam/docs/roles-permissions/privateca#privateca.workloadCertificateRequester) ( `roles/privateca.workloadCertificateRequester` ) to the trust domain. This role authorizes the trust domain to request new certificates for its workloads from the CA Service.
+
+    ```
+    gcloud privateca pools add-iam-policy-binding ROOT_CA_POOL_ID \
+        --location=REGION \
+        --role=roles/privateca.workloadCertificateRequester \
+        --member="principal://iam.googleapis.com/projects/PROJECT_NUMBER/name/locations/global/workloadIdentityPools/WORKLOAD_IDENTITY_POOL_ID" \
+        --project=PROJECT_ID
+    ```
+
+    Replace the following:
+
+    - `ROOT_CA_POOL_ID` : the ID for the root CA pool
+
+    - `REGION` : the region of the root CA pool
+
+    - `PROJECT_NUMBER` : the project number
+
+      To get `PROJECT_NUMBER` from `PROJECT_ID` , run the following command:
+
+      ```
+      gcloud projects describe PROJECT_ID --format="value(projectNumber)"
+      ```
+
+    - `WORKLOAD_IDENTITY_POOL_ID` : the workload identity pool ID
+
+    - `PROJECT_ID` : the project ID
+
+2.  Grant the [CA Service Pool Reader role](https://docs.cloud.google.com/iam/docs/roles-permissions/privateca#privateca.poolReader) ( `roles/privateca.poolReader` ) to the trust domain. This role authorizes the trust domain to download the signed X.509 certificate chain, establishing the CA's trust anchor.
+
+    ```
+    gcloud privateca pools add-iam-policy-binding ROOT_CA_POOL_ID \
+        --location=REGION \
+        --role=roles/privateca.poolReader \
+        --member="principal://iam.googleapis.com/projects/PROJECT_NUMBER/name/locations/global/workloadIdentityPools/WORKLOAD_IDENTITY_POOL_ID" \
+        --project=PROJECT_ID
+    ```
+
+    Replace the following:
+
+    - `ROOT_CA_POOL_ID` : the ID of the root CA pool
+    - `REGION` : the region of the root CA pool
+    - `PROJECT_NUMBER` : the project number
+    - `WORKLOAD_IDENTITY_POOL_ID` : the workload identity pool ID
+    - `PROJECT_ID` : the project ID
+
 ### Update the workload identity pool
 
-To bind the CA to the workload identity pool, you need to update the workload identity pool with the CA's certificate issuance config using the `--inline-certificate-issuance-config-file` flag. If you have created an inline trust config, you need to update the workload identity pool with the trust configuration using the `--inline-trust-config-file` flag.
+After you authorize the workload identity pool's trust domain to request certificates from the CA pool, bind the CA to the workload identity pool by updating the workload identity pool with the CA's certificate issuance config using the `--inline-certificate-issuance-config-file` flag. If you have created an inline trust config, you need to update the workload identity pool with the trust configuration using the `--inline-trust-config-file` flag.
 
 ```
 gcloud iam workload-identity-pools update WORKLOAD_IDENTITY_POOL_ID \
@@ -404,7 +453,7 @@ Replace the following:
 
 - `CIC_JSON_FILE_PATH` : the path to the JSON-formatted configuration file ( `cic.json` ) for the inline certificate issuance config that you created earlier.
 
-- `TC_JSON_FILE_PATH` : the path to the JSON-formatted configuration file ( `tc.json` ) for the inline trust config that you created earlier. If your workloads authenticate across different trust domains, you must specify this file. Otherwise, you can omit `--inline-trust-config` .
+- `TC_JSON_FILE_PATH` : the path to the JSON-formatted configuration file ( `tc.json` ) for the inline trust config that you created earlier. If your workloads authenticate across different trust domains, you must specify this file. Otherwise, you can omit `--inline-trust-config-file` .
 
 **Verify that the workload identity pool was updated**
 
@@ -471,56 +520,6 @@ This output includes the following values:
 - `WORKLOAD_IDENTITY_POOL_ID` : the workload identity pool ID
 
 If `inlineCertificateIssuanceConfig` or `inlineTrustConfig` isn't present in the output, verify that you've correctly configured your gcloud CLI to use the correct project for billing and quota. You might need to update to a newer version of the gcloud CLI.
-
-## Authorize managed workload identities to request X.509 certificates from the CA pool
-
-After you bind the CA to the workload identity pool, grant the necessary IAM permissions to its trust domain. This allows the managed workload identities to request X.509 certificates from the CA pool.
-
-1.  Grant the [CA Service Workload Certificate Requester role](https://docs.cloud.google.com/iam/docs/roles-permissions/privateca#privateca.workloadCertificateRequester) ( `roles/privateca.workloadCertificateRequester` ) to the trust domain. This role authorizes the trust domain to request new certificates for its workloads from the CA Service.
-
-    ```
-    gcloud privateca pools add-iam-policy-binding ROOT_CA_POOL_ID \
-        --location=REGION \
-        --role=roles/privateca.workloadCertificateRequester \
-        --member="principal://iam.googleapis.com/projects/PROJECT_NUMBER/name/locations/global/workloadIdentityPools/WORKLOAD_IDENTITY_POOL_ID" \
-        --project=PROJECT_ID
-    ```
-
-    Replace the following:
-
-    - `ROOT_CA_POOL_ID` : the ID for the root CA pool
-
-    - `REGION` : the region of the root CA pool
-
-    - `PROJECT_NUMBER` : the project number
-
-      To get `PROJECT_NUMBER` from `PROJECT_ID` , run the following command:
-
-      ```
-      gcloud projects describe PROJECT_ID --format="value(projectNumber)"
-      ```
-
-    - `WORKLOAD_IDENTITY_POOL_ID` : the workload identity pool ID
-
-    - `PROJECT_ID` : the project ID
-
-2.  Grant the [CA Service Pool Reader role](https://docs.cloud.google.com/iam/docs/roles-permissions/privateca#privateca.poolReader) ( `roles/privateca.poolReader` ) to the trust domain. This role authorizes the trust domain to download the signed X.509 certificate chain, establishing the CA's trust anchor.
-
-    ```
-    gcloud privateca pools add-iam-policy-binding ROOT_CA_POOL_ID \
-        --location=REGION \
-        --role=roles/privateca.poolReader \
-        --member="principal://iam.googleapis.com/projects/PROJECT_NUMBER/name/locations/global/workloadIdentityPools/WORKLOAD_IDENTITY_POOL_ID" \
-        --project=PROJECT_ID
-    ```
-
-    Replace the following:
-
-    - `ROOT_CA_POOL_ID` : the ID of the root CA pool
-    - `REGION` : the region of the root CA pool
-    - `PROJECT_NUMBER` : the project number
-    - `WORKLOAD_IDENTITY_POOL_ID` : the workload identity pool ID
-    - `PROJECT_ID` : the project ID
 
 ## Create the load balancer and assign the managed identity to the backend service
 

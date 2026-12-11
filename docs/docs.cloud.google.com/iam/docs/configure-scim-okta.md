@@ -12,7 +12,7 @@ System for Cross-domain Identity Management (SCIM) provisioning with Okta lets y
 
 ## Before you begin
 
-- Each workforce identity pool supports only one SCIM tenant. To configure a SCIM tenant in a pool that already has one, first [hard-delete the existing tenant](https://docs.cloud.google.com/iam/docs/configure-scim-okta#delete-scim-tenant) .
+- Each workforce identity pool supports only one SCIM tenant. Before you create a SCIM tenant, [check whether one already exists](https://docs.cloud.google.com/iam/docs/configure-scim-okta#check-existing-scim-tenant) in your pool.
 - The `--claim-mapping` flag for a SCIM tenant supports only specific Common Expression Language (CEL) expressions. For supported expressions, see [Claim mapping](https://docs.cloud.google.com/iam/docs/configure-scim-okta#token-scim-mapping) .
 - Configure your IdP to provide unique, non-empty values for attributes mapped to `google.subject` and `google.group` . Syncing duplicate values returns an HTTP `409 Conflict` status code, and null or empty values return an HTTP `400 Bad Request` status code.
 
@@ -20,7 +20,43 @@ System for Cross-domain Identity Management (SCIM) provisioning with Okta lets y
 
 To configure a SCIM tenant in Google Cloud, do the following:
 
-1.  Create a SCIM tenant.
+1.  <div id="check-existing-scim-tenant">
+
+    Optional: Check whether your pool already has a SCIM tenant.
+
+    Run the following command. If your pool has more than one provider, run it for each provider:
+
+    ```
+        gcloud iam workforce-pools providers scim-tenants list \
+            --workforce-pool="WORKFORCE_POOL_ID" \
+            --provider="PROVIDER_ID" \
+            --location="global" \
+            --show-deleted
+        
+    ```
+
+    Replace `WORKFORCE_POOL_ID` and `PROVIDER_ID` with the IDs of your workforce identity pool and provider.
+
+    If the command doesn't return a tenant, skip to the next step. If it returns a SCIM tenant, do one of the following:
+
+    - **Reuse it:** Skip creating a tenant, use the `baseUri` value from the output, and create a SCIM token if you don't have one.
+    - **Replace it:** [Hard-delete the tenant](https://docs.cloud.google.com/iam/docs/configure-scim-okta#delete-scim-tenant) , and then create a new one.
+
+    If the tenant's state is `DELETED` , it was soft-deleted. For 30 days, it still counts toward the pool's one-tenant limit and prevents you from creating a new tenant. To reuse the tenant or hard-delete it to free up the pool, you must first undelete it by running the following command:
+
+    ```
+        gcloud iam workforce-pools providers scim-tenants undelete SCIM_TENANT_ID \
+            --workforce-pool="WORKFORCE_POOL_ID" \
+            --provider="PROVIDER_ID" \
+            --location="global"
+        
+    ```
+
+    Replace `SCIM_TENANT_ID` with the `SCIM_TENANT_ID` value from the list output. After you undelete the tenant, either reuse it, or hard-delete it and then create a new one, as described earlier in this step.
+
+    </div>
+
+2.  Create a SCIM tenant.
 
     ```
         gcloud iam workforce-pools providers scim-tenants create SCIM_TENANT_ID \
@@ -53,12 +89,12 @@ To configure a SCIM tenant in Google Cloud, do the following:
 
       The `google.subject` attribute that you map in the SCIM tenant must uniquely refer to the same identities that are mapped in the `google.subject` attribute in the workforce identity pool provider by using the `--attribute-mapping` flag. After the SCIM tenant is created, you can't update the claim mapping. To replace it, you can [hard-delete the SCIM tenant](https://docs.cloud.google.com/iam/docs/configure-scim-okta#delete-scim-tenant) and immediately create a new one. To learn more about considerations for using SCIM, see [SCIM support](https://docs.cloud.google.com/iam/docs/workforce-identity-federation-scim) .
 
-2.  When the command completes, do the following:
+3.  When the command completes, do the following:
 
     1.  In the `baseUri` field in the output, save the entire URI, which is formatted as `https://iamscim.googleapis.com/v1alpha1/tenants/ `` SCIM_TENANT_UID` . You need to provide this URI to your IdP.
     2.  Additionally, from the URI, save only the `SCIM_TENANT_UID` . You need this UID to set an IAM allow policy on the SCIM tenant later in this document.
 
-3.  Create a SCIM token:
+4.  Create a SCIM token:
 
     ```
         gcloud iam workforce-pools providers scim-tenants tokens create SCIM_TOKEN_ID \
@@ -78,7 +114,7 @@ To configure a SCIM tenant in Google Cloud, do the following:
     - `SCIM_TENANT_ID` : the ID of the SCIM tenant
     - `PROVIDER_ID` : the ID of the workforce identity pool provider
 
-4.  <div id="create-scim-token-complete">
+5.  <div id="create-scim-token-complete">
 
     When the `gcloud iam workforce-pools providers scim-tenants tokens create` command completes, do the following:
 
@@ -94,7 +130,7 @@ To configure a SCIM tenant in Google Cloud, do the following:
 
     </div>
 
-5.  Set an IAM allow policy on the SCIM tenant and token. If the [`curl` command](https://docs.cloud.google.com/iam/docs/configure-scim-okta#create-scim-token-complete) in a previous step failed with a permissions-related error, you must run the following command:
+6.  Set an IAM allow policy on the SCIM tenant and token. If the [`curl` command](https://docs.cloud.google.com/iam/docs/configure-scim-okta#create-scim-token-complete) in a previous step failed with a permissions-related error, you must run the following command:
 
     ```
         gcloud organizations add-iam-policy-binding ORGANIZATION_ID \
