@@ -75,7 +75,7 @@ You can request a grant by using one of the following options:
 
 The [`gcloud alpha pam grants create`](https://docs.cloud.google.com/sdk/gcloud/reference/pam/grants/create) command requests a grant.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The entitlement ID to create the grant against.
 - `GRANT_DURATION` : The requested duration of the grant, in seconds.
@@ -136,7 +136,7 @@ Created [GRANT_ID].
 
 The [`gcloud alpha pam grants create`](https://docs.cloud.google.com/sdk/gcloud/reference/pam/grants/create) command requests a grant.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The entitlement ID to create the grant against.
 - `GRANT_DURATION` : The requested duration of the grant, in seconds.
@@ -201,7 +201,7 @@ Created [GRANT_ID].
 
 The [`gcloud alpha pam grants create`](https://docs.cloud.google.com/sdk/gcloud/reference/pam/grants/create) command requests a grant.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The entitlement ID to create the grant against.
 - `GRANT_DURATION` : The requested duration of the grant, in seconds.
@@ -545,7 +545,7 @@ Created [GRANT_ID].
 
 The [`gcloud alpha pam grants search`](https://docs.cloud.google.com/sdk/gcloud/reference/pam/grants/search) command used with the `had-created` caller relationship searches for grants you have created. To check their status, look for the `state` field in the response.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The ID of the entitlement that the grant belongs to.
 - `RESOURCE_TYPE` : Optional. The resource type that the entitlement belongs to. Use the value `organization` , `folder` , or `project` .

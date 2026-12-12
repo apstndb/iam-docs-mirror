@@ -77,7 +77,7 @@ To identify the last successful instance of `setIamPolicy` and retrieve the `ise
 
 The [`gcloud logging read`](https://docs.cloud.google.com/sdk/gcloud/reference/logging/read) command reads log entries.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The resource type that you are listing audit logs for. Use the value `projects` , `folders` , or `organizations` .
 - `RESOURCE_ID` : Your Google Cloud project, organization, or folder ID. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .
@@ -128,7 +128,7 @@ Use the `insertId` you retrieved from the last successful instance of `setIamPol
 
 The [`gcloud logging read`](https://docs.cloud.google.com/sdk/gcloud/reference/logging/read) command reads log entries.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ORGANIZATION_ID` : The organization that you want to view and export the allow policy for.
 - `INSERT_ID` : The `insertId` of the `setIamPolicy` request.
@@ -174,7 +174,7 @@ insertId="INSERT_ID"'
 
 The [`gcloud logging read`](https://docs.cloud.google.com/sdk/gcloud/reference/logging/read) command reads log entries.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `INSERT_ID` : The `insertId` of the `setIamPolicy` request.
 - `TIME_PERIOD` : The time period that you're listing audit logs for. The entries returned are not older than this value. If left unspecified, the default value is `1d` . For information about time formats, see [gcloud topic datetimes](https://docs.cloud.google.com/sdk/gcloud/reference/topic/datetimes) .
@@ -233,7 +233,7 @@ Modify the output file in the following ways and override the current allow poli
 
     The [`gcloud get-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/logging/read) command gets a project's, folder's, or organization's allow policy.
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - `RESOURCE_TYPE` : The type of the resource that you want to get the allow policy for. Valid values are `projects` , `resource-manager folders` , or `organizations` .
 
@@ -464,7 +464,7 @@ Modify the output file in the following ways and override the current allow poli
 
     The [`gcloud set-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/logging/read) command sets the policy in the request as the new allow policy for the project, folder, or organization.
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - `RESOURCE_TYPE` : The type of the resource that you want to set the allow policy for. Valid values are `projects` , `resource-manager folders` , or `organizations` .
 
@@ -736,7 +736,7 @@ To restore an allow policy to a previous version, you can use Cloud Asset Invent
 
 The [`gcloud asset get-history`](https://docs.cloud.google.com/sdk/gcloud/reference/asset/get-history) command gets the updated history of allow policies on an asset that overlaps a time window.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The resource type that you are listing audit logs for. Use the value `project` , `folder` , or `organization` .
 - `RESOURCE_ID` : Your Google Cloud project, organization, or folder ID. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .
@@ -827,7 +827,7 @@ Set the allow policy to override the current allow policy with the one in the ou
 
 The [`gcloud set-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/asset/get-history) command sets the policy in the request as the new allow policy for the project, folder, or organization.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The type of the resource that you want to set the allow policy for. Valid values are `projects` , `resource-manager folders` , or `organizations` .
 

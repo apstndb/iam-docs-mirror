@@ -112,7 +112,7 @@ The Google Cloud console displays the UAPs parented by or bound to the resource 
 
 The [`gcloud iam access-policies list`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/access-policies/list) command lists all UAPs that are children of a certain resource.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `UAP_PARENT_RESOURCE_TYPE` : The type of the Resource Manager resource (project, folder, or organization) that owns the UAPs that you want to list. Use the value `project` , `folder` , or `organization` .
 - `UAP_PARENT_RESOURCE_ID` : The ID of the project, folder, or organization that owns the UAPs that you want to list. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .
@@ -340,7 +340,7 @@ The Google Cloud console displays the details of the UAP, including the ID, crea
 
 The [`gcloud iam access-policies describe`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/access-policies/describe) command gets a single UAP.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `UAP_ID` : The ID of the UAP that you want to get—for example, `example-policy` .
 - `UAP_PARENT_RESOURCE_TYPE` : The type of the Resource Manager resource (project, folder, or organization) that owns the UAP that you want to get. Use the value `project` , `folder` , or `organization`
@@ -529,7 +529,7 @@ The Google Cloud console displays a list of the bindings for the UAP, along with
 
 The [`gcloud iam access-policies search-policy-bindings`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/access-policies/search-policy-bindings) command lists all bindings for the specified UAP.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `UAP_ID` : The ID of the UAP that you want to list bindings for—for example, `example-policy` .
 - `UAP_PARENT_RESOURCE_TYPE` : The type of the Resource Manager resource (project, folder, or organization) that owns the UAP that you want to list bindings for. Use the value `project` , `folder` , or `organization` .
@@ -704,7 +704,7 @@ The table displays all of the UAPs that are bound to the resource.
 
 The [`gcloud iam policy-bindings search-target-policy-bindings`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/search-target-policy-bindings) command gets all UAP bindings that include the resource.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `BINDING_PARENT_RESOURCE_TYPE` : The type of the Resource Manager resource (project, folder, or organization) that parents bindings for the target resource. Use the value `project` , `folder` , or `organization` .
 
@@ -887,7 +887,7 @@ You can view all bindings that are children of a project, folder, or organizatio
 
 The [`gcloud iam policy-bindings list`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/list) command lists all UAP bindings that are children of a certain resource.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `BINDING_PARENT_RESOURCE_TYPE` : The type of the Resource Manager resource (project, folder, or organization) that the binding is a child of. Use the value `project` , `folder` , or `organization` .
 
@@ -1070,7 +1070,7 @@ The table displays the binding details, including the binding ID, the binding na
 
 The [`gcloud iam policy-bindings describe`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/describe) command gets a binding.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `BINDING_ID` : The ID of the binding that you want to get—for example, `example-binding` .
 

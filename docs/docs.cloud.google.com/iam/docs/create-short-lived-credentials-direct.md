@@ -196,7 +196,7 @@ Grant the required role on `PRIV_SA` :
 
 The [`gcloud iam service-accounts add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command grants a role on a service account.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PRIV_SA` : The email address of the privilege-bearing service account for which the token is generated.
 - `CALLER_SA` : The email address of the service account representing the application that is requesting the short-lived token.
@@ -483,7 +483,7 @@ Grant the required role on `PRIV_SA` :
 
 The [`gcloud iam service-accounts add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command grants a role on a service account.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PRIV_SA` : The email address of the privilege-bearing service account for which the token is generated.
 - `CALLER_ACCOUNT` : The email address of the user account being used to request the short-lived token.
@@ -744,7 +744,7 @@ Generate an OAuth 2.0 access token for a service account:
 
 2.  Generate a token for the service account by using the `gcloud auth print-access-token` command.
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - `PRIV_SA` : The email address of the privilege-bearing service account for which the short-lived token is created.
 
@@ -1136,7 +1136,7 @@ Grant the required role on `PRIV_SA` :
 
 The [`gcloud iam service-accounts add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command grants a role on a service account.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PRIV_SA` : The email address of the privilege-bearing service account for which the token is generated.
 - `CALLER_SA` : The email address of the service account representing the application that is requesting the short-lived token.
@@ -1423,7 +1423,7 @@ Grant the required role on `PRIV_SA` :
 
 The [`gcloud iam service-accounts add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command grants a role on a service account.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PRIV_SA` : The email address of the privilege-bearing service account for which the token is generated.
 - `CALLER_ACCOUNT` : The email address of the user account being used to request the short-lived token.
@@ -1810,7 +1810,7 @@ Grant the required role on `PRIV_SA` :
 
 The [`gcloud iam service-accounts add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command grants a role on a service account.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PRIV_SA` : The email address of the privilege-bearing service account for which the token is generated.
 - `CALLER_SA` : The email address of the service account representing the application that is requesting the short-lived token.
@@ -2097,7 +2097,7 @@ Grant the required role on `PRIV_SA` :
 
 The [`gcloud iam service-accounts add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command grants a role on a service account.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PRIV_SA` : The email address of the privilege-bearing service account for which the token is generated.
 - `CALLER_ACCOUNT` : The email address of the user account being used to request the short-lived token.
@@ -2482,7 +2482,7 @@ Grant the required role on `PRIV_SA` :
 
 The [`gcloud iam service-accounts add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command grants a role on a service account.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PRIV_SA` : The email address of the privilege-bearing service account for which the token is generated.
 - `CALLER_SA` : The email address of the service account representing the application that is requesting the short-lived token.
@@ -2769,7 +2769,7 @@ Grant the required role on `PRIV_SA` :
 
 The [`gcloud iam service-accounts add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command grants a role on a service account.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PRIV_SA` : The email address of the privilege-bearing service account for which the token is generated.
 - `CALLER_ACCOUNT` : The email address of the user account being used to request the short-lived token.

@@ -48,7 +48,7 @@ The following permissions are required to configure Privileged Access Manager se
 
 The `gcloud alpha pam settings update` command configures additional Privileged Access Manager.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : Optional. The resource type that you want to update the settings for. Use the value `organization` , `folder` , or `project` .
 
@@ -307,7 +307,7 @@ You can use [Terraform](https://www.terraform.io/) to configure Privileged Acces
 
 The `gcloud alpha pam settings update` command configures additional Privileged Access Manager.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : Optional. The resource type that you want to update the settings for. Use the value `organization` , `folder` , or `project` .
 - `RESOURCE_ID` : Used with ` ``RESOURCE_TYPE`` ` . The ID of the Google Cloud project, folder, or organization that you want to manage entitlements for. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .

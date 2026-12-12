@@ -54,7 +54,7 @@ You can view the following settings for a resource:
 
   The `gcloud alpha pam settings describe` command views Privileged Access Manager settings.
 
-  Before using any of the command data below, make the following replacements:
+  Before using any of the command data, make the following replacements:
 
   - `RESOURCE_TYPE` : Optional. The resource type that you want to retrieve the settings for. Use the value `organization` , `folder` , or `project` .
   - `RESOURCE_ID` : Used with ` ``RESOURCE_TYPE`` ` . The ID of the Google Cloud project, folder, or organization that you want to manage entitlements for. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .
@@ -114,7 +114,7 @@ You can view the following settings for a resource:
 
   The `gcloud alpha pam settings describe-effective` command views Privileged Access Manager settings.
 
-  Before using any of the command data below, make the following replacements:
+  Before using any of the command data, make the following replacements:
 
   - `RESOURCE_TYPE` : Optional. The resource type that you want to retrieve the settings for. Use the value `organization` , `folder` , or `project` .
   - `RESOURCE_ID` : Used with ` ``RESOURCE_TYPE`` ` . The ID of the Google Cloud project, folder, or organization that you want to manage entitlements for. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .
@@ -335,7 +335,7 @@ You can view the following settings for a resource:
 
 The `gcloud alpha pam settings export` command retrieves and exports the settings for a specific resource.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `FILENAME` : The filename to export the settings contents to.
 - `RESOURCE_TYPE` : Optional. The resource type that the corresponding resource belongs to. Use the value `organization` , `folder` , or `project` .

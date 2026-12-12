@@ -78,7 +78,7 @@ To identify the service agents that you need to create and the resources that yo
 
     The [`gcloud services list`](https://docs.cloud.google.com/sdk/gcloud/reference/services/list) command lists all available services for a project.
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - `EXPRESSION` : Optional. An expression to filter the results. For example, the following expression filters for all services whose names contain `googleapis.com` but don't contain `sandbox` :
 
@@ -197,7 +197,7 @@ Use the [`gcloud workload-identity service-agents generate`](https://docs.cloud.
 
 Each time you run the command, review the response. For each role in the response, record the email address of the service agent that the role should be granted to. You will use this information to [grant roles to the service agents](https://docs.cloud.google.com/iam/docs/create-service-agents#grant-roles) .
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENDPOINT` : The endpoint of the API that you want to create service agents for—for example, `aiplatform.googleapis.com` .
 
@@ -494,7 +494,7 @@ Use the list of roles and service agents that you created in [Trigger service ag
 
 > **Note:** To grant roles to multiple service agents at a time, use the [read, modify, write](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#multiple-roles-programmatic) pattern instead of the `add-iam-policy-binding` command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The resource type that you want to manage access to. Use `projects` , `resource-manager folders` , or `organizations` .
 

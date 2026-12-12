@@ -101,7 +101,7 @@ In Google Cloud, you can get a list of all of the allow and deny policies that a
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
 

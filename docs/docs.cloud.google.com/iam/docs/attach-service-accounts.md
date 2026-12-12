@@ -400,8 +400,8 @@ See the instructions for the type of resource that you want to create:
 </ul></td>
 </tr>
 <tr class="odd">
-<td>Notebooks</td>
-<td><a href="https://docs.cloud.google.com/sdk/gcloud/reference/beta/notebooks/instances/create">Notebook instances</a></td>
+<td>Gemini Enterprise Agent Platform Workbench</td>
+<td><a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/notebooks/workbench/instances/create">Gemini Enterprise Agent Platform Workbench instances</a></td>
 </tr>
 <tr class="even">
 <td>Pub/Sub</td>

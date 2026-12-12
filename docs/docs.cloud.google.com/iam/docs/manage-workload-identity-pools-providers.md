@@ -76,7 +76,7 @@ To create workload identity pools in a project, do the following:
 
 The [`gcloud iam workload-identity-pools create`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/create) command creates a workload identity pool in a project.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `POOL_ID` : A unique ID for the workload identity pool—for example, `my-pool` . Must be 4-32 lowercase alphanumeric characters or hyphens, and can't start with `gcp-` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -215,7 +215,7 @@ To list all the workload identity pools in a project, do the following:
 
 The [`gcloud iam workload-identity-pools list`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/list) command lists the workload identity pools in a project.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` . To include soft-deleted pools in the output, add the `--show-deleted` flag.
 
@@ -338,7 +338,7 @@ To get details for a specific workload identity pool, do the following:
 
 The [`gcloud iam workload-identity-pools describe`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/describe) command gets details about a workload identity pool.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `POOL_ID` : The ID of the workload identity pool—for example, `my-pool` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -475,7 +475,7 @@ To update an existing workload identity pool, do the following:
 
 The [`gcloud iam workload-identity-pools update`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/update) command updates an existing workload identity pool.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `POOL_ID` : The ID of the workload identity pool—for example, `my-pool` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -623,7 +623,7 @@ To delete a workload identity pool and its IdPs, do the following:
 
 The [`gcloud iam workload-identity-pools delete`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/delete) command deletes a workload identity pool.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `POOL_ID` : The ID of the workload identity pool to delete—for example, `my-pool` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -743,7 +743,7 @@ To undelete a pool, do the following:
 
 The [`gcloud iam workload-identity-pools undelete`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/undelete) command restores a soft-deleted workload identity pool.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `POOL_ID` : The ID of the deleted workload identity pool to restore—for example, `my-pool` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -905,7 +905,7 @@ To create a workload identity pool provider in an existing workload identity poo
 
 The [`gcloud iam workload-identity-pools providers create-aws`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/create-aws) command creates an AWS workload identity pool provider.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROVIDER_ID` : A unique ID for the provider—for example, `my-aws-provider` . Must be 4-32 lowercase alphanumeric characters or hyphens, and can't start with `gcp-` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -964,7 +964,7 @@ Created workloadIdentityPoolProvider [my-aws-provider].
 
 The [`gcloud iam workload-identity-pools providers create-oidc`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/create-oidc) command creates an OIDC workload identity pool provider.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROVIDER_ID` : A unique ID for the provider—for example, `my-oidc-provider` . Must be 4-32 lowercase alphanumeric characters or hyphens, and can't start with `gcp-` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -1217,7 +1217,7 @@ To list the workload identity pool providers in a project, do the following:
 
 The [`gcloud iam workload-identity-pools providers list`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/list) command lists the providers in a workload identity pool.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
 - `POOL_ID` : The ID of the workload identity pool whose providers you want to list—for example, `my-pool` . To include soft-deleted providers in the output, add the `--show-deleted` flag.
@@ -1357,7 +1357,7 @@ To get details for a specific workload identity pool provider, do the following:
 
 The [`gcloud iam workload-identity-pools providers describe`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/describe) command gets details about a workload identity pool provider.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROVIDER_ID` : The ID of the workload identity pool provider—for example, `my-oidc-provider` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -1499,7 +1499,7 @@ To update an existing workload identity pool provider, do the following:
 
 The [`gcloud iam workload-identity-pools providers update-aws`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/update-aws) command updates an existing AWS workload identity pool provider.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROVIDER_ID` : The ID of the provider to update—for example, `my-aws-provider` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -1554,7 +1554,7 @@ Updated workloadIdentityPoolProvider [my-aws-provider].
 
 The [`gcloud iam workload-identity-pools providers update-oidc`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/update-oidc) command updates an existing AWS workload identity pool provider.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROVIDER_ID` : The ID of the OIDC provider to update—for example, `my-oidc-provider` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -1713,7 +1713,7 @@ To delete a workload identity pool provider, do the following:
 
 The [`gcloud iam workload-identity-pools providers delete`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/delete) command deletes a workload identity pool provider.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROVIDER_ID` : The ID of the workload identity pool provider to delete—for example, `my-oidc-provider` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -1838,7 +1838,7 @@ You can recover a deleted workload identity pool provider for up to 30 days afte
 
 The [`gcloud iam workload-identity-pools providers undelete`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/providers/undelete) command restores a soft-deleted workload identity pool provider.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROVIDER_ID` : The ID of the deleted workload identity pool provider to restore—for example, `my-oidc-provider` .
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
@@ -1963,7 +1963,7 @@ When you use the REST API, any method that creates, updates, deletes, or restore
 
 The [`gcloud iam workload-identity-pools operations describe`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workload-identity-pools/operations/describe) command returns the status of a long-running operation.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `OPERATION_NAME` : The full resource name of the operation from the `name` field of the original response:
 

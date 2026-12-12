@@ -99,7 +99,7 @@ You can delete bindings for projects, folders, and organizations using the Googl
 
 The [`gcloud iam policy-bindings delete`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/delete) command deletes a binding.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `BINDING_ID` : The ID of the binding that you want to delete—for example, `example-binding` .
 
@@ -233,7 +233,7 @@ You can delete UAPs using the Google Cloud console, the gcloud CLI, or the IAM R
 
 The [`gcloud iam access-policies delete`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/access-policies/delete) command deletes a UAP and all associated bindings.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `UAP_ID` : The ID of the UAP that you want to delete—for example, `example-policy` .
 - `UAP_PARENT_RESOURCE_TYPE` : The type of the Resource Manager resource (project, folder, or organization) that owns the UAP that you want to delete. Use the value `project` , `folder` , or `organization` .

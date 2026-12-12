@@ -173,7 +173,7 @@ You can't list the [service agents](https://docs.cloud.google.com/iam/docs/servi
 
 The [`gcloud iam service-accounts list`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/list) command lists every user-managed service account in the specified project.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
 
@@ -283,25 +283,37 @@ import (
     "fmt"
     "io"
 
-    iam "google.golang.org/api/iam/v1"
+    iam "cloud.google.com/go/iam/admin/apiv1"
+    "cloud.google.com/go/iam/admin/apiv1/adminpb"
+    "google.golang.org/api/iterator"
 )
 
-// listServiceAccounts lists a project's service accounts.
-func listServiceAccounts(w io.Writer, projectID string) ([]*iam.ServiceAccount, error) {
-    ctx := context.Background()
-    service, err := iam.NewService(ctx)
+// listServiceAccounts lists the service accounts in a Google Cloud project.
+func listServiceAccounts(ctx context.Context, w io.Writer, projectID string) error {
+    name := fmt.Sprintf("projects/%s", projectID)
+
+    client, err := iam.NewIamClient(ctx)
     if err != nil {
-        return nil, fmt.Errorf("iam.NewService: %w", err)
+        return fmt.Errorf("NewIamClient: %w", err)
+    }
+    defer client.Close()
+
+    req := &adminpb.ListServiceAccountsRequest{
+        Name: name,
+    }
+    it := client.ListServiceAccounts(ctx, req)
+    for {
+        account, err := it.Next()
+        if err == iterator.Done {
+            break
+        }
+        if err != nil {
+            return fmt.Errorf("ListServiceAccounts: %w", err)
+        }
+        fmt.Fprintf(w, "Found service account: %s\n", account.Email)
     }
 
-    response, err := service.Projects.ServiceAccounts.List("projects/" + projectID).Do()
-    if err != nil {
-        return nil, fmt.Errorf("Projects.ServiceAccounts.List: %w", err)
-    }
-    for _, account := range response.Accounts {
-        fmt.Fprintf(w, "Listing service account: %v\n", account.Name)
-    }
-    return response.Accounts, nil
+    return nil
 }
 ```
 
@@ -470,7 +482,7 @@ The display name (friendly name) and description of a service account are common
 
 The [`gcloud iam service-accounts update`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/update) command updates a service account.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `SA_NAME` : The alphanumeric ID of your service account. This name must be between 6 and 30 characters, and can contain lowercase alphanumeric characters and dashes.
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .

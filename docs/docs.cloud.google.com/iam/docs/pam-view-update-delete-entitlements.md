@@ -131,7 +131,7 @@ To view entitlements programmatically, you can search, list, get, and export the
 
 The `gcloud alpha pam entitlements list` command lists entitlements that belong to a specific scope.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : Optional. The resource type that the entitlement belongs to. Use the value `organization` , `folder` , or `project` .
 - `RESOURCE_ID` : Used with ` ``RESOURCE_TYPE`` ` . The ID of the Google Cloud project, folder, or organization that you want to manage entitlements for. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .
@@ -329,7 +329,7 @@ You should receive a JSON response similar to the following:
 
 The `gcloud alpha pam entitlements describe` command retrieves a specific entitlement.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The ID of the entitlement you want the details for.
 - `RESOURCE_TYPE` : Optional. The resource type that the entitlement belongs to. Use the value `organization` , `folder` , or `project` .
@@ -525,7 +525,7 @@ You should receive a JSON response similar to the following:
 
 The `gcloud alpha pam entitlements export` command exports a specific entitlement to a YAML file.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The ID of the entitlement to export.
 - `FILENAME` : The filename to export the entitlement contents to.
@@ -591,7 +591,7 @@ Keep the following things in mind when updating an entitlement:
 
 The `gcloud alpha pam entitlements update` command updates a specific entitlement.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The ID of the entitlement to update.
 - `RESOURCE_TYPE` : Optional. The resource type that the entitlement belongs to. Use the value `organization` , `folder` , or `project` .
@@ -766,7 +766,7 @@ https://privilegedaccessmanager.googleapis.com/v1beta/SCOPE/locations/global/ope
 
 The `gcloud alpha pam entitlements delete` command deletes a specific entitlement.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The ID of the entitlement to delete.
 - `RESOURCE_TYPE` : Optional. The resource type that the entitlement belongs to. Use the value `organization` , `folder` , or `project` .

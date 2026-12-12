@@ -170,7 +170,7 @@ Newly created entitlements [might take a few minutes to propagate](https://docs.
 
 The `gcloud alpha pam entitlements create` command creates an entitlement at the organization, folder, or project level.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The entitlement ID to create. An ID must be 4-63 characters in length, and use the following characters: `[a-z0-9-]` . The first character must be a letter.
 

@@ -42,7 +42,7 @@ To revoke all active grants made against an entitlement, complete the following 
 
 The `gcloud pam grants revoke` command revokes an active grant.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `GRANT_ID` : The ID of the grant you want to revoke. You can retrieve the ID by [viewing grants](https://docs.cloud.google.com/iam/docs/pam-view-grants) .
 - `ENTITLEMENT_ID` : The ID of the entitlement that the grant belongs to.

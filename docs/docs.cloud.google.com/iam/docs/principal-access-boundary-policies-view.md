@@ -124,7 +124,7 @@ The Google Cloud console lists all policies in the organization that you select.
 
 The [`gcloud iam principal-access-boundary-policies list`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/principal-access-boundary-policies/list) command lists all Principal Access Boundary policies in an organization.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ORG_ID` : The ID of the Google Cloud organization that you want to list Principal Access Boundary policies for. Organization IDs are numeric, like `123456789012` .
 - `FORMAT` : The format for the response. Use `json` or `yaml` .
@@ -314,7 +314,7 @@ The Google Cloud console shows the details of the Principal Access Boundary poli
 
 The [`gcloud iam principal-access-boundary-policies describe`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/principal-access-boundary-policies/describe) command gets a single Principal Access Boundary policy.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PAB_POLICY_ID` : The ID of the Principal Access Boundary policy that you want to get—for example, `example-policy` .
 - `ORG_ID` : The ID of the organization that owns the Principal Access Boundary policy. Organization IDs are numeric, like `123456789012` .
@@ -471,7 +471,7 @@ The **Bindings** tab lists all Principal Access Boundary policy bindings that in
 
 The [`gcloud iam principal-access-boundary-policies search-policy-bindings`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/principal-access-boundary-policies/search-policy-bindings) command lists all policy bindings for the specified Principal Access Boundary policy.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PAB_POLICY_ID` : The ID of the Principal Access Boundary policy that you want to list policy bindings for—for example, `example-policy` .
 - `ORG_ID` : The ID of the organization that owns the Principal Access Boundary policy. Organization IDs are numeric, like `123456789012` .
@@ -634,7 +634,7 @@ You can view all policy bindings for a principal set using the gcloud CLI or the
 
 The [`gcloud iam policy-bindings search-target-policy-bindings`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/search-target-policy-bindings) command gets all Principal Access Boundary policy bindings for a principal set.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The type of the Resource Manager resource (project, folder, or organization) that the target principal set is a child of. Use the value `project` , `folder` , or `organization` .
 
@@ -811,7 +811,7 @@ You can view all policy bindings for a project, folder, or organization using th
 
 The [`gcloud iam policy-bindings list`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/list) command lists all policy bindings that are children of a certain resource.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The type of the Resource Manager resource (project, folder, or organization) that the policy binding is a child of. Use the value `project` , `folder` , or `organization` .
 
@@ -982,7 +982,7 @@ You can get a policy binding using the gcloud CLI or the IAM REST API.
 
 The [`gcloud iam policy-bindings describe`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/describe) command gets a policy binding.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `BINDING_ID` : The ID of the policy binding that you want to get—for example, `example-binding` .
 

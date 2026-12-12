@@ -114,7 +114,7 @@ You can edit a Principal Access Boundary policy using the Google Cloud console, 
 
 The [`gcloud iam principal-access-boundary-policies update`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/principal-access-boundary-policies/update) command updates an existing Principal Access Boundary policy.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PAB_POLICY_ID` : The ID of the Principal Access Boundary policy that you want to update—for example, `example-policy` .
 
@@ -370,7 +370,7 @@ You can edit a policy binding using the Google Cloud console, the gcloud CLI, or
 
 The [`gcloud iam policy-bindings update`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/update) command updates an existing policy binding.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `BINDING_ID` : The ID of the policy binding that you want to update—for example, `example-binding` .
 

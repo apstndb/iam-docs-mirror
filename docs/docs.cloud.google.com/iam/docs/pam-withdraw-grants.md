@@ -28,7 +28,7 @@ Requesters can withdraw grant requests that are pending approval or are schedule
 
 The `gcloud alpha pam grants withdraw` command withdraws a grant.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The ID of the entitlement that the grant belongs to.
 - `GRANT_ID` : The ID of the grant you want to withdraw. You can retrieve the ID by [viewing grants](https://docs.cloud.google.com/iam/docs/pam-view-grants) .

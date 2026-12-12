@@ -429,6 +429,14 @@ When requesting credentials, your application specifies a `continue_uri` where u
 
 ### ADK
 
+Install the required ADK extras in your agent project directory:
+
+```
+uv add "google-adk[agent-identity,mcp]"
+```
+
+If you aren't using `uv` , run `pip install "google-adk[agent-identity,mcp]"` .
+
 Reference the auth provider in your agent's code using the MCP toolset in the ADK.
 
 ```
@@ -534,6 +542,14 @@ app = App(
 
 ### ADK
 
+Install the required ADK extra in your agent project directory:
+
+```
+uv add "google-adk[agent-identity]"
+```
+
+If you aren't using `uv` , run `pip install "google-adk[agent-identity]"` .
+
 Reference the auth provider in your agent's code using an authenticated function tool in the ADK.
 
 ```
@@ -600,6 +616,14 @@ vertex_app = agent_engines.AdkApp(app_name=app)
 ```
 
 ### ADK
+
+Install the required ADK extras in your agent project directory:
+
+```
+uv add "google-adk[agent-identity,mcp,a2a]"
+```
+
+If you aren't using `uv` , run `pip install "google-adk[agent-identity,mcp,a2a]"` .
 
 Reference the auth provider in your agent's code using the Agent Registry MCP toolset in the ADK.
 
@@ -839,7 +863,17 @@ If you're using the ADK and the Agent CLI, do the following to deploy your agent
     echo '{ "identity_type": "AGENT_IDENTITY" }' > AGENT_NAME/.agent_engine_config.json
     ```
 
-2.  Deploy your agent to Agent Runtime on Gemini Enterprise Agent Platform :
+2.  Re-export your project dependencies to `requirements.txt` so that the deployed container includes the ADK extras you added:
+
+    ```
+    uv export \
+        --no-emit-workspace \
+        --no-hashes \
+        --format requirements.txt \
+        --output-file AGENT_NAME/requirements.txt
+    ```
+
+3.  Deploy your agent to Agent Runtime on Gemini Enterprise Agent Platform :
 
     ```
     uv run adk deploy agent_engine AGENT_NAME \
@@ -889,6 +923,7 @@ remote_app = client.agent_engines.create(
         "identity_type": types.IdentityType.AGENT_IDENTITY,
         "requirements": [
             "google-cloud-aiplatform[agent_engines,adk]",
+            # Include the "a2a" extra if you use AgentRegistry.
             "google-adk[agent-identity,mcp]>=2.7.1",
         ],
     },

@@ -51,7 +51,7 @@ You can view allow policy changes by reviewing your audit logs for entries that 
 
 The [`gcloud logging read`](https://docs.cloud.google.com/sdk/gcloud/reference/logging/read) command reads log entries.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The resource type that you are listing audit logs for. Use the value `projects` , `folders` , or `organizations` .
 - `RESOURCE_ID` : Your Google Cloud project, organization, or folder ID. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .
@@ -118,7 +118,7 @@ You can also view allow policy changes using [Cloud Asset Inventory](https://doc
 
 The [`gcloud asset get-history`](https://docs.cloud.google.com/sdk/gcloud/reference/asset/get-history) command gets the updated history of allow policies on an asset that overlaps a time window.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The resource type that you are listing audit logs for. Use the value `project` , `folder` , or `organization` .
 - `RESOURCE_ID` : Your Google Cloud project, organization, or folder ID. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .

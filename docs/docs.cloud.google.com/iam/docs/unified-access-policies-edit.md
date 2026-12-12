@@ -92,7 +92,7 @@ You can edit a UAP using the Google Cloud console, the gcloud CLI, or the IAM RE
 
 The [`gcloud iam access-policies update`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/access-policies/update) command updates an existing UAP.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `UAP_ID` : The ID of the UAP that you want to update—for example, `example-policy` .
 

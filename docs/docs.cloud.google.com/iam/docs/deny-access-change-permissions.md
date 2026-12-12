@@ -115,7 +115,7 @@ After you determine which permissions you want to deny, create a deny policy for
 
 The [`gcloud iam policies create`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policies/create) command creates a deny policy for a resource.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `POLICY_ID` : An identifier for the deny policy.
 

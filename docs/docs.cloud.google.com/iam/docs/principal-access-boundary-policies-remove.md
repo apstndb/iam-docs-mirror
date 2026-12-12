@@ -157,7 +157,7 @@ You can delete a policy binding using the Google Cloud console, the gcloud CLI, 
 
 The [`gcloud iam policy-bindings delete`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/delete) command deletes a policy binding.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `BINDING_ID` : The ID of the policy binding that you want to delete—for example, `example-binding` .
 
@@ -292,7 +292,7 @@ You can delete a Principal Access Boundary policy using the Google Cloud console
 
 The [`gcloud iam gcloud iam principal-access-boundary-policies delete`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/principal-access-boundary-policies/delete) command deletes a Principal Access Boundary policy and all associated bindings.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PAB_POLICY_ID` : The ID of the Principal Access Boundary policy that you want to delete—for example, `example-policy` .
 - `ORG_ID` : The ID of the organization that owns the Principal Access Boundary policy. Organization IDs are numeric, like `123456789012` .

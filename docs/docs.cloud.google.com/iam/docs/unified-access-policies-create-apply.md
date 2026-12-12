@@ -119,7 +119,7 @@ You can create UAPs using the Google Cloud console, the gcloud CLI, or the IAM R
 
 The [`gcloud iam access-policies create`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/access-policies/create) command creates a UAP.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `UAP_ID` : A unique ID for the UAP—for example, `example-policy` .
 
@@ -416,7 +416,7 @@ You can apply UAPs to projects, folders, and organizations using the Google Clou
 
 The [`gcloud iam policy-bindings create`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/create) command creates a binding.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `BINDING_ID` : A unique name for the binding—for example, `example-binding` .
 

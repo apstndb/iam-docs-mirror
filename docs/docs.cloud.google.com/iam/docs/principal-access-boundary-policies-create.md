@@ -118,7 +118,7 @@ You can create a Principal Access Boundary policy using the Google Cloud console
 
 The [`gcloud iam principal-access-boundary-policies create`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/principal-access-boundary-policies/create) command creates a Principal Access Boundary policy.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PAB_POLICY_ID` : A unique ID for the Principal Access Boundary policy—for example, `example-policy` .
 
@@ -342,7 +342,7 @@ You can create a policy binding using the Google Cloud console, the gcloud CLI, 
 
 The [`gcloud iam policy-bindings create`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policy-bindings/create) command creates a policy binding.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `BINDING_ID` : A unique name for the policy binding—for example, `example-binding` .
 

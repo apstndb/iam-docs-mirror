@@ -274,27 +274,43 @@ import (
     "context"
     "fmt"
     "io"
+    "strings"
 
-    iam "google.golang.org/api/iam/v1"
+    iam "cloud.google.com/go/iam/admin/apiv1"
+    "cloud.google.com/go/iam/admin/apiv1/adminpb"
 )
 
-// listKey lists a service account's keys.
-func listKeys(w io.Writer, serviceAccountEmail string) ([]*iam.ServiceAccountKey, error) {
-    ctx := context.Background()
-    service, err := iam.NewService(ctx)
-    if err != nil {
-        return nil, fmt.Errorf("iam.NewService: %w", err)
+// listServiceAccountKeys lists the keys for a service account.
+func listServiceAccountKeys(ctx context.Context, w io.Writer, projectID, accountID string) error {
+    account := accountID
+    if !strings.Contains(accountID, "@") {
+        account = fmt.Sprintf("%s@%s.iam.gserviceaccount.com", accountID, projectID)
+    }
+    name := fmt.Sprintf("projects/%s/serviceAccounts/%s", projectID, account)
+    if strings.HasPrefix(accountID, "projects/") {
+        name = accountID
     }
 
-    resource := "projects/-/serviceAccounts/" + serviceAccountEmail
-    response, err := service.Projects.ServiceAccounts.Keys.List(resource).Do()
+    client, err := iam.NewIamClient(ctx)
     if err != nil {
-        return nil, fmt.Errorf("Projects.ServiceAccounts.Keys.List: %w", err)
+        return fmt.Errorf("NewIamClient failed: %w", err)
     }
-    for _, key := range response.Keys {
-        fmt.Fprintf(w, "Listing key: %v", key.Name)
+    defer client.Close()
+
+    req := &adminpb.ListServiceAccountKeysRequest{
+        Name: name,
     }
-    return response.Keys, nil
+
+    resp, err := client.ListServiceAccountKeys(ctx, req)
+    if err != nil {
+        return fmt.Errorf("ListServiceAccountKeys: %w", err)
+    }
+
+    for _, key := range resp.GetKeys() {
+        fmt.Fprintf(w, "Key: %s\n", key.GetName())
+    }
+
+    return nil
 }
 ```
 

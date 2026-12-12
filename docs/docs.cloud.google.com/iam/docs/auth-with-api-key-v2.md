@@ -379,6 +379,14 @@ To authenticate your agent, you can use the ADK.
 
 ### ADK
 
+Install the required ADK extras in your agent project directory:
+
+```
+uv add "google-adk[agent-identity,mcp]"
+```
+
+If you aren't using `uv` , run `pip install "google-adk[agent-identity,mcp]"` .
+
 Reference the auth provider in your agent's code using the MCP toolset in the ADK.
 
 ```
@@ -464,6 +472,14 @@ app = App(
 
 ### ADK
 
+Install the required ADK extra in your agent project directory:
+
+```
+uv add "google-adk[agent-identity]"
+```
+
+If you aren't using `uv` , run `pip install "google-adk[agent-identity]"` .
+
 Reference the auth provider in your agent's code using an authenticated function tool in the ADK.
 
 #### Example: Connecting to Google Maps Weather API
@@ -539,6 +555,14 @@ app = App(
 
 ### ADK
 
+Install the required ADK extras in your agent project directory:
+
+```
+uv add "google-adk[agent-identity,mcp,a2a]"
+```
+
+If you aren't using `uv` , run `pip install "google-adk[agent-identity,mcp,a2a]"` .
+
 Reference the auth provider in your agent's code using the Agent Registry MCP toolset in the ADK.
 
 You don't construct an auth scheme for this flow. The MCP server's outbound binding already records which auth provider to use.
@@ -588,7 +612,17 @@ If you're using the Agent Development Kit (ADK) and the Agent CLI, do the follow
     echo '{ "identity_type": "AGENT_IDENTITY" }' > AGENT_NAME/.agent_engine_config.json
     ```
 
-2.  Deploy your agent to Agent Runtime on Gemini Enterprise Agent Platform :
+2.  Re-export your project dependencies to `requirements.txt` so that the deployed container includes the ADK extras you added:
+
+    ```
+    uv export \
+        --no-emit-workspace \
+        --no-hashes \
+        --format requirements.txt \
+        --output-file AGENT_NAME/requirements.txt
+    ```
+
+3.  Deploy your agent to Agent Runtime on Gemini Enterprise Agent Platform :
 
     ```
     uv run adk deploy agent_engine AGENT_NAME \
@@ -638,6 +672,7 @@ remote_app = client.agent_engines.create(
         "identity_type": types.IdentityType.AGENT_IDENTITY,
         "requirements": [
             "google-cloud-aiplatform[agent_engines,adk]",
+            # Include the "a2a" extra if you use AgentRegistry.
             "google-adk[agent-identity,mcp]>=2.7.1",
         ],
     },

@@ -468,7 +468,7 @@ To grant a role to a principal for more than one project, folder, or organizatio
 
 2.  The [`add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding) command lets you quickly grant a role to a principal.
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - `RESOURCE_TYPE` : The resource type that you want to manage access to. Use `projects` , `resource-manager folders` , or `organizations` .
 
@@ -629,7 +629,7 @@ In general, policy changes take effect within 2 minutes. However, in some cases,
 
 The [`gcloud get-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding) command gets a project's, folder's, or organization's allow policy.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The type of the resource that you want to get the allow policy for. Valid values are `projects` , `resource-manager folders` , or `organizations` .
 
@@ -1472,7 +1472,7 @@ After you modify the allow policy to grant and revoke roles, call `setIamPolicy(
 
 The [`gcloud set-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding) command sets the policy in the request as the new allow policy for the project, folder, or organization.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The type of the resource that you want to set the allow policy for. Valid values are `projects` , `resource-manager folders` , or `organizations` .
 

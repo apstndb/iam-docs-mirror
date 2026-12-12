@@ -69,7 +69,7 @@ To view grants programmatically, you can search, list, and get them.
 
 The `gcloud alpha pam grants search` command searches for a grant you have created, can approve or deny, or have already approved or denied. This method doesn't require specific Privileged Access Manager permissions to use.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The ID of the entitlement that the grant belongs to. You can retrieve the ID by [viewing entitlements](https://docs.cloud.google.com/iam/docs/pam-view-update-delete-entitlements) .
 
@@ -268,7 +268,7 @@ You should receive a JSON response similar to the following:
 
 The `gcloud alpha pam grants list` command lists grants that belong to a specific entitlement.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The ID of the entitlement that the grant belongs to. You can retrieve the ID by [viewing entitlements](https://docs.cloud.google.com/iam/docs/pam-view-update-delete-entitlements) .
 - `RESOURCE_TYPE` : Optional. The resource type that the entitlement belongs to. Use the value `organization` , `folder` , or `project` .
@@ -452,7 +452,7 @@ You should receive a JSON response similar to the following:
 
 The `gcloud alpha pam grants describe` command retrieves a specific grant.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `GRANT_ID` : The ID of the grant you want the details for.
 - `ENTITLEMENT_ID` : The ID of the entitlement that the grant belongs to.

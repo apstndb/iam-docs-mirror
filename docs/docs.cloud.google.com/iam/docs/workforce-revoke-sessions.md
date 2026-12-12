@@ -46,7 +46,7 @@ To revoke sessions for a workforce user, do the following:
 
 The [`gcloud iam workforce-pools subjects revoke-sessions`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/workforce-pools/subjects/revoke-sessions) command revokes active sessions and short-lived credentials for a workforce pool subject.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `SUBJECT_ID` : The user subject ID whose sessions you want to revoke. If you are retrieving the user's identity from Cloud Audit Logs or IAM allow policies, the subject ID is the final segment of the user's principal identifier, which has the following format: `principal://iam.googleapis.com/locations/ `` LOCATION `` /workforcePools/ `` WORKFORCE_POOL_ID `` /subject/ `` SUBJECT_ID` .
 - `WORKFORCE_POOL_ID` : The workforce pool ID.

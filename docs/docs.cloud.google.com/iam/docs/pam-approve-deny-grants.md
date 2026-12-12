@@ -62,7 +62,7 @@ To approve or deny grants, you need to complete the following actions:
 
 The `gcloud pam entitlements search` command with the `grant-approver` caller access type searches for entitlements on which you are an approver.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : Optional. The resource type that the entitlement belongs to. Use the value `organization` , `folder` , or `project` .
 - `RESOURCE_ID` : Used with ` ``RESOURCE_TYPE`` ` . The ID of the Google Cloud project, folder, or organization that you want to manage entitlements for. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .
@@ -234,7 +234,7 @@ You should receive a JSON response similar to the following:
 
 The `gcloud alpha pam grants search` command searches for a grant you can approve or deny, or have already approved or denied. This method doesn't require specific Privileged Access Manager permissions to use.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `ENTITLEMENT_ID` : The ID of the entitlement that the grant belongs to. You can retrieve the ID by [searching for entitlements you're an approver on](https://docs.cloud.google.com/iam/docs/pam-approve-deny-grants#search_for_entitlements_youre_an_approver_on) .
 
@@ -431,7 +431,7 @@ You should receive a JSON response similar to the following:
 
 The `gcloud pam grants describe` command approves a specific grant request.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `GRANT_ID` : The ID of the grant you're approving. You can retrieve the ID by [searching for grant requests you can approve or deny](https://docs.cloud.google.com/iam/docs/pam-approve-deny-grants#search_for_grant_requests_you_can_approve_or_deny) .
 - `ENTITLEMENT_ID` : The ID of the entitlement that the grant belongs to.
@@ -623,7 +623,7 @@ You should receive a JSON response similar to the following:
 
 The `gcloud pam grants describe` command denies a specific grant request.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `GRANT_ID` : The ID of the grant you're denying. You can retrieve the ID by [searching for grants you can approve or deny](https://docs.cloud.google.com/iam/docs/pam-view-grants) .
 - `ENTITLEMENT_ID` : The ID of the entitlement that the grant belongs to.
