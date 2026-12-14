@@ -52,7 +52,7 @@ You can view the configuration using the gcloud CLI or the REST API.
 
 To get a project's IAM recommender configuration, use the [`gcloud beta recommender recommender-config describe`](https://docs.cloud.google.com/sdk/gcloud/reference/beta/recommender/recommender-config/describe) command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
 
@@ -191,7 +191,7 @@ Edit your configuration to change how quickly recommendations are generated for 
 
 To edit a project's IAM recommender configuration, use the [`gcloud beta recommender recommender-config update`](https://docs.cloud.google.com/sdk/gcloud/reference/beta/recommender/recommender-config/update) command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `OBSERVATION_PERIOD` : The minimum observation period that you want to set. Use one of the following values: `P30D` (30 days), `P60D` (60 days), or `P90D` (90 days).
 - `ETAG` : The configuration's current etag, which you can find by [getting the current configuration](https://docs.cloud.google.com/policy-intelligence/docs/configure-role-recommendations#view-config) and copying the value of the response's `etag` field.

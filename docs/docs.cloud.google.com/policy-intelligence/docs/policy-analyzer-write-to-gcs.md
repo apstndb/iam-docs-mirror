@@ -58,7 +58,7 @@ The [`AnalyzeIamPolicyLongrunning`](https://docs.cloud.google.com/asset-inventor
 
 ### gcloud
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The type of the resource that you want to scope your search to. Only IAM allow policies attached to this resource and to its descendants will be analyzed. Use the value `project` , `folder` , or `organization` .
 - `RESOURCE_ID` : The ID of the Google Cloud project, folder, or organization that you want to scope your search to. Only IAM allow policies attached to this resource and to its descendants will be analyzed. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .

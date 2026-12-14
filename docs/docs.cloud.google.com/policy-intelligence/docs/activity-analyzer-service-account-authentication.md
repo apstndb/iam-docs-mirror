@@ -388,7 +388,7 @@ The results page shows the most recent usage for the service account keys. To le
 
 1.  List the service account keys.
 
-    Before using any of the command data below, make the following replacements:
+    Before using any of the command data, make the following replacements:
 
     - `SERVICE_ACCOUNT_EMAIL` : The email address of the service account that the key is associated with.
 
@@ -426,7 +426,7 @@ The results page shows the most recent usage for the service account keys. To le
 
 To get the most recent authentication activity for specific service account keys, use the `gcloud policy-intelligence query-activity` command with a filter.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `PROJECT_ID` : Your Google Cloud project ID. Project IDs are alphanumeric strings, like `my-project` .
 

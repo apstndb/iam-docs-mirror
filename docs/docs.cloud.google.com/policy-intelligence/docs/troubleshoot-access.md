@@ -168,7 +168,7 @@ To troubleshoot access, do the following:
 
 To find out why a principal has, or doesn't have, an IAM permission, use the [`gcloud beta policy-troubleshoot iam`](https://docs.cloud.google.com/sdk/gcloud/reference/beta/policy-troubleshoot/iam) command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `VERSION` : Optional. The version of the command to use. To troubleshoot access based on allow and deny policies only, don't specify a version. To troubleshoot access based on allow, deny, and Principal Access Boundary policies, use the version `beta` .
 - `EMAIL` : The email address of the principal whose permissions you want to troubleshoot. For an [Agent Identity](https://docs.cloud.google.com/iam/docs/agent-identity-overview) , you must instead provide the principal identifier.
@@ -1487,7 +1487,7 @@ To troubleshoot conditional role bindings and deny rules, do the following:
 
 To troubleshoot conditional role bindings and deny rules, use the [`gcloud policy-troubleshoot iam`](https://docs.cloud.google.com/sdk/gcloud/reference/policy-troubleshoot/iam) command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `EMAIL` : The email address of the principal whose permissions you want to troubleshoot. For an [Agent Identity](https://docs.cloud.google.com/iam/docs/agent-identity-overview) , you must instead provide the principal identifier.
 - `RESOURCE` : The resource on which the permission is granted.

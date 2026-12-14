@@ -40,7 +40,7 @@ You might also be able to get these permissions with [custom roles](https://docs
 
 To create a saved Policy Analyzer query in a parent project, folder, or organization, use the `gcloud asset saved-queries create` command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `SCOPE_RESOURCE_TYPE_PLURAL` : The type of the resource that you want to scope your search to, in plural form. Only IAM allow policies attached to this resource and to its descendants will be analyzed. Use the value `projects` , `folders` , or `organizations` .
 - `SCOPE_RESOURCE_ID` : The ID of the Google Cloud project, folder, or organization that you want to scope your search to. Only IAM allow policies attached to this resource and to its descendants will be analyzed. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .
@@ -256,7 +256,7 @@ The response contains the saved query. For example, it might look like the follo
 
 To run a saved analysis query, use the [`gcloud asset analyze-iam-policy`](https://cloud.google.com/sdk/gcloud/reference/asset/analyze-iam-policy) command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `SCOPE_RESOURCE_TYPE` : The type of the resource that you want to scope your search to. Only IAM allow policies attached to this resource and to its descendants will be analyzed. Use the value `project` , `folder` , or `organization` .
 - `SCOPE_RESOURCE_ID` : The ID of the Google Cloud project, folder, or organization that you want to scope your search to. Only IAM allow policies attached to this resource and to its descendants will be analyzed. Project IDs are alphanumeric strings, like `my-project` . Folder and organization IDs are numeric, like `123456789012` .
@@ -373,7 +373,7 @@ The response contains the results of running the saved query on the specified re
 
 To get a saved Policy Analyzer query, use the `gcloud asset saved-queries get` command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `QUERY_ID` : The ID of the saved query that you want to get.
 - `RESOURCE_TYPE` : The resource type where the query is saved. Use the value `project` , `folder` , or `organization` .
@@ -505,7 +505,7 @@ The response contains the saved query. For example, it might look like the follo
 
 To list all saved Policy Analyzer queries in a project, folder, or organization, use the `gcloud asset saved-queries list` command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `RESOURCE_TYPE` : The resource type where the queries are saved. Use the value `project` , `folder` , or `organization` .
 - `RESOURCE_ID` : The ID of the Google Cloud project, folder, or organization that you want to list saved queries for. Project IDs can be alphanumeric or numeric. Folder and organization IDs are numeric.
@@ -678,7 +678,7 @@ The response contains all saved Policy Analyzer queries for the project, folder,
 
 To update a saved Policy Analyzer query, use the `gcloud asset saved-queries update` command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `UPDATED_QUERY` : Optional. The updated Policy Analyzer query that you want to save. To learn how to format the query, see [Create a saved query](https://docs.cloud.google.com/policy-intelligence/docs/policy-analyzer-saved-queries#create) .
 - `RESOURCE_TYPE` : The resource type where the query is saved. Use the value `project` , `folder` , or `organization` .
@@ -822,7 +822,7 @@ The response contains the updated query.
 
 To delete a saved Policy Analyzer query, use the `gcloud asset saved-queries delete` command.
 
-Before using any of the command data below, make the following replacements:
+Before using any of the command data, make the following replacements:
 
 - `QUERY_ID` : The ID of the saved query that you want to delete.
 - `RESOURCE_TYPE` : The resource type where the query is saved. Use the value `project` , `folder` , or `organization` .
