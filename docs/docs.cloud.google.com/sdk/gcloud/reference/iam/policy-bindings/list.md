@@ -22,7 +22,7 @@ EXAMPLES
 
 To list all policy binding instances in project `my-project` run:
 
-```
+```bash
 gcloud iam policy-bindings list --project=my-project --location=global
 ```
 
@@ -101,6 +101,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam policy-bindings list
 ```

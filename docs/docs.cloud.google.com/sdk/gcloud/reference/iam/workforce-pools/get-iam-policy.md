@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command gets the IAM policy for the workforce pool with ID `my-workforce-pool` :
 
-```
+```bash
 gcloud iam workforce-pools get-iam-policy my-workforce-pool --location=global
 ```
 

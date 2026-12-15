@@ -171,21 +171,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policy-bindings delete BINDING_ID \
     --RESOURCE_TYPE=RESOURCE_ID --location=global
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policy-bindings delete BINDING_ID `
     --RESOURCE_TYPE=RESOURCE_ID --location=global
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policy-bindings delete BINDING_ID ^
     --RESOURCE_TYPE=RESOURCE_ID --location=global
 ```
@@ -302,21 +302,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam principal-access-boundary-policies delete PAB_POLICY_ID \
     --organization=ORG_ID --location=global FORCE_FLAG
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam principal-access-boundary-policies delete PAB_POLICY_ID `
     --organization=ORG_ID --location=global FORCE_FLAG
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam principal-access-boundary-policies delete PAB_POLICY_ID ^
     --organization=ORG_ID --location=global FORCE_FLAG
 ```

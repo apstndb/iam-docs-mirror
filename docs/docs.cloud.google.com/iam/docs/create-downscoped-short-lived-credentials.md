@@ -54,7 +54,7 @@ A Credential Access Boundary is an object that contains a list of *access bounda
 
 The following is an example of a Credential Access Boundary:
 
-```
+```json
 {
   "accessBoundary": {
     "accessBoundaryRules": [
@@ -124,13 +124,13 @@ For Java, you can exchange and refresh tokens automatically with version 1.32.1 
 
 To check your artifact version, run the following Maven command in your application directory:
 
-```
+```bash
 mvn dependency:list -DincludeArtifactIds=google-auth-library-cab-token-generator
 ```
 
 The following example shows how a token broker can generate downscoped tokens:
 
-```
+```java
 import com.google.auth.credentialaccessboundary.ClientSideCredentialAccessBoundaryFactory;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.CredentialAccessBoundary;
@@ -195,7 +195,7 @@ import java.security.GeneralSecurityException;
 
 The following example shows how a token consumer can use a refresh handler to automatically obtain and refresh downscoped tokens:
 
-```
+```java
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.OAuth2CredentialsWithRefresh;
 import com.google.cloud.storage.Blob;
@@ -258,13 +258,13 @@ For Go, you can exchange and refresh tokens automatically with version v0.0.0-20
 
 To check your package version, run the following command in your application directory:
 
-```
+```bash
 go list -m golang.org/x/oauth2
 ```
 
 The following example shows how a token broker can generate downscoped tokens:
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -327,7 +327,7 @@ func createDownscopedToken(bucketName string, prefix string) error {
 
 The following example shows how a token consumer can use a refresh handler to automatically obtain and refresh downscoped tokens:
 
-```
+```go
 import (
     "context"
     "fmt"
@@ -423,13 +423,13 @@ For Java, you can exchange and refresh tokens automatically with version 1.1.0 o
 
 To check your artifact version, run the following Maven command in your application directory:
 
-```
+```bash
 mvn dependency:list -DincludeArtifactIds=google-auth-library-oauth2-http
 ```
 
 The following example shows how a token broker can generate downscoped tokens:
 
-```
+```java
 public static AccessToken getTokenFromBroker(String bucketName, String objectPrefix)
     throws IOException {
   // Retrieve the source credentials from ADC.
@@ -486,7 +486,7 @@ public static AccessToken getTokenFromBroker(String bucketName, String objectPre
 
 The following example shows how a token consumer can use a refresh handler to automatically obtain and refresh downscoped tokens:
 
-```
+```java
 public static void tokenConsumer(final String bucketName, final String objectName)
     throws IOException {
   // You can pass an `OAuth2RefreshHandler` to `OAuth2CredentialsWithRefresh` which will allow the
@@ -542,13 +542,13 @@ For Node.js, you can exchange and refresh tokens automatically with version 7.9.
 
 To check your package version, run the following command in your application directory:
 
-```
+```bash
 npm list google-auth-library
 ```
 
 The following example shows how a token broker can generate downscoped tokens:
 
-```
+```javascript
 // Imports the Google Auth libraries.
 const {GoogleAuth, DownscopedClient} = require('google-auth-library');
 /**
@@ -602,7 +602,7 @@ async function getTokenFromBroker(bucketName, objectPrefix) {
 
 The following example shows how a token consumer can provide a refresh handler that automatically obtains and refreshes downscoped tokens:
 
-```
+```javascript
 // Imports the Google Auth and Google Cloud libraries.
 const {OAuth2Client} = require('google-auth-library');
 const {Storage} = require('@google-cloud/storage');
@@ -662,13 +662,13 @@ For Python, you can exchange and refresh tokens automatically with version 2.0.0
 
 To check your package version, run the following command in the environment where the package is installed:
 
-```
+```bash
 pip show google-auth
 ```
 
 The following example shows how a token broker can generate downscoped tokens:
 
-```
+```python
 import google.auth
 
 from google.auth import downscoped
@@ -731,7 +731,7 @@ def get_token_from_broker(bucket_name, object_prefix):
 
 The following example shows how a token consumer can provide a refresh handler that automatically obtains and refreshes downscoped tokens:
 
-```
+```python
 from google.cloud import storage
 from google.oauth2 import credentials
 
@@ -783,7 +783,7 @@ A token broker can call the [`sts.token`](https://docs.cloud.google.com/iam/docs
 
 The following `curl` command exchanges an access token by using a JSON-formatted Credential Access Boundary file:
 
-```
+```bash
 curl https://sts.googleapis.com/v1/token \
     --header "Content-Type: application/x-www-form-urlencoded" \
     --request POST \
@@ -803,7 +803,7 @@ For complete details about the request parameters and response fields, see the [
 
 The output is similar to the following:
 
-```
+```json
 {
   "access_token": "ya29.dr.AbCDeFg-123456...",
   "issued_token_type": "urn:ietf:params:oauth:token-type:access_token",

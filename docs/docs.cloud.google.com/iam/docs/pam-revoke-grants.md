@@ -54,7 +54,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud pam grants revoke \
      GRANT_ID \
     --entitlement=ENTITLEMENT_ID \
@@ -65,7 +65,7 @@ gcloud pam grants revoke \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud pam grants revoke `
      GRANT_ID `
     --entitlement=ENTITLEMENT_ID `
@@ -76,7 +76,7 @@ gcloud pam grants revoke `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud pam grants revoke ^
      GRANT_ID ^
     --entitlement=ENTITLEMENT_ID ^

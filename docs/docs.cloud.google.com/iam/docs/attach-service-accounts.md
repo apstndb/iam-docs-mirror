@@ -90,7 +90,7 @@ Before you attach a service account to a resource in another project, do the fol
 
     Use the [`gcloud iam service-accounts add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command:
 
-    ```
+    ```bash
     gcloud iam service-accounts add-iam-policy-binding \
         SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com \
         --member=serviceAccount:SERVICE_AGENT_EMAIL \
@@ -191,7 +191,7 @@ Before you attach a service account to a resource in another project, do the fol
 
     **Next, modify the allow policy to grant the Service Account Token Creator role to the service agent.**
 
-    ```
+    ```json
     {
       "version": 1,
       "etag": "BwWl3KCTUMY=",

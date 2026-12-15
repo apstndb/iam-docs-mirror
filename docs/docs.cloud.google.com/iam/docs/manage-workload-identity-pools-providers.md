@@ -87,7 +87,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools create POOL_ID \
     --project=PROJECT_ID \
     --location="global" \
@@ -97,7 +97,7 @@ gcloud iam workload-identity-pools create POOL_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools create POOL_ID `
     --project=PROJECT_ID `
     --location="global" `
@@ -107,7 +107,7 @@ gcloud iam workload-identity-pools create POOL_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools create POOL_ID ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -223,7 +223,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools list \
     --project=PROJECT_ID \
     --location="global" \
@@ -232,7 +232,7 @@ gcloud iam workload-identity-pools list \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools list `
     --project=PROJECT_ID `
     --location="global" `
@@ -241,7 +241,7 @@ gcloud iam workload-identity-pools list `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools list ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -347,7 +347,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools describe POOL_ID \
     --project=PROJECT_ID \
     --location="global" \
@@ -356,7 +356,7 @@ gcloud iam workload-identity-pools describe POOL_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools describe POOL_ID `
     --project=PROJECT_ID `
     --location="global" `
@@ -365,7 +365,7 @@ gcloud iam workload-identity-pools describe POOL_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools describe POOL_ID ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -486,7 +486,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools update POOL_ID \
     --project=PROJECT_ID \
     --location="global" \
@@ -496,7 +496,7 @@ gcloud iam workload-identity-pools update POOL_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools update POOL_ID `
     --project=PROJECT_ID `
     --location="global" `
@@ -506,7 +506,7 @@ gcloud iam workload-identity-pools update POOL_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools update POOL_ID ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -632,7 +632,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools delete POOL_ID \
     --project=PROJECT_ID \
     --location="global"
@@ -640,7 +640,7 @@ gcloud iam workload-identity-pools delete POOL_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools delete POOL_ID `
     --project=PROJECT_ID `
     --location="global"
@@ -648,7 +648,7 @@ gcloud iam workload-identity-pools delete POOL_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools delete POOL_ID ^
     --project=PROJECT_ID ^
     --location="global"
@@ -752,7 +752,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools undelete POOL_ID \
     --project=PROJECT_ID \
     --location="global"
@@ -760,7 +760,7 @@ gcloud iam workload-identity-pools undelete POOL_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools undelete POOL_ID `
     --project=PROJECT_ID `
     --location="global"
@@ -768,7 +768,7 @@ gcloud iam workload-identity-pools undelete POOL_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools undelete POOL_ID ^
     --project=PROJECT_ID ^
     --location="global"
@@ -918,7 +918,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools providers create-aws PROVIDER_ID \
     --project=PROJECT_ID \
     --location="global" \
@@ -930,7 +930,7 @@ gcloud iam workload-identity-pools providers create-aws PROVIDER_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools providers create-aws PROVIDER_ID `
     --project=PROJECT_ID `
     --location="global" `
@@ -942,7 +942,7 @@ gcloud iam workload-identity-pools providers create-aws PROVIDER_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools providers create-aws PROVIDER_ID ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -979,7 +979,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools providers create-oidc PROVIDER_ID \
     --project=PROJECT_ID \
     --location="global" \
@@ -994,7 +994,7 @@ gcloud iam workload-identity-pools providers create-oidc PROVIDER_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools providers create-oidc PROVIDER_ID `
     --project=PROJECT_ID `
     --location="global" `
@@ -1009,7 +1009,7 @@ gcloud iam workload-identity-pools providers create-oidc PROVIDER_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools providers create-oidc PROVIDER_ID ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -1226,7 +1226,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools providers list \
     --project=PROJECT_ID \
     --location="global" \
@@ -1236,7 +1236,7 @@ gcloud iam workload-identity-pools providers list \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools providers list `
     --project=PROJECT_ID `
     --location="global" `
@@ -1246,7 +1246,7 @@ gcloud iam workload-identity-pools providers list `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools providers list ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -1367,7 +1367,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools providers describe PROVIDER_ID \
     --project=PROJECT_ID \
     --location="global" \
@@ -1377,7 +1377,7 @@ gcloud iam workload-identity-pools providers describe PROVIDER_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools providers describe PROVIDER_ID `
     --project=PROJECT_ID `
     --location="global" `
@@ -1387,7 +1387,7 @@ gcloud iam workload-identity-pools providers describe PROVIDER_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools providers describe PROVIDER_ID ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -1511,7 +1511,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools providers update-aws PROVIDER_ID \
     --project=PROJECT_ID \
     --location="global" \
@@ -1522,7 +1522,7 @@ gcloud iam workload-identity-pools providers update-aws PROVIDER_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools providers update-aws PROVIDER_ID `
     --project=PROJECT_ID `
     --location="global" `
@@ -1533,7 +1533,7 @@ gcloud iam workload-identity-pools providers update-aws PROVIDER_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools providers update-aws PROVIDER_ID ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -1567,7 +1567,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools providers update-oidc PROVIDER_ID \
     --project=PROJECT_ID \
     --location="global" \
@@ -1579,7 +1579,7 @@ gcloud iam workload-identity-pools providers update-oidc PROVIDER_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools providers update-oidc PROVIDER_ID `
     --project=PROJECT_ID `
     --location="global" `
@@ -1591,7 +1591,7 @@ gcloud iam workload-identity-pools providers update-oidc PROVIDER_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools providers update-oidc PROVIDER_ID ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -1723,7 +1723,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools providers delete PROVIDER_ID \
     --project=PROJECT_ID \
     --location="global" \
@@ -1732,7 +1732,7 @@ gcloud iam workload-identity-pools providers delete PROVIDER_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools providers delete PROVIDER_ID `
     --project=PROJECT_ID `
     --location="global" `
@@ -1741,7 +1741,7 @@ gcloud iam workload-identity-pools providers delete PROVIDER_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools providers delete PROVIDER_ID ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -1848,7 +1848,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools providers undelete PROVIDER_ID \
     --project=PROJECT_ID \
     --location="global" \
@@ -1857,7 +1857,7 @@ gcloud iam workload-identity-pools providers undelete PROVIDER_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools providers undelete PROVIDER_ID `
     --project=PROJECT_ID `
     --location="global" `
@@ -1866,7 +1866,7 @@ gcloud iam workload-identity-pools providers undelete PROVIDER_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools providers undelete PROVIDER_ID ^
     --project=PROJECT_ID ^
     --location="global" ^
@@ -1976,19 +1976,19 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workload-identity-pools operations describe OPERATION_NAME
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workload-identity-pools operations describe OPERATION_NAME
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workload-identity-pools operations describe OPERATION_NAME
 ```
 
@@ -2099,21 +2099,21 @@ To manage which IdPs are allowed, enable the `constraints/iam.workloadIdentityPo
 
 To only allow federation from AWS, create a single constraint with the URI `https://sts.amazonaws.com` . The following example shows how to create this constraint using the gcloud CLI:
 
-```
+```bash
 gcloud resource-manager org-policies allow constraints/iam.workloadIdentityPoolProviders \
      https://sts.amazonaws.com --organization=ORGANIZATION_NUMBER
 ```
 
 You can also specify which AWS account IDs have access to your Google Cloud resources. To specify the account IDs, use the `constraints/iam.workloadIdentityPoolAwsAccounts` list constraint:
 
-```
+```bash
 gcloud resource-manager org-policies allow constraints/iam.workloadIdentityPoolAwsAccounts \
     ACCOUNT_ID --organization=ORGANIZATION_NUMBER
 ```
 
 To only allow federation from one OIDC provider, create a single constraint with the `issuer_uri` of the allowed provider. For example, the following only allows federation from a specific Azure tenant:
 
-```
+```bash
 gcloud resource-manager org-policies allow constraints/iam.workloadIdentityPoolProviders \
      https://sts.windows.net/AZURE_TENANT_ID --organization=ORGANIZATION_NUMBER
 ```
@@ -2124,7 +2124,7 @@ To mitigate this risk, we strongly advise that you only allow a workload identit
 
 To allow federation from SAML IdPs, create a constraint allowing the special keyword `KEY_UPLOAD` .
 
-```
+```bash
 gcloud resource-manager org-policies allow constraints/iam.workloadIdentityPoolProviders \
      KEY_UPLOAD --organization=ORGANIZATION_NUMBER
 ```
@@ -2135,7 +2135,7 @@ To block federation from all providers:
 
 1.  Create a YAML file containing the following:
 
-    ```
+    ```yaml
     constraint: constraints/iam.workloadIdentityPoolProviders
     listPolicy:
       allValues: DENY
@@ -2143,7 +2143,7 @@ To block federation from all providers:
 
 2.  Pass the file to the [`gcloud resource-manager org-policies set-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/resource-manager/org-policies/set-policy) command:
 
-    ```
+    ```bash
     gcloud resource-manager org-policies set-policy FILE_NAME.yaml \
         --organization=ORGANIZATION_NUMBER
     ```
@@ -2158,7 +2158,7 @@ To disable the creation of service account keys, enforce the `iam.disableService
 
 You can use the [Google Cloud console](https://docs.cloud.google.com/resource-manager/docs/organization-policy/creating-managing-policies#boolean_constraints) or the [gcloud CLI](https://docs.cloud.google.com/resource-manager/docs/organization-policy/using-constraints#boolean-constraint) to enable these constraints. For example, the following gcloud CLI commands enable both constraints:
 
-```
+```bash
 gcloud resource-manager org-policies enable-enforce \
     constraints/iam.disableServiceAccountKeyCreation \
     --organization=ORGANIZATION_NUMBER

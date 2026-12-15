@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command creates a workload identity pool provider key in the default project with the ID `my-key` . Explicit values for all required and optional parameters are provided.
 
-```
+```bash
 gcloud iam workload-identity-pools providers keys create my-key --location="global" --workload-identity-pool="my-workload-identity-pool" --provider="my-provider" --use="ENCRYPTION" --spec="RSA_4096"
 ```
 

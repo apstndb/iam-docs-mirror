@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command deletes the IAM policy defined at the resource project `123` of kind `denypolicies` and id `my-deny-policy` , with etag `abc` :
 
-```
+```bash
 gcloud iam policies delete my-deny-policy --attachment-point=cloudresourcemanager.googleapis.com/projects/123 --kind=denypolicies --etag=abc
 ```
 
@@ -54,10 +54,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam policies delete
 ```
 
-```
+```bash
 gcloud beta iam policies delete
 ```

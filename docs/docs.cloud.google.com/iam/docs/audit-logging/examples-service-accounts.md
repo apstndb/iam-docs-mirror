@@ -16,7 +16,7 @@ For more information about enabling and viewing audit logs, see [IAM audit loggi
 
 When you create or modify a service account, Identity and Access Management (IAM) generates log entries. The following example shows a log entry for creating a service account:
 
-```
+```json
 {
   "protoPayload": {
     "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
@@ -48,7 +48,7 @@ A principal can gain the same permissions as a service account by *impersonating
 
 The following example shows a log entry for granting the Service Account User role to a principal:
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Factivity",
   "protoPayload": {
@@ -85,7 +85,7 @@ You can [grant a role to a service account on a specific resource](https://docs.
 
 The following example shows an audit log entry for granting a role to a service account for a project. In this example, `example-user@example.com` granted the Organization Viewer role ( `roles/resourcemanager.organizationViewer` ) to the service account. The `protoPayload.serviceName` field is set to `cloudresourcemanager.googleapis.com` , because Resource Manager is the Google Cloud service that manages projects. Also, the `resource.type` field is set to `project` :
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Factivity",
   "protoPayload": {
@@ -130,7 +130,7 @@ Attaching a service account to a resource requires the `iam.serviceAccounts.actA
 
 The following example shows a log entry for a principal using the `iam.serviceAccounts.actAs` permission to attach a service account to a Compute Engine instance.
 
-```
+```json
 {
   "protoPayload": {
     "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
@@ -180,7 +180,7 @@ If a user has the Service Account User role ( `roles/iam.serviceAccountUser` ) o
 
 When a user creates a VM instance, Compute Engine creates multiple log entries. The following example shows the first log entry, which identifies the user who created the VM instance and the service account that the instance uses. In this example, the user `example-user@example.com` created an instance that uses the service account `my-service-account@my-project.iam.gserviceaccount.com` . As a result, the `protoPayload.authenticationInfo.principalEmail` field is set to `example-user@example.com` , and the `protoPayload.request.serviceAccounts[0].email` field is set to `my-service-account@my-project.iam.gserviceaccount.com` :
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Factivity",
   "protoPayload": {
@@ -215,7 +215,7 @@ If you have the Service Account Key Admin role ( `roles/iam.serviceAccountKeyAdm
 
 The following example shows a log entry for creating a service account key. In this example, the user `example-user@example.com` created a key for the service account `my-service-account@my-project.iam.gserviceaccount.com` :
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Factivity",
   "protoPayload": {
@@ -247,7 +247,7 @@ After you create a service account key, you can use the key to [request an OAuth
 
 The following example shows an audit log entry for a request to create a Memorystore for Redis instance. The request was authenticated with an OAuth 2.0 access token for a service account. In this example, the service account is named `my-service-account@my-project.iam.gserviceaccount.com` , and the service account key ID is `c71e040fb4b71d798ce4baca14e15ab62115aaef` :
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Factivity",
   "protoPayload": {
@@ -281,7 +281,7 @@ After you enable IAM audit logs for Data Access activity, IAM generates an audit
 
 The following example shows an audit log entry for a request to generate a short-lived OAuth 2.0 access token. In this example, the user `example-user@example.com` created an access token for the service account `my-service-account@my-project.iam.gserviceaccount.com` :
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Fdata_access",
   "protoPayload": {
@@ -320,7 +320,7 @@ Some of the methods you call might generate audit logs. In general, these log en
 
 For example, suppose that the user `example-user@example.com` creates short-lived credentials for the service account `my-service-account@my-project.iam.gserviceaccount.com` . The user then creates a new Pub/Sub topic, using the short-lived credentials to impersonate the service account. Pub/Sub generates a log entry that identifies the service account, as well as the user who is impersonating the service account:
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Factivity",
   "protoPayload": {
@@ -368,7 +368,7 @@ These additional details are in the `serviceDelegationHistory` field of the audi
 
 For example, suppose `example-user@example.com` creates a job using the BigQuery Connection API. This job requires one of the BigQuery Connection API's service agents to execute an action. In this case, the audit log for the service agent's action would contain a `serviceDelegationHistory` field similar to the following:
 
-```
+```json
 {
   "protoPayload": {
     "@type": "type.googleapis.com/google.cloud.audit.AuditLog",

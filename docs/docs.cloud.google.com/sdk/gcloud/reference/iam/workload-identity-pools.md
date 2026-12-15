@@ -93,10 +93,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools
 ```

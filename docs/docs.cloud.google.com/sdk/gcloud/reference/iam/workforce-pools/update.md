@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command updates a workforce pool with ID `my-workforce-pool` with explicit values for all required and optional parameters:
 
-```
+```bash
 gcloud iam workforce-pools update my-workforce-pool --location=global --display-name="My Workforce Pool" --description="My workforce pool description." --session-duration="7200s" --disabled
 ```
 
@@ -83,10 +83,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools update
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools update
 ```

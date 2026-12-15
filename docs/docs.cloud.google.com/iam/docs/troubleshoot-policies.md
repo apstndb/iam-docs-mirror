@@ -6,7 +6,9 @@ description: Overview of the tools you can use to troubleshoot IAM-related polic
 data_source: docs.cloud.google.com
 ---
 
-This page describes how to troubleshoot Identity and Access Management (IAM) allow policies, deny policies, Principal Access Boundary policies, and Unified Access Policies (UAPs).
+To determine why a principal can or can't access a resource, you can troubleshoot Identity and Access Management (IAM) allow policies, deny policies, Principal Access Boundary (PAB) policies, and Unified Access Policies (UAPs).
+
+To troubleshoot access, you can use Policy Troubleshooter, search allow policy role bindings, or manually review applicable policies across your resource hierarchy.
 
 ## Use Policy Troubleshooter
 
@@ -109,19 +111,19 @@ Execute the [`gcloud beta projects get-ancestors-iam-policy`](https://docs.cloud
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud beta projects get-ancestors-iam-policy PROJECT_ID --include-deny --format=json
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud beta projects get-ancestors-iam-policy PROJECT_ID --include-deny --format=json
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud beta projects get-ancestors-iam-policy PROJECT_ID --include-deny --format=json
 ```
 

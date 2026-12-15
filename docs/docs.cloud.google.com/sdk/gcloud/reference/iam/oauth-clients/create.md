@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command creates a disabled OAuth client with ID `my-oauth-client` in the default project:
 
-```
+```bash
 gcloud iam oauth-clients create my-oauth-client --location="global" --client-type="confidential-client" --display-name="My oauth client" --description="My oauth client description" --disabled --allowed-grant-types="authorization-code-grant,refresh-token-grant" --allowed-scopes="https://www.googleapis.com/auth/cloud-platform\
 ,openid" --allowed-redirect-uris="https://example.com"
 ```
@@ -111,6 +111,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam oauth-clients create
 ```

@@ -6,7 +6,7 @@ description: Fine-grained access control and visibility for centrally managing c
 data_source: docs.cloud.google.com
 ---
 
-This topic describes how to add, modify, and remove conditional role bindings in your Identity and Access Management (IAM) allow policies.
+You can add, modify, and remove conditional role bindings in your Identity and Access Management (IAM) allow policies to control the circumstances under which principals can access Google Cloud resources. Conditional bindings help you enforce the principle of least privilege by granting access only when specified criteria are met, such as a date and time or a resource attribute.
 
 > **Note:** Conditional role bindings do not override role bindings with no conditions. If a principal is bound to a role, and the role binding does not have a condition, then the principal always has that role. Adding the principal to a conditional binding for the same role has no effect.
 
@@ -70,7 +70,7 @@ To add a conditional role binding to an existing allow policy:
 
     1.  Click the **Condition editor** tab and enter the following expression (replacing the timestamp with your own):
 
-        ```
+        ```json
         request.time < timestamp("2019-12-31T12:00:00.000Z")
         ```
 
@@ -88,13 +88,13 @@ Execute the [`gcloud projects get-iam-policy`](https://docs.cloud.google.com/sdk
 
 Command:
 
-```
+```bash
 gcloud projects get-iam-policy project-id --format json > file-path
 ```
 
 The JSON format of the allow policy is downloaded:
 
-```
+```json
 {
   "bindings": [
     {
@@ -117,7 +117,7 @@ The JSON format of the allow policy is downloaded:
 
 Note the allow policy's current `version` , which is `1` . To configure the allow policy with expirable access, add the following highlighted condition expression (replacing the timestamp with your own). The gcloud CLI updates the version automatically:
 
-```
+```json
 {
   "bindings": [
     {
@@ -146,7 +146,7 @@ Note the allow policy's current `version` , which is `1` . To configure the allo
 
 Next, set the new allow policy by executing the [`gcloud projects set-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/set-iam-policy) command:
 
-```
+```bash
 gcloud projects set-iam-policy project-id file-path
 ```
 
@@ -246,7 +246,7 @@ Note the allow policy's current `version` , which is `1` .
 
 **Next, modify the allow policy so that it allows access until a specific time.** Make sure to change the `version` field to the value `3` :
 
-```
+```json
 {
   "etag": "BwWKmjvelug=",
   "version": 3,
@@ -400,13 +400,13 @@ Execute the [`gcloud projects get-iam-policy`](https://docs.cloud.google.com/sdk
 
 Command:
 
-```
+```bash
 gcloud projects get-iam-policy project-id --format json > file-path
 ```
 
 The JSON format of the allow policy is downloaded:
 
-```
+```json
 {
   "bindings": [
     {
@@ -435,7 +435,7 @@ The JSON format of the allow policy is downloaded:
 
 In this example, we will update the `title` , `description` , and timestamp values in the expression to change the duration of the scheduled access condition. Update the following highlighted portion of the condition (replacing the values with your own):
 
-```
+```json
 {
   "bindings": [
     {
@@ -464,7 +464,7 @@ In this example, we will update the `title` , `description` , and timestamp valu
 
 Next, set the new allow policy by executing the [`gcloud projects set-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/set-iam-policy) command.
 
-```
+```bash
 gcloud projects set-iam-policy project-id file-path
 ```
 
@@ -567,7 +567,7 @@ You should receive a JSON response similar to the following:
 
 **Next, modify the conditional role binding in the allow policy.** In this example, we will update the timestamp values to change the duration of the scheduled access condition. Update the following highlighted portion of the condition expression (replacing the timestamp with your own):
 
-```
+```json
 {
   "etag": "BwWKmjvelug=",
   "version": 3,
@@ -711,13 +711,13 @@ Execute the [`gcloud projects get-iam-policy`](https://docs.cloud.google.com/sdk
 
 Command:
 
-```
+```bash
 gcloud projects get-iam-policy project-id --format json > file-path
 ```
 
 The JSON format of the allow policy is downloaded:
 
-```
+```json
 {
   "bindings": [
     {
@@ -746,7 +746,7 @@ The JSON format of the allow policy is downloaded:
 
 To remove the conditional role binding from the allow policy, remove the `condition` block as shown below:
 
-```
+```json
 {
   "bindings": [
     {
@@ -771,7 +771,7 @@ Note that the `version` is still set to `3` , despite the fact that unconditiona
 
 Next, set the updated allow policy by executing the [`gcloud projects set-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/set-iam-policy) command:
 
-```
+```bash
 gcloud projects set-iam-policy project-id file-path
 ```
 
@@ -874,7 +874,7 @@ You should receive a JSON response similar to the following:
 
 **Next, modify the allow policy by removing the conditional role binding:**
 
-```
+```json
 {
   "etag": "BwWKmjvelug=",
   "version": 3,

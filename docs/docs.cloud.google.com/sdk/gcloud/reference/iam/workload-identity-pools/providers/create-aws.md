@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command creates a disabled AWS workload identity pool provider in the default project with the ID `my-workload-identity-pool` . Explicit values for all required and optional parameters are provided.
 
-```
+```bash
 gcloud iam workload-identity-pools providers create-aws my-workload-identity-pool-provider --location="global" --workload-identity-pool="my-workload-identity-pool" --display-name="My workload pool provider" --description="My workload pool provider description" --disabled --attribute-mapping="google.subject=assertion.arn" --attribute-condition="true" --account-id=1234567890
 ```
 
@@ -83,7 +83,7 @@ The maximum length of the attribute condition expression is 4096 characters. If 
 
 The following example shows how to only allow credentials with a mapped `google.groups` value of `admins` :
 
-```
+```bash
 "'admins' in google.groups"
 ```
 
@@ -118,7 +118,7 @@ For AWS providers, the following rules apply:
 
 - If no attribute mapping is defined, the following default mapping applies:
 
-```
+```json
 {
   "google.subject":"assertion.arn",
   "attribute.aws_role":
@@ -136,7 +136,7 @@ For OIDC providers, the following rules apply:
 
 - Custom attribute mappings must be defined, and must include a mapping to the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token.
 
-```
+```json
 {"google.subject": "assertion.sub"}
 ```
 
@@ -163,10 +163,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools providers create-aws
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools providers create-aws
 ```

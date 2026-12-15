@@ -16,7 +16,7 @@ To set up federation before managing your pools and providers, configure Workfor
 
 2.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -36,7 +36,7 @@ To create a workforce pool, run the following command:
 
 To create the workforce identity pool, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools create WORKFORCE_POOL_ID \
     --organization=ORGANIZATION_ID \
     --display-name="DISPLAY_NAME" \
@@ -79,7 +79,7 @@ The workforce identity pool's session duration defaults to one hour (3600s). The
 
 To view the details of a specific workforce pool using the gcloud CLI, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools describe WORKFORCE_POOL_ID \
     --location=global
 ```
@@ -102,7 +102,7 @@ To view the details of a specific workforce pool using the Google Cloud console,
 
 To list the workforce pools in the organization, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools list \
     --organization=ORGANIZATION_ID \
     --location=global
@@ -124,7 +124,7 @@ To list workforce pools using the Google Cloud console, do the following:
 
 To update a specific workforce pool, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools update WORKFORCE_POOL_ID \
     --description="DESCRIPTION" \
     --location=global
@@ -151,7 +151,7 @@ To update a specific workforce pool using the Google Cloud console, do the follo
 
 To delete a workforce identity pool, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools delete WORKFORCE_POOL_ID \
     --location=global
 ```
@@ -174,7 +174,7 @@ You can undelete a workforce identity pool that was deleted within the last 30 d
 
 To undelete a pool, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools undelete WORKFORCE_POOL_ID \
     --location=global
 ```
@@ -458,7 +458,7 @@ This section describes how to create a workforce identity pool provider for a SA
 
 To create the provider, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools providers create-saml WORKFORCE_PROVIDER_ID \
     --workforce-pool="WORKFORCE_POOL_ID" \
     --attribute-mapping="ATTRIBUTE_MAPPING" \
@@ -566,7 +566,7 @@ To configure attribute mappings and conditions, do the following:
 
 To view the details of a provider, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools providers describe PROVIDER_ID \
     --workforce-pool=WORKFORCE_POOL_ID \
     --location=global
@@ -599,7 +599,7 @@ To view the details of a provider and validate its token attribute mappings, do 
 
 To list providers, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools providers list \
     --workforce-pool=WORKFORCE_POOL_ID \
     --location=global
@@ -623,7 +623,7 @@ To view a list of providers, do the following:
 
 To update an OIDC provider after creation, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools providers update-oidc PROVIDER_ID \
     --workforce-pool=WORKFORCE_POOL_ID \
     --description="DESCRIPTION" \
@@ -674,7 +674,7 @@ To update a provider, do the following:
 
 To delete a provider, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools providers delete PROVIDER_ID \
     --workforce-pool=WORKFORCE_POOL_ID \
     --location=global
@@ -699,7 +699,7 @@ To delete a provider, do the following:
 
 To undelete a provider that was deleted within the last 30 days, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools providers undelete PROVIDER_ID \
     --workforce-pool=WORKFORCE_POOL_ID \
     --location=global

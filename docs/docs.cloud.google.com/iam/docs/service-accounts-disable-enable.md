@@ -6,7 +6,7 @@ description: How disable and enable a service account.
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to disable and enable service accounts using the Identity and Access Management (IAM) API, the Google Cloud console, and the gcloud CLI.
+To help verify that an Identity and Access Management (IAM) service account is safe to delete, you can disable the service account. Disabling a service account prevents it from being used while preserving its configuration, including any roles granted to it. If disabling the service account disrupts your workflows, then you can re-enable the service account to restore it to its previous state. If your workflows aren't disrupted, then you can [delete the service account](https://docs.cloud.google.com/iam/docs/service-accounts-delete-undelete#deleting) .
 
 ## Before you begin
 
@@ -40,7 +40,7 @@ This page explains how to disable and enable service accounts using the Identity
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -60,7 +60,7 @@ This page explains how to disable and enable service accounts using the Identity
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -80,7 +80,7 @@ This page explains how to disable and enable service accounts using the Identity
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -100,7 +100,7 @@ This page explains how to disable and enable service accounts using the Identity
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -120,7 +120,7 @@ This page explains how to disable and enable service accounts using the Identity
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 

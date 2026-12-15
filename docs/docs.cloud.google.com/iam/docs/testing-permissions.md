@@ -38,7 +38,7 @@ The `testIamPermissions()` method is intended for third-party graphical user int
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -58,7 +58,7 @@ The `testIamPermissions()` method is intended for third-party graphical user int
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -78,7 +78,7 @@ The `testIamPermissions()` method is intended for third-party graphical user int
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -98,7 +98,7 @@ The `testIamPermissions()` method is intended for third-party graphical user int
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 

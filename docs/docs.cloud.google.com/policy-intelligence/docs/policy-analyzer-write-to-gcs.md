@@ -74,7 +74,7 @@ Execute the [gcloud asset analyze-iam-policy-longrunning](https://docs.cloud.goo
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy-longrunning --RESOURCE_TYPE=RESOURCE_ID \
     --full-resource-name=FULL_RESOURCE_NAME \
     --identity=PRINCIPAL \
@@ -86,7 +86,7 @@ gcloud asset analyze-iam-policy-longrunning --RESOURCE_TYPE=RESOURCE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy-longrunning --RESOURCE_TYPE=RESOURCE_ID `
     --full-resource-name=FULL_RESOURCE_NAME `
     --identity=PRINCIPAL `
@@ -100,7 +100,7 @@ gcloud asset analyze-iam-policy-longrunning --RESOURCE_TYPE=RESOURCE_ID `
 
 > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-```
+```bash
 gcloud asset analyze-iam-policy-longrunning --RESOURCE_TYPE=RESOURCE_ID ^
     --full-resource-name=FULL_RESOURCE_NAME ^
     --identity=PRINCIPAL ^

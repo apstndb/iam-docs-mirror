@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists all managed identities in the workload identity pool namespace, including soft-deleted managed identities:
 
-```
+```bash
 gcloud iam workload-identity-pools managed-identities list --namespace="my-namespace" --workload-identity-pool="my-workload-identity-pool" --location="global" --show-deleted
 ```
 

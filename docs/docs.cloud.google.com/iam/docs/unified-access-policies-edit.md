@@ -108,7 +108,7 @@ Before using any of the command data, make the following replacements:
 
   - `--details-rules= `` RULES_FILE` : Replace the UAP rules with the rules in the specified file. Each rule in the file should have the following format:
 
-    ```
+    ```json
     {
       "description": "DESCRIPTION",
       "effect": "EFFECT",
@@ -155,7 +155,7 @@ Before using any of the command data, make the following replacements:
 
     - `CONDITIONS` : Optional. The conditions under which the rule applies. Use the following format:
 
-      ```
+      ```json
       "conditions": {
         "SERVICE": {
           "title": "CONDITION_TITLE",
@@ -188,7 +188,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam access-policies update UAP_ID \
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID \
     --location=global --FIELD_TO_UPDATE=UPDATED_VALUE \
@@ -197,7 +197,7 @@ gcloud iam access-policies update UAP_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam access-policies update UAP_ID `
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID `
     --location=global --FIELD_TO_UPDATE=UPDATED_VALUE `
@@ -206,7 +206,7 @@ gcloud iam access-policies update UAP_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam access-policies update UAP_ID ^
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID ^
     --location=global --FIELD_TO_UPDATE=UPDATED_VALUE ^
@@ -272,7 +272,7 @@ Before using any of the request data, make the following replacements:
 
 - `UAP_RULES` : A list of UAP rules, which define the access to grant or deny and the principals to grant or deny access to. A UAP can have up to 100 rules. Each rule has the following format:
 
-  ```
+  ```json
   {
     "description": "DESCRIPTION",
     "effect": "EFFECT",
@@ -319,7 +319,7 @@ Before using any of the request data, make the following replacements:
 
   - `CONDITIONS` : Optional. The conditions under which the rule applies. Use the following format:
 
-    ```
+    ```json
     "conditions": {
       "SERVICE": {
         "title": "CONDITION_TITLE",

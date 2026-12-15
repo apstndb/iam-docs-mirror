@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command undeletes a workload identity pool provider key in the default project with the ID `my-key` .
 
-```
+```bash
 gcloud iam workload-identity-pools providers keys undelete my-key --location="global" --workload-identity-pool="my-workload-identity-pool" --provider="my-provider"
 ```
 

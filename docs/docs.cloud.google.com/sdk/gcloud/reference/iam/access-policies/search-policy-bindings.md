@@ -22,7 +22,7 @@ EXAMPLES
 
 To search all accessPolicies, run:
 
-```
+```bash
 gcloud iam access-policies search-policy-bindings
 ```
 
@@ -99,6 +99,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam access-policies search-policy-bindings
 ```

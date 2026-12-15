@@ -317,7 +317,7 @@ To view usage metrics for a single service account key, follow these steps:
 
     The `name` field has the following format:
 
-    ```
+    ```json
     "name": "projects/PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT_EMAIL/keys/KEY_ID"
     ```
 
@@ -325,7 +325,7 @@ To view usage metrics for a single service account key, follow these steps:
 
     For example, the unique ID in the following key name is `0f561cc41650ff521899de2fd653bd3de08e2da4` :
 
-    ```
+    ```json
     "name": "projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/0f561cc41650ff521899de2fd653bd3de08e2da4"
     ```
 

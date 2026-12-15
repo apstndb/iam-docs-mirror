@@ -169,7 +169,7 @@ If you have not granted a role to the service account, the response contains onl
 
 For example, to modify the sample response from the previous step, add the following:
 
-```
+```json
 {
   "version": 1,
   "etag": "BwWKmjvelug=",
@@ -204,7 +204,7 @@ Before using any of the request data, make the following replacements:
 
   For example, to set the allow policy shown in the previous step, replace `POLICY` with the following:
 
-  ```
+  ```json
   {
     "version": 1,
     "etag": "BwWKmjvelug=",
@@ -368,7 +368,7 @@ If you have not assigned a role to the service account, the response contains on
 
 For example, to modify the sample response from the previous step, add the following:
 
-```
+```json
 {
   "version": 1,
   "etag": "BwWKmjvelug=",
@@ -403,7 +403,7 @@ Before using any of the request data, make the following replacements:
 
   For example, to set the allow policy shown in the previous step, replace `POLICY` with the following:
 
-  ```
+  ```json
   {
     "version": 1,
     "etag": "BwWKmjvelug=",
@@ -682,7 +682,7 @@ Before using any of the request data, make the following replacements:
 
   The following example payload contains claims to call a Google API, where `EXP` is an integer timestamp representing the expiration time:
 
-  ```
+  ```json
   { \"iss\": \"SA_NAME@PROJECT_ID.iam.gserviceaccount.com\", \"sub\": \"SA_NAME@PROJECT_ID.iam.gserviceaccount.com\", \"aud\": \"https://firestore.googleapis.com/\", \"iat\": 1529350000, \"exp\": EXP }
   ```
 
@@ -841,7 +841,7 @@ Replace `SA_ID` with either the service account's unique numeric ID or the servi
 
 For example, in a delegation chain that flows from `SA_1` (caller) to `SA_2` (delegated) to `SA_3` (delegated) to `SA_4` , the `delegates[]` field would contain `SA_2` and `SA_3` in the following order:
 
-```
+```json
 {
   "delegates": [
     "projects/-/serviceAccounts/SA_2@PROJECT_ID.iam.gserviceaccount.com",

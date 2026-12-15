@@ -89,7 +89,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam grants create \
     --entitlement=ENTITLEMENT_ID \
     --requested-duration="GRANT_DURATIONs" \
@@ -102,7 +102,7 @@ gcloud alpha pam grants create \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam grants create `
     --entitlement=ENTITLEMENT_ID `
     --requested-duration="GRANT_DURATIONs" `
@@ -115,7 +115,7 @@ gcloud alpha pam grants create `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam grants create ^
     --entitlement=ENTITLEMENT_ID ^
     --requested-duration="GRANT_DURATIONs" ^
@@ -151,7 +151,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam grants create \
     --entitlement=ENTITLEMENT_ID \
     --requested-duration="GRANT_DURATIONs" \
@@ -165,7 +165,7 @@ gcloud alpha pam grants create \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam grants create `
     --entitlement=ENTITLEMENT_ID `
     --requested-duration="GRANT_DURATIONs" `
@@ -179,7 +179,7 @@ gcloud alpha pam grants create `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam grants create ^
     --entitlement=ENTITLEMENT_ID ^
     --requested-duration="GRANT_DURATIONs" ^
@@ -218,7 +218,7 @@ Before using any of the command data, make the following replacements:
 
 Save the following content in a file called `requested-scope.yaml` :
 
-```
+```json
 - gcpIamAccess:
     resource: REQUESTED_RESOURCE
     resourceType: REQUESTED_RESOURCE_TYPE
@@ -239,7 +239,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam grants create \
     --entitlement=ENTITLEMENT_ID \
     --requested-duration="GRANT_DURATIONs" \
@@ -253,7 +253,7 @@ gcloud alpha pam grants create \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam grants create `
     --entitlement=ENTITLEMENT_ID `
     --requested-duration="GRANT_DURATIONs" `
@@ -267,7 +267,7 @@ gcloud alpha pam grants create `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam grants create ^
     --entitlement=ENTITLEMENT_ID ^
     --requested-duration="GRANT_DURATIONs" ^
@@ -555,7 +555,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam grants search \
     --entitlement=ENTITLEMENT_ID \
     --caller-relationship=had-created \
@@ -565,7 +565,7 @@ gcloud alpha pam grants search \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam grants search `
     --entitlement=ENTITLEMENT_ID `
     --caller-relationship=had-created `
@@ -575,7 +575,7 @@ gcloud alpha pam grants search `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam grants search ^
     --entitlement=ENTITLEMENT_ID ^
     --caller-relationship=had-created ^

@@ -22,25 +22,25 @@ EXAMPLES
 
 To create a file-sourced credential configuration by using the short-format audience, run:
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config $WORKFORCE_POOL_ID/$PROVIDER_ID --credential-source-file=$PATH_TO_OIDC_ID_TOKEN --workforce-pool-user-project=$PROJECT_NUMBER --output-file=credentials.json
 ```
 
 To create a file-sourced credential configuration by using the full resource name audience, run:
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config locations/$REGION/workforcePools/$WORKFORCE_POOL_ID/providers/$PROVIDER_ID --credential-source-file=$PATH_TO_OIDC_ID_TOKEN --workforce-pool-user-project=$PROJECT_NUMBER --output-file=credentials.json
 ```
 
 To create a URL-sourced credential configuration for your project, run:
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config $WORKFORCE_POOL_ID/$PROVIDER_ID --credential-source-url=$URL_FOR_OIDC_TOKEN --credential-source-headers=Key=Value --workforce-pool-user-project=$PROJECT_NUMBER --output-file=credentials.json
 ```
 
 To create an executable-source credential configuration for your project, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config $WORKFORCE_POOL_ID/$PROVIDER_ID --executable-command=$EXECUTABLE_COMMAND --executable-timeout-millis=30000 --executable-output-file=$CACHE_FILE --workforce-pool-user-project=$PROJECT_NUMBER --output-file=credentials.json
 ```
 
@@ -117,10 +117,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools create-cred-config
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools create-cred-config
 ```

@@ -76,10 +76,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam
 ```
 
-```
+```bash
 gcloud beta iam
 ```

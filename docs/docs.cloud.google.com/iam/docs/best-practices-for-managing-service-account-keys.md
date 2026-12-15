@@ -151,12 +151,12 @@ If you generated the public/private key pair yourself, stored the private key in
 
 By default, service account keys that you create and download from IAM don't have an expiry time and stay valid until you delete them. Setting an expiry time for service account keys can limit your security risk by reducing the lifetime of the persistent credential. However, there are other risks associated with setting expiry times; for example, setting an expiry time can cause workloads to fail when their keys expire.
 
-Use expiry times when you need temporary access to a system that requires a service account key. For example, use expiry times when you're doing the following:
+👍 Use expiry times when you need temporary access to a system that requires a service account key. For example, use expiry times when you're doing the following:
 
 - Developing code in a non-production environment for an application that can only authenticate with service account keys
 - Using a third-party tool that can only authenticate with service account keys
 
-Avoid using expiry times for these scenarios:
+👎 Avoid using expiry times for these scenarios:
 
 - Production workloads. In production, an expired service account key could cause an accidental outage. Instead, use keys that do not expire, and manage their lifecycle with key rotation.
 - Non-production workloads that need permanent access, such as a continuous integration (CI) pipeline.

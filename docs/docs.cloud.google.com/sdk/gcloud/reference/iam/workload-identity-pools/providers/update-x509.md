@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command updates the X.509 workload identity pool provider with the ID `my-workload-identity-pool-provider` . Explicit values for all required and optional parameters are provided:
 
-```
+```bash
 gcloud iam workload-identity-pools providers update-x509 my-workload-identity-pool-provider --location="global" --workload-identity-pool="my-workload-identity-pool" --display-name="My workload pool provider" --description="My workload pool provider description" --disabled --attribute-mapping="google.subject=assertion.sub" --attribute-condition="true" --trust-store-config-path="path/to/config/file.yaml"
 ```
 
@@ -78,7 +78,7 @@ The maximum length of the attribute condition expression is 4096 characters. If 
 
 The following example shows how to only allow credentials with a mapped `google.groups` value of `admins` :
 
-```
+```bash
 "'admins' in google.groups"
 ```
 
@@ -113,7 +113,7 @@ For AWS providers, the following rules apply:
 
 - If no attribute mapping is defined, the following default mapping applies:
 
-```
+```json
 {
   "google.subject":"assertion.arn",
   "attribute.aws_role":
@@ -131,7 +131,7 @@ For OIDC providers, the following rules apply:
 
 - Custom attribute mappings must be defined, and must include a mapping to the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token.
 
-```
+```json
 {"google.subject": "assertion.sub"}
 ```
 
@@ -147,7 +147,7 @@ A display name for the provider. Cannot exceed 32 characters.
 `--trust-store-config-path` = `TRUST_STORE_CONFIG_PATH`  
 YAML file with configuration metadata for the X.509 identity provider. Example file format:
 
-```
+```yaml
 trustStore:
   trustAnchors:
   - pemCertificate: "-----BEGIN CERTIFICATE-----

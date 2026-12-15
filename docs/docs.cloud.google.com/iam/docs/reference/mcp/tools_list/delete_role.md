@@ -30,7 +30,7 @@ The following code sample shows how to use `curl` to call the `delete_role` MCP 
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://iam.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command gets the IAM policy defined at the resource project `123` of kind `denypolicies` and id `my-deny-policy` :
 
-```
+```bash
 gcloud iam policies get my-deny-policy --attachment-point=cloudresourcemanager.googleapis.com/projects/123 --kind=denypolicies
 ```
 
@@ -49,10 +49,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam policies get
 ```
 
-```
+```bash
 gcloud beta iam policies get
 ```

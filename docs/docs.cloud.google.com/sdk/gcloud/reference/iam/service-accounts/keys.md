@@ -50,10 +50,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts keys
 ```
 
-```
+```bash
 gcloud beta iam service-accounts keys
 ```

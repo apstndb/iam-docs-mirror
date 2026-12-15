@@ -62,7 +62,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud logging read \
     'logName:RESOURCE_TYPE/RESOURCE_ID/logs/cloudaudit.googleapis.com%2Factivity
     AND protoPayload.methodName=SetIamPolicy' \
@@ -72,7 +72,7 @@ gcloud logging read \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud logging read `
     'logName:RESOURCE_TYPE/RESOURCE_ID/logs/cloudaudit.googleapis.com%2Factivity
     AND protoPayload.methodName=SetIamPolicy' `
@@ -84,7 +84,7 @@ gcloud logging read `
 
 > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-```
+```bash
 gcloud logging read ^
     'logName:RESOURCE_TYPE/RESOURCE_ID/logs/cloudaudit.googleapis.com%2Factivity
     AND protoPayload.methodName=SetIamPolicy' ^
@@ -130,7 +130,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud asset get-history \
     --RESOURCE_TYPE=RESOURCE_ID \
     --asset-names=ASSET_NAME_1,ASSET_NAME_2,... \
@@ -141,7 +141,7 @@ gcloud asset get-history \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud asset get-history `
     --RESOURCE_TYPE=RESOURCE_ID `
     --asset-names=ASSET_NAME_1,ASSET_NAME_2,... `
@@ -152,7 +152,7 @@ gcloud asset get-history `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud asset get-history ^
     --RESOURCE_TYPE=RESOURCE_ID ^
     --asset-names=ASSET_NAME_1,ASSET_NAME_2,... ^

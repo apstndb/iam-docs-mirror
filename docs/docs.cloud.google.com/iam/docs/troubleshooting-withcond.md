@@ -16,7 +16,7 @@ An allow policy can be represented in several different forms. Each form is know
 
 In an allow policy that uses version `1` , some role bindings might contain the string `withcond` in a role name, followed by a hash value:
 
-```
+```json
 {
   "bindings": [
     {
@@ -88,7 +88,7 @@ Also, make sure your management tools preserve conditional role grants, rather t
 
 1.  You grant the Create Service Accounts role ( `roles/iam.serviceAccountCreator` ) to the user Mahan on the folder `my-folder` . The allow policy for the folder looks similar to this example:
 
-    ```
+    ```json
     {
       "bindings": [
         {
@@ -107,7 +107,7 @@ Also, make sure your management tools preserve conditional role grants, rather t
 
 3.  You add a condition so that Mahan can create service accounts only during the normal work week, based on the date and time in Berlin, Germany. The updated allow policy looks similar to this example:
 
-    ```
+    ```json
     {
       "bindings": [
         {
@@ -128,7 +128,7 @@ Also, make sure your management tools preserve conditional role grants, rather t
 
 4.  You use a tool to retrieve the updated allow policy. The tool does not specify an allow policy version when it requests the allow policy, so you receive a version `1` allow policy with a modified role name:
 
-    ```
+    ```json
     {
       "bindings": [
         {
@@ -145,9 +145,9 @@ Also, make sure your management tools preserve conditional role grants, rather t
 
 At this point, the management tool might decide that the binding from Mahan to the role `roles/iam.serviceAccountCreator` has disappeared, and that it should restore the original role binding to the allow policy:
 
-Avoid: Additional role binding with no condition
+✗ Avoid: Additional role binding with no condition
 
-```
+```json
 {
   "bindings": [
     {

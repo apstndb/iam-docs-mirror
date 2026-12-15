@@ -22,7 +22,7 @@ EXAMPLES
 
 To create a policy instance called `my-policy` , run:
 
-```
+```bash
 gcloud iam access-policies create my-policy --organization=123 --location=global --details-rules=rule1.json
 ```
 
@@ -91,19 +91,19 @@ Sets `VALUE` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --annotations=string=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --annotations='{"string": "string"}'
 ```
 
 `File Example:`
 
-```
+```bash
 --annotations=path_to_file.(yaml|json)
 ```
 
@@ -176,19 +176,19 @@ If an identifier that was previously set on a policy is soft deleted, then calls
 
 `Shorthand Example:`
 
-```
+```bash
 --details-rules=conditions={string={description=string,expression=string,location=string,title=string}},description=string,effect=string,excludedPrincipals=[string],operation={excludedPermissions=[string],permissions=[string]},principals=[string] --details-rules=conditions={string={description=string,expression=string,location=string,title=string}},description=string,effect=string,excludedPrincipals=[string],operation={excludedPermissions=[string],permissions=[string]},principals=[string]
 ```
 
 `JSON Example:`
 
-```
+```bash
 --details-rules='[{"conditions": {"string": {"description": "string", "expression": "string", "location": "string", "title": "string"}}, "description": "string", "effect": "string", "excludedPrincipals": ["string"], "operation": {"excludedPermissions": ["string"], "permissions": ["string"]}, "principals": ["string"]}]'
 ```
 
 `File Example:`
 
-```
+```bash
 --details-rules=path_to_file.(yaml|json)
 ```
 
@@ -215,6 +215,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam access-policies create
 ```

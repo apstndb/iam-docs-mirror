@@ -71,7 +71,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud pam entitlements search \
     --caller-access-type=grant-approver \
     --location=global \
@@ -80,7 +80,7 @@ gcloud pam entitlements search \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud pam entitlements search `
     --caller-access-type=grant-approver `
     --location=global `
@@ -89,7 +89,7 @@ gcloud pam entitlements search `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud pam entitlements search ^
     --caller-access-type=grant-approver ^
     --location=global ^
@@ -251,7 +251,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam grants search \
     --entitlement=ENTITLEMENT_ID \
     --caller-relationship=CALLER_RELATIONSHIP_TYPE \
@@ -261,7 +261,7 @@ gcloud alpha pam grants search \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam grants search `
     --entitlement=ENTITLEMENT_ID `
     --caller-relationship=CALLER_RELATIONSHIP_TYPE `
@@ -271,7 +271,7 @@ gcloud alpha pam grants search `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam grants search ^
     --entitlement=ENTITLEMENT_ID ^
     --caller-relationship=CALLER_RELATIONSHIP_TYPE ^
@@ -443,7 +443,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud pam grants approve \
     GRANT_ID \
     --entitlement=ENTITLEMENT_ID \
@@ -454,7 +454,7 @@ gcloud pam grants approve \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud pam grants approve `
     GRANT_ID `
     --entitlement=ENTITLEMENT_ID `
@@ -465,7 +465,7 @@ gcloud pam grants approve `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud pam grants approve ^
     GRANT_ID ^
     --entitlement=ENTITLEMENT_ID ^
@@ -635,7 +635,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud pam grants deny \
     GRANT_ID \
     --entitlement=ENTITLEMENT_ID \
@@ -646,7 +646,7 @@ gcloud pam grants deny \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud pam grants deny `
     GRANT_ID `
     --entitlement=ENTITLEMENT_ID `
@@ -657,7 +657,7 @@ gcloud pam grants deny `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud pam grants deny ^
     GRANT_ID ^
     --entitlement=ENTITLEMENT_ID ^

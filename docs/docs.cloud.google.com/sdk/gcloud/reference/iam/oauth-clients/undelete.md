@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command undeletes the OAuth client with the ID `my-oauth-client` in the default project:
 
-```
+```bash
 gcloud iam oauth-clients undelete my-oauth-client --location="global"
 ```
 
@@ -69,6 +69,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam oauth-clients undelete
 ```

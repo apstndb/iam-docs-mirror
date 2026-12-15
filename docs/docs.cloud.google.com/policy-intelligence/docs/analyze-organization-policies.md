@@ -101,7 +101,7 @@ If your resources are protected by a VPC Service Controls service perimeter, you
 
 To get an analysis of how an organization policy constraint is enforced within an organization, use the [`gcloud asset analyze-org-policies` command](https://docs.cloud.google.com/sdk/gcloud/reference/asset/analyze-org-policies) :
 
-```
+```bash
 gcloud asset analyze-org-policies \
     --constraint=CONSTRAINT_NAME  \
     --scope=organizations/ORGANIZATION_ID \
@@ -123,7 +123,7 @@ The YAML response is similar to the following:
 
 #### Sample YAML response
 
-```
+```yaml
 ---
 consolidatedPolicy:
   appliedResource: //cloudresourcemanager.googleapis.com/projects/opa-test-project-1-364621
@@ -160,7 +160,7 @@ GET https://cloudasset.googleapis.com/v1/organizations/ORGANIZATION_ID:analyzeOr
 
 Request JSON body:
 
-```
+```json
 JSON_REQUEST="{
   'constraint': 'CONSTRAINT_NAME',
   'filter': 'FILTER_QUERY',
@@ -185,7 +185,7 @@ The JSON response is similar to the following:
 
 #### Sample JSON response
 
-```
+```json
 {
   "orgPolicyResults": [
     {
@@ -330,7 +330,7 @@ If your resources are protected by a VPC Service Controls service perimeter, you
 
 To get an analysis of how an organization policy constraint is enforced on containers within an organization, use the [`gcloud asset analyze-org-policy-governed-containers` command](https://docs.cloud.google.com/sdk/gcloud/reference/asset/analyze-org-policy-governed-containers) :
 
-```
+```bash
 gcloud asset analyze-org-policy-governed-containers \
     --constraint=CONSTRAINT_NAME  \
     --scope=organizations/ORGANIZATION_ID \
@@ -352,7 +352,7 @@ The YAML response is similar to the following:
 
 #### Sample YAML response
 
-```
+```yaml
 ---
 consolidatedPolicy:
   appliedResource: //cloudresourcemanager.googleapis.com/projects/donghe-project1
@@ -416,7 +416,7 @@ GET https://cloudasset.googleapis.com/v1/organizations/ORGANIZATION_ID:analyzeOr
 
 Request JSON body:
 
-```
+```json
 JSON_REQUEST="{
   'constraint': 'CONSTRAINT_NAME',
   'filter': '"FILTER_QUERY"',
@@ -441,7 +441,7 @@ The JSON response is similar to the following:
 
 #### Sample JSON response
 
-```
+```json
 {
   "governedContainers": [
     {
@@ -637,7 +637,7 @@ If your resources are protected by a VPC Service Controls service perimeter, you
 
 To get an analysis of how an organization policy constraint is enforced on assets within an organization, use the [`gcloud asset analyze-org-policy-governed-assets` command](https://docs.cloud.google.com/sdk/gcloud/reference/asset/analyze-org-policy-governed-assets) :
 
-```
+```bash
 gcloud asset analyze-org-policy-governed-assets \
     --constraint=CONSTRAINT_NAME  \
     --scope=organizations/ORGANIZATION_ID \
@@ -659,7 +659,7 @@ The YAML response is similar to the following:
 
 #### Sample YAML response
 
-```
+```yaml
 ---
 consolidatedPolicy:
   appliedResource: //cloudresourcemanager.googleapis.com/projects/opa-test-project-2
@@ -744,7 +744,7 @@ GET https://cloudasset.googleapis.com/v1/organizations/ORGANIZATION_ID:analyzeOr
 
 Request JSON body:
 
-```
+```json
 JSON_REQUEST="{
   'constraint': 'CONSTRAINT_NAME',
   'filter': 'FILTER_QUERY',
@@ -769,7 +769,7 @@ The JSON response is similar to the following:
 
 #### Sample JSON response
 
-```
+```json
 {
   "governedAssets": [
     {

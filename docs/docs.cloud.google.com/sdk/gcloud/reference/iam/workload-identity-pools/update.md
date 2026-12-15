@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command updates the workload identity pool with the ID `my-workload-identity-pool` :
 
-```
+```bash
 gcloud iam workload-identity-pools update my-workload-identity-pool --location="global" --display-name="My workload pool" --description="My workload pool description" --disabled
 ```
 
@@ -73,7 +73,7 @@ A display name for the pool. Cannot exceed 32 characters.
 
 YAML file with configuration for providing additional trust bundles. Example file format:
 
-```
+```yaml
 inlineTrustConfig:
   additionalTrustBundles:
     example.com:
@@ -100,7 +100,7 @@ At most one of these can be specified:
 
 YAML file with configuration for certificate issuance. Example file format:
 
-```
+```yaml
 inlineCertificateIssuanceConfig:
   caPools:
     us-east1: projects/1234/locations/us-east1/caPools/capoolname
@@ -138,10 +138,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools update
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools update
 ```

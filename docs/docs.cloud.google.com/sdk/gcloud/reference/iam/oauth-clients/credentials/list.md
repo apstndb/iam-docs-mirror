@@ -22,7 +22,7 @@ EXAMPLES
 
 To list all OAuth client credentials in the default project, run:
 
-```
+```bash
 gcloud iam oauth-clients credentials list --location="global" --oauth-client="my-oauth-client"
 ```
 
@@ -80,6 +80,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam oauth-clients credentials list
 ```

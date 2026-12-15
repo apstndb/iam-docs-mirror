@@ -22,7 +22,7 @@ EXAMPLES
 
 To list all service accounts in the current project, run:
 
-```
+```bash
 gcloud iam service-accounts list
 ```
 
@@ -50,10 +50,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts list
 ```
 
-```
+```bash
 gcloud beta iam service-accounts list
 ```

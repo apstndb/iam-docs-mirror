@@ -63,7 +63,7 @@ You can view the following settings for a resource:
 
   #### Linux, macOS, or Cloud Shell
 
-  ```
+  ```bash
   gcloud alpha pam settings describe \
       --location=global \
       -- RESOURCE_TYPE=RESOURCE_ID \
@@ -71,7 +71,7 @@ You can view the following settings for a resource:
 
   #### Windows (PowerShell)
 
-  ```
+  ```bash
   gcloud alpha pam settings describe `
       --location=global `
       -- RESOURCE_TYPE=RESOURCE_ID `
@@ -79,7 +79,7 @@ You can view the following settings for a resource:
 
   #### Windows (cmd.exe)
 
-  ```
+  ```bash
   gcloud alpha pam settings describe ^
       --location=global ^
       -- RESOURCE_TYPE=RESOURCE_ID ^
@@ -123,7 +123,7 @@ You can view the following settings for a resource:
 
   #### Linux, macOS, or Cloud Shell
 
-  ```
+  ```bash
   gcloud alpha pam settings describe-effective \
       --location=global \
       --RESOURCE_TYPE=RESOURCE_ID \
@@ -131,7 +131,7 @@ You can view the following settings for a resource:
 
   #### Windows (PowerShell)
 
-  ```
+  ```bash
   gcloud alpha pam settings describe-effective `
       --location=global `
       --RESOURCE_TYPE=RESOURCE_ID `
@@ -139,7 +139,7 @@ You can view the following settings for a resource:
 
   #### Windows (cmd.exe)
 
-  ```
+  ```bash
   gcloud alpha pam settings describe-effective ^
       --location=global ^
       --RESOURCE_TYPE=RESOURCE_ID ^
@@ -345,7 +345,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam settings export \
     --destination=FILENAME.yaml \
     --location=global \
@@ -354,7 +354,7 @@ gcloud alpha pam settings export \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam settings export `
     --destination=FILENAME.yaml `
     --location=global `
@@ -363,7 +363,7 @@ gcloud alpha pam settings export `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam settings export ^
     --destination=FILENAME.yaml ^
     --location=global ^

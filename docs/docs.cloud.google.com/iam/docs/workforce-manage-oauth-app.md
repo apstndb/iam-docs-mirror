@@ -26,7 +26,7 @@ After you complete these steps, the OAuth-based application can access Google Cl
 
 2.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -69,7 +69,7 @@ To create an OAuth client, do the following:
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients create APP_OAUTH_CLIENT_ID \
     --project=PROJECT_ID \
     --location=global \
@@ -89,7 +89,7 @@ Replace the following:
 
 ### REST
 
-```
+```bash
 curl -X POST \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
@@ -119,7 +119,7 @@ To list registered OAuth clients, run the following command:
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients list \
     --project=PROJECT_ID \
     --location=global
@@ -127,7 +127,7 @@ gcloud iam oauth-clients list \
 
 ### REST
 
-```
+```bash
 curl \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
@@ -143,7 +143,7 @@ To describe an OAuth client, run the following command:
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients describe APP_OAUTH_CLIENT_ID \
     --project PROJECT_ID \
     --location global
@@ -156,7 +156,7 @@ Replace the following:
 
 ### REST
 
-```
+```bash
 curl \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
@@ -175,7 +175,7 @@ To update an OAuth client, run the following command.
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients update APP_OAUTH_CLIENT_ID \
     --project=PROJECT_ID \
     --location=global \
@@ -192,7 +192,7 @@ To update other fields, use flags listed in [`gcloud iam oauth-clients update`](
 
 ### REST
 
-```
+```bash
 curl -d'{"allowedRedirectUris":"REDIRECT_URI"}' \
   -H "Content-Type: application/json" -X PATCH \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -214,7 +214,7 @@ To delete an OAuth client, run the following command:
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients delete APP_OAUTH_CLIENT_ID \
     --project PROJECT_ID \
     --location global
@@ -227,7 +227,7 @@ Replace the following:
 
 ### REST
 
-```
+```bash
 curl -X DELETE \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
@@ -250,7 +250,7 @@ To create an OAuth client credential, run the following command:
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients credentials create APP_OAUTH_CLIENT_CREDENTIAL_ID \
     --oauth-client=APP_OAUTH_CLIENT_ID \
     --display-name='My OAuth client credential' \
@@ -264,7 +264,7 @@ Replace the following:
 
 ### REST
 
-```
+```bash
 curl -X POST \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
@@ -285,7 +285,7 @@ To list OAuth client credentials, run the following command:
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients credentials list \
     --oauth-client=APP_OAUTH_CLIENT_ID \
     --project=PROJECT_ID \
@@ -299,7 +299,7 @@ Replace the following:
 
 ### REST
 
-```
+```bash
 curl \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
@@ -318,7 +318,7 @@ To describe an OAuth client credential, run the following command. You can obtai
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients credentials describe APP_OAUTH_CLIENT_CREDENTIAL_ID \
     --oauth-client=APP_OAUTH_CLIENT_ID \
     --location='global'
@@ -331,7 +331,7 @@ Replace the following:
 
 ### REST
 
-```
+```bash
 curl \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \
@@ -355,7 +355,7 @@ To update an OAuth client credential, run the following command:
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients credentials update APP_OAUTH_CLIENT_CREDENTIAL_ID \
     --client-id=APP_OAUTH_CLIENT_ID \
     --display-name="My new credential name" \
@@ -364,7 +364,7 @@ gcloud iam oauth-clients credentials update APP_OAUTH_CLIENT_CREDENTIAL_ID \
 
 ### REST
 
-```
+```bash
 curl -d'{"displayName":"My new credential name"}' -X PATCH \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -384,7 +384,7 @@ Before you can delete an OAuth client credential, you must disable it. To disabl
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients credentials update APP_OAUTH_CLIENT_CREDENTIAL_ID \
     --oauth-client=APP_OAUTH_CLIENT_ID \
     --disabled \
@@ -400,7 +400,7 @@ Replace the following:
 
 ### REST
 
-```
+```bash
 curl -d'{"disabled":"true"}' \
   -H "Content-Type: application/json" -X PATCH \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
@@ -420,7 +420,7 @@ To delete an OAuth client credential, run the following command:
 
 ### gcloud
 
-```
+```bash
 gcloud iam oauth-clients credentials delete APP_OAUTH_CLIENT_CREDENTIAL_ID \
     --project=PROJECT_ID \
     --oauth-client=APP_OAUTH_CLIENT_ID \
@@ -435,7 +435,7 @@ Replace the following:
 
 ### REST
 
-```
+```bash
 curl -X DELETE \
   -H "Authorization: Bearer $(gcloud auth print-access-token)" \
   -H "Content-Type: application/json" \

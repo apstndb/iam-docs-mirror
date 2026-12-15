@@ -22,7 +22,7 @@ EXAMPLES
 
 To create a new service account key and save the private portion of the key locally, run:
 
-```
+```bash
 gcloud iam service-accounts keys create key.json --iam-account=my-iam-account@my-project.iam.gserviceaccount.com
 ```
 
@@ -38,7 +38,7 @@ The service account for which to create a key.
 
 To list all service accounts in the project, run:
 
-```
+```bash
 gcloud iam service-accounts list
 ```
 
@@ -59,10 +59,10 @@ The option --key-file-type=p12 is available here only for legacy reasons; all ne
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts keys create
 ```
 
-```
+```bash
 gcloud beta iam service-accounts keys create
 ```

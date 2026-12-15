@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 >
 > This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-This topic describes how to *lint* , or validate, your Identity and Access Management (IAM) allow policies.
+You can *lint* , or validate, conditions in your Identity and Access Management (IAM) allow policies to identify syntax and semantic errors that would prevent you from setting the policy. The linter also provides suggestions to help ensure that your conditions have the intended effect.
 
 ## Before you begin
 
@@ -101,7 +101,7 @@ The following example uses a text file that contains the following condition:
 
 `condition.json`
 
-```
+```json
 {
   "title": "1_less_than_2",
   "description": "",
@@ -111,13 +111,13 @@ The following example uses a text file that contains the following condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 The output from the command contains the following:
 
-```
+```yaml
 lintResults:
 - debugMessage: |-
     ERROR: Parse expression:1:3: mismatched input '<EOF>' expecting {'[', '{', '(', '.', '-', '!', 'true', 'false', 'null', NUM_FLOAT, NUM_INT, NUM_UINT, STRING, BYTES, IDENTIFIER}
@@ -147,7 +147,7 @@ Before using any of the request data, make the following replacements:
 
 - `condition` : An [`Expr` object](https://docs.cloud.google.com/iam/docs/reference/rest/v1/Expr) representing the condition to lint. For example:
 
-  ```
+  ```json
   "title": "1_less_than_2",
   "description": "",
   "expression": "1 <"
@@ -339,7 +339,7 @@ This section shows examples of conditions that cause each validation unit to rep
 
 Example condition:
 
-```
+```json
 {
   "title": "1_less_than_2",
   "description": "",
@@ -349,13 +349,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 {}
 ```
 
@@ -363,7 +363,7 @@ Lint result:
 
 Example condition:
 
-```
+```json
 {
   "title": "Condition not compiling",
   "description": "",
@@ -373,13 +373,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: |-
     ERROR: Parse expression:1:4: token recognition error at: '=f'
@@ -396,7 +396,7 @@ lintResults:
 
 Example condition:
 
-```
+```json
 {
   "title": "Condition not compiling",
   "description": "",
@@ -407,13 +407,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: Logical operators count must not be more than 12
   fieldName: condition.expression
@@ -426,7 +426,7 @@ lintResults:
 
 Example condition:
 
-```
+```json
 {
   "title": "Condition not compiling",
   "description": "",
@@ -436,13 +436,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: Ineffective date time value 2000-01-01T00:00:00+00:00 parsed
     from "2000-01-01T00:00:00Z"; condition is effectively False. Time expired
@@ -458,7 +458,7 @@ lintResults:
 
 Example condition:
 
-```
+```json
 {
   "title": "Time function out of range",
   "description": "",
@@ -468,13 +468,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: The value being compared to the specified timestamp function
     (getMonth) must be in range [0, 11].
@@ -489,7 +489,7 @@ lintResults:
 
 Example condition:
 
-```
+```json
 {
   "title": "DRG condition takes non empty list as default value",
   "description": "",
@@ -500,13 +500,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: api.getAttribute call on
     'iam.googleapis.com/modifiedGrantsByRole' can only
@@ -522,7 +522,7 @@ lintResults:
 
 Example condition:
 
-```
+```json
 {
   "title": "Empty time range",
   "description": "",
@@ -532,13 +532,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: The aggregate of time functions [getMonth] results in empty ranges.
   fieldName: condition.expression
@@ -551,7 +551,7 @@ lintResults:
 
 Example condition:
 
-```
+```json
 {
   "title": "hasOnly contains more than constant value",
   "description": "",
@@ -562,13 +562,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: hasOnly() expects an argument of type list containing only const
       values, but a non-const expression was found in the list.
@@ -583,7 +583,7 @@ lintResults:
 
 Example condition:
 
-```
+```json
 {
   "title": "hasOnly contains more than 10 elements",
   "description": "",
@@ -594,13 +594,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: The list argument to hasOnly() cannot have more than 10 elements
   fieldName: condition.expression
@@ -614,7 +614,7 @@ lintResults:
 
 Example condition:
 
-```
+```json
 {
   "title": "Condition with unsupported resource service string",
   "description": "",
@@ -624,13 +624,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: 'resource.service : resourcemanager is not supported. Using this
     value in condition may lead to unintended consequences. Check user guide at
@@ -647,7 +647,7 @@ lintResults:
 
 Example condition:
 
-```
+```json
 {
   "title": "Condition with legacy resource type",
   "description": "",
@@ -657,13 +657,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: 'resource.type : resourcemanager.projects is not supported.
     Using this value in condition may lead to unintended consequences. Check
@@ -680,7 +680,7 @@ lintResults:
 
 Example condition:
 
-```
+```json
 {
   "title": "Condition with restricted attribute",
   "description": "",
@@ -690,13 +690,13 @@ Example condition:
 
 Run command:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --condition-from-file="condition.json"
 ```
 
 Lint result:
 
-```
+```yaml
 lintResults:
 - debugMessage: Condition attribute `request.auth.access_levels` is restricted
     or unsupported. Please check https://cloud.google.com/iam/docs/conditions-overview

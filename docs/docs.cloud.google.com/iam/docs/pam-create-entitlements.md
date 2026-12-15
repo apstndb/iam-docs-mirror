@@ -220,7 +220,7 @@ Before using any of the command data, make the following replacements:
 
 Save the following content in a file called `entitlement.yaml` :
 
-```
+```json
 privilegedAccess:
   gcpIamAccess:
     resourceType: cloudresourcemanager.googleapis.com/RESOURCE_MANAGER_RESOURCE_TYPE
@@ -270,7 +270,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam entitlements create \
     ENTITLEMENT_ID \
     --entitlement-file=entitlement.yaml \
@@ -280,7 +280,7 @@ gcloud alpha pam entitlements create \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam entitlements create `
     ENTITLEMENT_ID `
     --entitlement-file=entitlement.yaml `
@@ -290,7 +290,7 @@ gcloud alpha pam entitlements create `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam entitlements create ^
     ENTITLEMENT_ID ^
     --entitlement-file=entitlement.yaml ^

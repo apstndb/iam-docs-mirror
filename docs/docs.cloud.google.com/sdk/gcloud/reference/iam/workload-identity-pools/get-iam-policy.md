@@ -22,13 +22,13 @@ EXAMPLES
 
 The following command gets the IAM policy for the workload identity pool with ID `my-workload-identity-pool` :
 
-```
+```bash
 gcloud iam workload-identity-pools get-iam-policy my-workload-identity-pool --location="global"
 ```
 
 The following command gets the IAM policy for the workload identity pool with ID `my-workload-identity-pool` and outputs as a JSON which can be edited and used as the policy file input for `set-iam-policy` command:
 
-```
+```bash
 gcloud iam workload-identity-pools get-iam-policy my-workload-identity-pool --location="global" --format=json
 ```
 

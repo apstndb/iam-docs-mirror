@@ -44,7 +44,7 @@ This page describes how to create and manage Identity and Access Management (IAM
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -64,7 +64,7 @@ This page describes how to create and manage Identity and Access Management (IAM
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -84,7 +84,7 @@ This page describes how to create and manage Identity and Access Management (IAM
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -104,7 +104,7 @@ This page describes how to create and manage Identity and Access Management (IAM
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -124,7 +124,7 @@ This page describes how to create and manage Identity and Access Management (IAM
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -521,7 +521,7 @@ If you want to find all the roles that include a specific permission, type the p
 
     `gcloud iam roles describe roles/iam.roleViewer`
 
-    ```
+    ```yaml
     description: Read access to all custom roles in the project.
     etag: AA==
     includedPermissions:
@@ -844,7 +844,7 @@ To create a custom role based on an existing predefined role, do the following:
 
     Create a YAML file that contains the definition for your custom role. The file must be structured in the following way:
 
-    ```
+    ```yaml
     title: ROLE_TITLE
     description: ROLE_DESCRIPTION
     stage: LAUNCH_STAGE
@@ -893,7 +893,7 @@ To create a custom role based on an existing predefined role, do the following:
 
     The following example YAML file demonstrates how to create a role definition:
 
-    ```
+    ```yaml
     title: "My Company Admin"
     description: "My custom role description."
     stage: "ALPHA"
@@ -911,7 +911,7 @@ To create a custom role based on an existing predefined role, do the following:
 
     If the role was created successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     Created role [myCompanyAdmin].
     description: My custom role description.
     etag: BwVkBX0sQD0=
@@ -932,7 +932,7 @@ To create a custom role based on an existing predefined role, do the following:
 
     If the role was created successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     Created role [myCompanyAdmin].
     description: My custom role description.
     etag: BwVkBX0sQD0=
@@ -992,7 +992,7 @@ To create a custom role based on an existing predefined role, do the following:
 
     If the role was created successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     Created role [myCompanyAdmin].
     description: My custom role description.
     etag: BwVkBX0sQD0=
@@ -1014,7 +1014,7 @@ To create a custom role based on an existing predefined role, do the following:
 
     If the role was created successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     Created role [myCompanyAdmin].
     description: My custom role description.
     etag: BwVkBX0sQD0=
@@ -1415,7 +1415,7 @@ When you update a role, first get the role using `roles.get()` , update the role
 
     The `describe` command returns the following output:
 
-    ```
+    ```yaml
     description: ROLE_DESCRIPTION
     etag: ETAG
     includedPermissions:
@@ -1444,7 +1444,7 @@ When you update a role, first get the role using `roles.get()` , update the role
 
     Consider the following example YAML file, which contains the output from the `describe` command for a project-level role and adds two Cloud Storage permissions:
 
-    ```
+    ```yaml
     description: My custom role description.
     etag: BwVkBkbfr70=
     includedPermissions:
@@ -1520,7 +1520,7 @@ When you update a role, first get the role using `roles.get()` , update the role
 
     If the role was updated successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     description: My custom role description.
     etag: BwVkBwDN0lg=
     includedPermissions:
@@ -1542,7 +1542,7 @@ When you update a role, first get the role using `roles.get()` , update the role
 
     If the role was updated successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     description: My custom role description.
     etag: BwVkBwDN0lg=
     includedPermissions:
@@ -1610,7 +1610,7 @@ When you update a role, first get the role using `roles.get()` , update the role
 
     If the role was updated successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     description: My custom role description.
     etag: BwVkBwDN0lg=
     includedPermissions:
@@ -1632,7 +1632,7 @@ When you update a role, first get the role using `roles.get()` , update the role
 
     If the role was updated successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     description: My custom role description.
     etag: BwVkBwDN0lg=
     includedPermissions:
@@ -1995,7 +1995,7 @@ You can disable a custom role by changing its launch stage to `DISABLED` . When 
 
     If the role was updated successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     description: My custom role description.
     etag: BwVkB5NLIQw=
     includedPermissions:
@@ -2015,7 +2015,7 @@ You can disable a custom role by changing its launch stage to `DISABLED` . When 
 
     If the role was updated successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     description: My custom role description.
     etag: BwVkB5NLIQw=
     includedPermissions:
@@ -2814,7 +2814,7 @@ Roles can only be undeleted within 7 days. After 7 days, Google Cloud initiates 
 
     If the role was undeleted successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     description: My custom role description.
     etag: BwVkCAx9W6w=
     includedPermissions:
@@ -2833,7 +2833,7 @@ Roles can only be undeleted within 7 days. After 7 days, Google Cloud initiates 
 
     If the role was undeleted successfully, the command's output is similar to the following:
 
-    ```
+    ```yaml
     description: My custom role description.
     etag: BwVkCAx9W6w=
     includedPermissions:

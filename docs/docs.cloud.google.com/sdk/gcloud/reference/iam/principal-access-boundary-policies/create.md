@@ -22,7 +22,7 @@ EXAMPLES
 
 To create a policy instance called `my-policy` , run:
 
-```
+```bash
 gcloud iam principal-access-boundary-policies create my-policy --organization=123 --location=global
 ```
 
@@ -72,19 +72,19 @@ Sets `VALUE` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --annotations=string=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --annotations='{"string": "string"}'
 ```
 
 `File Example:`
 
-```
+```bash
 --annotations=path_to_file.(yaml|json)
 ```
 
@@ -118,19 +118,19 @@ The following resource types are supported:
 
 `Shorthand Example:`
 
-```
+```bash
 --details-rules=description=string,effect=string,resources=[string] --details-rules=description=string,effect=string,resources=[string]
 ```
 
 `JSON Example:`
 
-```
+```bash
 --details-rules='[{"description": "string", "effect": "string", "resources": ["string"]}]'
 ```
 
 `File Example:`
 
-```
+```bash
 --details-rules=path_to_file.(yaml|json)
 ```
 
@@ -153,6 +153,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam principal-access-boundary-policies create
 ```

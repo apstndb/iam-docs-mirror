@@ -24,7 +24,7 @@ EXAMPLES
 
 To disable a service account from your project, run:
 
-```
+```bash
 gcloud iam service-accounts disable my-iam-account@my-project.iam.gserviceaccount.com
 ```
 
@@ -61,10 +61,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts disable
 ```
 
-```
+```bash
 gcloud beta iam service-accounts disable
 ```

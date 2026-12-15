@@ -22,7 +22,7 @@ EXAMPLES
 
 To simulate a permission change of a member on a resource, run:
 
-```
+```bash
 gcloud iam simulator replay-recent-access projects/project-id path/to/policy_file.json
 ```
 

@@ -10,7 +10,7 @@ data_source: docs.cloud.google.com
 >
 > This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-This guide describes how to create and manage tags for service accounts.
+Users with the correct permissions can view, update, and delete service accounts. To refine which service accounts these users can access, you can attach tags to your service accounts, then add conditions that reference those tags to your allow policies. This document shows you how to attach, list, and detach tags on service accounts.
 
 ## About tags
 

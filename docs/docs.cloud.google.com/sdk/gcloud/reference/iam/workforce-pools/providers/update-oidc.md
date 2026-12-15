@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command updates the OIDC workforce pool provider with the ID `my-workforce-pool-provider` in the workforce pool `my-workforce-pool` . Explicit values for all required and optional parameters are provided:
 
-```
+```bash
 gcloud iam workforce-pools providers update-oidc my-workforce-pool-provider --workforce-pool="my-workforce-pool" --location="global" --display-name="My Workforce Pool Provider" --description="My workforce pool provider description." --disabled --detailed-audit-logging --attribute-mapping="google.subject=assertion.sub" --attribute-condition="true" --client-id="client-id" --client-secret-value="client-secret" --issuer-uri="https://test-idp.com" --web-sso-response-type="code" --web-sso-assertion-claims-behavior="merge-user-info-over-id-token-claims" --web-sso-additional-scopes="groups,photos" --jwk-json-path="path/to/jwk.json"
 ```
 
@@ -77,7 +77,7 @@ The maximum length of the attribute condition expression is 4096 characters. If 
 
 Example: Only allow credentials with a mapped `google.groups` value of `admins` .
 
-```
+```bash
 "'admins' in google.groups"
 ```
 
@@ -127,7 +127,7 @@ The maximum length of an attribute mapping expression is 2048 characters. When e
 
 Example: Map the `sub` claim of the incoming credential to the `subject` Google Cloud IAM attribute.
 
-```
+```json
 {"google.subject": "assertion.sub"}
 ```
 
@@ -159,7 +159,7 @@ The OIDC issuer URI. Must be a valid URI using the 'https' scheme.
 
 Optional file containing JSON Web Key (JWK) public keys. The file format must follow [JWK specifications](https://www.rfc-editor.org/rfc/rfc7517#section-4) . Example file format:
 
-```
+```json
 {
   "keys": [
      {
@@ -240,7 +240,7 @@ Additionally, Workforce Identity Federation automatically adds the following [\`
 
 - `AZURE_AD_GROUPS_ID` : `securityEnabled` filter is applied.
 
-```
+```bash
 The --extended-attributes-filter flag is restricted. We suggest you use SCIM instead.
 ```
 
@@ -307,10 +307,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers update-oidc
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers update-oidc
 ```

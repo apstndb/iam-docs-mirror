@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command creates a workforce pool provider key with the ID `my-key` . Explicit values for all required and optional parameters are provided.
 
-```
+```bash
 gcloud iam workforce-pools providers keys create my-key --location="global" --workforce-pool="my-workforce-pool" --provider="my-provider" --use="ENCRYPTION" --spec="RSA_4096"
 ```
 
@@ -88,10 +88,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers keys create
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers keys create
 ```

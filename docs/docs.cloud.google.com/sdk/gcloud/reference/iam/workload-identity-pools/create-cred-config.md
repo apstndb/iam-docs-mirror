@@ -22,43 +22,43 @@ EXAMPLES
 
 To create a file-sourced credential configuration for your project, run:
 
-```
+```bash
 gcloud iam workload-identity-pools create-cred-config projects/$PROJECT_NUMBER/locations/$REGION/workloadIdentityPools/$WORKLOAD_POOL_ID/providers/$PROVIDER_ID --service-account=$EMAIL --credential-source-file=$PATH_TO_OIDC_ID_TOKEN --output-file=credentials.json
 ```
 
 To create a URL-sourced credential configuration for your project, run:
 
-```
+```bash
 gcloud iam workload-identity-pools create-cred-config projects/$PROJECT_NUMBER/locations/$REGION/workloadIdentityPools/$WORKLOAD_POOL_ID/providers/$PROVIDER_ID --service-account=$EMAIL --credential-source-url=$URL_FOR_OIDC_TOKEN --credential-source-headers=Key=Value --output-file=credentials.json
 ```
 
 To create an executable-source credential configuration for your project, run the following command:
 
-```
+```bash
 gcloud iam workload-identity-pools create-cred-config projects/$PROJECT_NUMBER/locations/$REGION/workloadIdentityPools/$WORKLOAD_POOL_ID/providers/$PROVIDER_ID --executable-command=$EXECUTABLE_COMMAND --executable-timeout-millis=30000 --executable-output-file=$CACHE_FILE --output-file=credentials.json
 ```
 
 To create an AWS-based credential configuration for your project, run:
 
-```
+```bash
 gcloud iam workload-identity-pools create-cred-config projects/$PROJECT_NUMBER/locations/$REGION/workloadIdentityPools/$WORKLOAD_POOL_ID/providers/$PROVIDER_ID --service-account=$EMAIL --aws --enable-imdsv2 --output-file=credentials.json
 ```
 
 To create an Azure-based credential configuration for your project, run:
 
-```
+```bash
 gcloud iam workload-identity-pools create-cred-config projects/$PROJECT_NUMBER/locations/$REGION/workloadIdentityPools/$WORKLOAD_POOL_ID/providers/$PROVIDER_ID --service-account=$EMAIL --azure --app-id-uri=$URI_FOR_AZURE_APP_ID --output-file=credentials.json
 ```
 
 To create an X.509 certificate-based credential configuration for your project, run:
 
-```
+```bash
 gcloud iam workload-identity-pools create-cred-config projects/$PROJECT_NUMBER/locations/$REGION/workloadIdentityPools/$WORKLOAD_POOL_ID/providers/$PROVIDER_ID --service-account=$EMAIL --credential-cert-path=$PATH_TO_CERTIFICATE_FILE --credential-cert-private-key-path=$PATH_TO_PRIVATE_KEY_FILE --output-file=credentials.json
 ```
 
 To create a hybrid file-sourced and X.509 certificate-bound credential configuration with an actor token for your project, run:
 
-```
+```bash
 gcloud iam workload-identity-pools create-cred-config projects/$PROJECT_NUMBER/locations/$REGION/workloadIdentityPools/$WORKLOAD_POOL_ID/providers/$PROVIDER_ID --credential-source-file=$PATH_TO_JSON_TOKENS --credential-source-field-name=$SUBJECT_TOKEN_FIELD --actor-token-field-name=$ACTOR_TOKEN_FIELD --credential-cert-path=$PATH_TO_CERTIFICATE_FILE --credential-cert-private-key-path=$PATH_TO_PRIVATE_KEY_FILE --output-file=credentials.json
 ```
 
@@ -171,10 +171,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools create-cred-config
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools create-cred-config
 ```

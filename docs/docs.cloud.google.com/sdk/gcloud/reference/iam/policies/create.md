@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command creates the IAM policy defined at the resource project `123` of kind `denypolicies` and id `my-deny-policy` from the file `policy.json` :
 
-```
+```bash
 gcloud iam policies create my-deny-policy --attachment-point=cloudresourcemanager.googleapis.com/projects/123 --kind=denypolicies --policy-file=policy.json
 ```
 
@@ -52,10 +52,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam policies create
 ```
 
-```
+```bash
 gcloud beta iam policies create
 ```

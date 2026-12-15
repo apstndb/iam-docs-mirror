@@ -85,10 +85,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts
 ```
 
-```
+```bash
 gcloud beta iam service-accounts
 ```

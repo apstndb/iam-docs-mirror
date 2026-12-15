@@ -104,7 +104,7 @@ gcloud projects get-iam-policy project-id --format=json > filepath
 
 The JSON format of the allow policy is downloaded:
 
-```
+```json
 {
   "bindings": [
     {
@@ -127,7 +127,7 @@ The JSON format of the allow policy is downloaded:
 
 To configure the allow policy with expirable access, add the following highlighted condition expression (replacing the timestamp with your own). The gcloud CLI updates the version automatically:
 
-```
+```json
 {
   "bindings": [
     {
@@ -254,7 +254,7 @@ You should receive a JSON response similar to the following:
 
 **Next, modify the allow policy so that it allows access until a specific time.** Make sure to change the `version` field to the value `3` :
 
-```
+```json
 {
   "version": 3,
   "etag": "BwWKmjvelug=",
@@ -454,7 +454,7 @@ gcloud projects get-iam-policy project-id --format=json > filepath
 
 The JSON format of the allow policy is downloaded:
 
-```
+```json
 {
   "bindings": [
     {
@@ -477,7 +477,7 @@ The JSON format of the allow policy is downloaded:
 
 To configure the allow policy with scheduled access, add the following highlighted condition expression (replacing the timestamp with your own). The gcloud CLI updates the version automatically:
 
-```
+```json
 {
   "bindings": [
     {
@@ -605,7 +605,7 @@ You should receive a JSON response similar to the following:
 
 Add the following highlighted condition expression (replacing the timestamp with your own). Ensure that you've updated the `version` value to `3` :
 
-```
+```json
 {
   "etag": "BwWKmjvelug=",
   "version": 3,

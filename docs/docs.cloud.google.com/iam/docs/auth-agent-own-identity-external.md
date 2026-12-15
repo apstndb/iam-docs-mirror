@@ -73,7 +73,7 @@ Enable Agent Identity when you deploy your agent:
 
 - If you deploy your agent to Agent Runtime on Gemini Enterprise Agent Platform , set `identity_type` to `AGENT_IDENTITY` :
 
-  ```
+  ```python
   remote_app = client.agent_engines.create(
       agent=app,
       config={
@@ -85,7 +85,7 @@ Enable Agent Identity when you deploy your agent:
 
 - If you deploy a containerized agent service to Cloud Run, pass the `--identity-type=agent-identity` flag:
 
-  ```
+  ```bash
   gcloud run deploy SERVICE_NAME \
       --image=IMAGE_URL \
       --identity-type=agent-identity \
@@ -111,7 +111,7 @@ The following examples use the `google-auth` library to request a certificate-bo
 
 ### Python
 
-```
+```python
 from google.auth.transport.requests import AuthorizedSession
 from google.oauth2 import id_token
 
@@ -139,7 +139,7 @@ Replace the following:
 
 ### Python (mTLS)
 
-```
+```python
 from google.auth.transport.requests import AuthorizedSession
 from google.oauth2 import id_token
 
@@ -362,7 +362,7 @@ The following example uses Google Tink ( `tink.jwt` ) to verify an Agent Identit
 
 ### Python
 
-```
+```python
 import tink
 from tink import jwt
 

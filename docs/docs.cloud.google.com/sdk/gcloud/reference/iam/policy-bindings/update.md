@@ -22,7 +22,7 @@ EXAMPLES
 
 To update display name of `my-binding` in organization `123` run:
 
-```
+```bash
 gcloud iam policy-bindings update my-binding --organization=123 --location=global --display-name=new-display-name
 ```
 
@@ -108,19 +108,19 @@ Sets `VALUE` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --annotations=string=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --annotations='{"string": "string"}'
 ```
 
 `File Example:`
 
-```
+```bash
 --annotations=path_to_file.(yaml|json)
 ```
 
@@ -138,19 +138,19 @@ Sets `VALUE` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --update-annotations=string=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --update-annotations='{"string": "string"}'
 ```
 
 `File Example:`
 
-```
+```bash
 --update-annotations=path_to_file.(yaml|json)
 ```
 
@@ -162,19 +162,19 @@ Clear annotations value and set to empty map.
 `--remove-annotations` = `REMOVE_ANNOTATIONS`  
 Remove existing value from map annotations. Sets `remove_annotations` value. `Shorthand Example:`
 
-```
+```bash
 --remove-annotations=string,string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --remove-annotations=["string"]
 ```
 
 `File Example:`
 
-```
+```bash
 --remove-annotations=path_to_file.(yaml|json)
 ```
 
@@ -182,7 +182,7 @@ Represents a textual expression in the Common Expression Language (CEL) syntax. 
 
 Example (Comparison):
 
-```
+```bash
 title: "Summary size limit"
 description: "Determines if a summary is less than 100 chars"
 expression: "document.summary.size() < 100"
@@ -190,7 +190,7 @@ expression: "document.summary.size() < 100"
 
 Example (Equality):
 
-```
+```bash
 title: "Requestor is owner"
 description: "Determines if requestor is the document owner"
 expression: "document.owner == request.auth.claims.email"
@@ -198,7 +198,7 @@ expression: "document.owner == request.auth.claims.email"
 
 Example (Logic):
 
-```
+```bash
 title: "Public documents"
 description: "Determine whether the document should be publicly visible"
 expression: "document.type != 'private' && document.type != 'internal'"
@@ -206,7 +206,7 @@ expression: "document.type != 'private' && document.type != 'internal'"
 
 Example (Data Manipulation):
 
-```
+```bash
 title: "Notification string"
 description: "Create a notification string with a timestamp."
 expression: "'New message received at ' + string(document.create_time)"
@@ -248,6 +248,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam policy-bindings update
 ```

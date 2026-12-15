@@ -42,7 +42,7 @@ This page explains how to list and get service account keys using the Google Clo
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -62,7 +62,7 @@ This page explains how to list and get service account keys using the Google Clo
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -82,7 +82,7 @@ This page explains how to list and get service account keys using the Google Clo
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -102,7 +102,7 @@ This page explains how to list and get service account keys using the Google Clo
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -122,7 +122,7 @@ This page explains how to list and get service account keys using the Google Clo
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -502,7 +502,7 @@ Use the gcloud CLI or the REST API. This data is not available in the Google Clo
 
 Run the [`gcloud beta iam service-accounts keys get-public-key`](https://docs.cloud.google.com/sdk/gcloud/reference/beta/iam/service-accounts/keys/get-public-key) command:
 
-```
+```bash
 gcloud beta iam service-accounts keys get-public-key KEY_ID \
     --iam-account=SA_NAME@PROJECT_ID.iam.gserviceaccount.com \
     --output-file=FILENAME
@@ -519,7 +519,7 @@ By default, the public key data is saved in X.509 PEM format. To get the raw pub
 
 For example, the following command gets the public key data for the key `c97cc34494c07c9b483701f28368f20145b9ef97` , which belongs to the service account `my-service-account@my-project.iam.gserviceaccount.com` , then saves the public key data to the file `public_key.pem` :
 
-```
+```bash
 gcloud beta iam service-accounts keys get-public-key \
     c97cc34494c07c9b483701f28368f20145b9ef97 \
     --iam-account=my-service-account@my-project.iam.gserviceaccount.com \
@@ -530,7 +530,7 @@ gcloud beta iam service-accounts keys get-public-key \
 
 Run the [`gcloud iam service-accounts keys list`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/keys/list) command:
 
-```
+```bash
 gcloud iam service-accounts keys list --iam-account=SA_NAME \
     --filter="name~KEY_ID" --format=json
 ```
@@ -542,7 +542,7 @@ Provide the following values:
 
 For example, the following command gets metadata for the key `c97cc34494c07c9b483701f28368f20145b9ef97` , which belongs to the service account `my-service-account@my-project.iam.gserviceaccount.com` :
 
-```
+```bash
 gcloud iam service-accounts keys list \
     --iam-account=my-service-account@my-project.iam.gserviceaccount.com \
     --filter="name~c97cc34494c07c9b483701f28368f20145b9ef97" --format=json

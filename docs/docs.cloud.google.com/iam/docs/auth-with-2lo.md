@@ -106,7 +106,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
 1.  Create the auth provider:
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors create AUTH_PROVIDER_NAME \
         --location="LOCATION" \
         --two-legged-oauth-client-id="CLIENT_ID" \
@@ -116,7 +116,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
 2.  Verify that your auth provider appears in the list and its state is `ENABLED` :
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors list \
        --project="PROJECT_ID" \
        --location="LOCATION"
@@ -126,7 +126,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
     1.  Grant access to your deployed agent's SPIFFE ID (Agent Identity):
 
-        ```
+        ```bash
         gcloud alpha agent-identity connectors add-iam-policy-binding AUTH_PROVIDER_NAME \
             --project="PROJECT_ID" \
             --location="LOCATION" \
@@ -136,7 +136,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
     2.  Grant access to your personal user account for local development and testing ( `adk web` ):
 
-        ```
+        ```bash
         gcloud alpha agent-identity connectors add-iam-policy-binding AUTH_PROVIDER_NAME \
             --project="PROJECT_ID" \
             --location="LOCATION" \
@@ -165,7 +165,7 @@ To authenticate your agent, you can use the ADK.
 
 Reference the auth provider in your agent's code by using the MCP toolset in the ADK.
 
-```
+```python
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
 from google.adk.integrations.agent_identity import GcpAuthProvider, GcpAuthProviderScheme
@@ -200,7 +200,7 @@ agent = LlmAgent(
 
 Reference the auth provider in your agent's code using an authenticated function tool in the ADK.
 
-```
+```python
 import httpx
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
@@ -267,7 +267,7 @@ vertex_app = agent_engines.AdkApp(app_name=app)
 
 Reference the auth provider in your agent's code using the Agent Registry MCP toolset in the ADK.
 
-```
+```python
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
 from google.adk.integrations.agent_identity import GcpAuthProvider
@@ -321,14 +321,14 @@ To test your agent locally in a virtual environment, install the following neces
 
 1.  Create and activate a virtual environment:
 
-    ```
+    ```bash
     python3 -m venv env
     source env/bin/activate
     ```
 
 2.  Install the required packages:
 
-    ```
+    ```bash
     pip install google-cloud-aiplatform[agent_engines,adk] google-adk[agent-identity]
     ```
 
@@ -338,7 +338,7 @@ When you deploy your agent to Google Cloud, make sure that Agent Identity is ena
 
 If you're deploying to Agent Runtime on Gemini Enterprise Agent Platform , use the `identity_type=AGENT_IDENTITY` flag:
 
-```
+```python
 import vertexai
 from vertexai import types
 from vertexai.agent_engines import AdkApp

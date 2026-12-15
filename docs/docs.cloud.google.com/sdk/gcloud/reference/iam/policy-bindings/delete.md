@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete `my-binding` instance in organization `123` run:
 
-```
+```bash
 gcloud iam policy-bindings delete my-binding --organization=123 --location=global
 ```
 
@@ -100,6 +100,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam policy-bindings delete
 ```

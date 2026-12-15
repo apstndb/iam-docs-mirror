@@ -39,7 +39,7 @@ Grant the new IAM roles on mirrored auth provider resources so that your agents 
 
 For example, if you granted the **Connector User** ( `roles/iamconnectors.user` ) role to your agent's SPIFFE ID on the legacy **`connectors`**` / `` AUTH_PROVIDER_NAME` resource, grant the **Agent Identity User** ( `roles/agentidentity.user` ) role on the new **`authProviders`**` / `` AUTH_PROVIDER_NAME` resource:
 
-```
+```bash
 gcloud agent-identity auth-providers add-iam-policy-binding \
     AUTH_PROVIDER_NAME \
     --project="PROJECT_ID" \
@@ -60,7 +60,7 @@ Update your agent code to reference the new `authProviders/` resource hierarchy 
 
     **Legacy configuration** :
 
-    ```
+    ```python
     auth_scheme = GcpAuthProviderScheme(
         name="projects/PROJECT_ID/locations/LOCATION/connectors/AUTH_PROVIDER_NAME"
     )
@@ -68,7 +68,7 @@ Update your agent code to reference the new `authProviders/` resource hierarchy 
 
     **New configuration** :
 
-    ```
+    ```python
     auth_scheme = GcpAuthProviderScheme(
         name="projects/PROJECT_ID/locations/LOCATION/authProviders/AUTH_PROVIDER_NAME"
     )
@@ -84,7 +84,7 @@ After you update your IAM allow policies and deploy your agent code, verify that
 
 After you migrate all active workflows, disable the legacy service in your project:
 
-```
+```bash
 gcloud services disable iamconnectors.googleapis.com \
     --project="PROJECT_ID"
 ```

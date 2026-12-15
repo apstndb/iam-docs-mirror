@@ -22,7 +22,7 @@ EXAMPLES
 
 To undelete a SCIM tenant with ID `my-tenant` under provider `my-okta-provider` in pool `my-pool` located in `global` :
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants undelete my-tenant --location=global --workforce-pool=my-pool --provider=my-okta-provider
 ```
 
@@ -75,10 +75,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers scim-tenants undelete
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers scim-tenants undelete
 ```

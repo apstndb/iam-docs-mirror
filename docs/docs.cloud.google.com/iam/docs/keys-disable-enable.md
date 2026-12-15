@@ -40,7 +40,7 @@ This page explains how to disable and enable service account keys using the Goog
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -90,7 +90,7 @@ Replace the following values:
 - `SA_NAME` : The name of the service account that the key belongs to.
 - `PROJECT_ID` : Your Google Cloud project ID.
 
-```
+```bash
 gcloud iam service-accounts keys disable KEY_ID \
     --iam-account=SA_NAME@PROJECT_ID.iam.gserviceaccount.com \
     --project=PROJECT_ID
@@ -222,7 +222,7 @@ Replace the following values:
 - `SA_NAME` : The name of the service account that the key belongs to.
 - `PROJECT_ID` : Your Google Cloud project ID.
 
-```
+```bash
 gcloud iam service-accounts keys enable KEY_ID \
     --iam-account=SA_NAME@PROJECT_ID.iam.gserviceaccount.com\
     --project=PROJECT_ID

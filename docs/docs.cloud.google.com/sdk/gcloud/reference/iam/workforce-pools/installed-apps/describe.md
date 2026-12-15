@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe an installed app with ID `my-installed-app` in the workforce pool `my-workforce-pool` , run:
 
-```
+```bash
 gcloud iam workforce-pools installed-apps describe my-installed-app --workforce-pool="my-workforce-pool" --location="global"
 ```
 
@@ -69,6 +69,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools installed-apps describe
 ```

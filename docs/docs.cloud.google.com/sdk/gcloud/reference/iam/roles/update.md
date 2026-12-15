@@ -22,13 +22,13 @@ EXAMPLES
 
 To update the role `ProjectUpdater` from a YAML file, run:
 
-```
+```bash
 gcloud iam roles update ProjectUpdater --organization=123 --file=role_file_path
 ```
 
 To update the role `ProjectUpdater` with flags, run:
 
-```
+```bash
 gcloud iam roles update ProjectUpdater --project=myproject --permissions=permission1,permission2
 ```
 
@@ -85,10 +85,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam roles update
 ```
 
-```
+```bash
 gcloud beta iam roles update
 ```

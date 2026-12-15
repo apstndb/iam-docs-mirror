@@ -69,10 +69,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers
 ```

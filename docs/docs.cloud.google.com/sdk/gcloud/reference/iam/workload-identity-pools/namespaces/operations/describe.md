@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command describes the long-running workload identity pool namespace operation with the ID `my-operation` :
 
-```
+```bash
 gcloud iam workload-identity-pools namespaces operations describe my-operation --workload-identity-pool="my-workload-identity-pool" --namespace="my-namespace" --location="global"
 ```
 

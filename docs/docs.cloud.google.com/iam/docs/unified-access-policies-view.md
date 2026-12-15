@@ -122,21 +122,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam access-policies list --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID \
     --location=global --format=FORMAT
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam access-policies list --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID `
     --location=global --format=FORMAT
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam access-policies list --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID ^
     --location=global --format=FORMAT
 ```
@@ -351,7 +351,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam access-policies describe UAP_ID \
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID \
     --location=global --format=FORMAT
@@ -359,7 +359,7 @@ gcloud iam access-policies describe UAP_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam access-policies describe UAP_ID `
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID `
     --location=global --format=FORMAT
@@ -367,7 +367,7 @@ gcloud iam access-policies describe UAP_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam access-policies describe UAP_ID ^
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID ^
     --location=global --format=FORMAT
@@ -540,7 +540,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam access-policies search-policy-bindings UAP_ID \
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID \
     --location=global --format=FORMAT
@@ -548,7 +548,7 @@ gcloud iam access-policies search-policy-bindings UAP_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam access-policies search-policy-bindings UAP_ID `
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID `
     --location=global --format=FORMAT
@@ -556,7 +556,7 @@ gcloud iam access-policies search-policy-bindings UAP_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam access-policies search-policy-bindings UAP_ID ^
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID ^
     --location=global --format=FORMAT
@@ -720,7 +720,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policy-bindings search-target-policy-bindings \
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID \
     --target=TARGET_RESOURCE \
@@ -729,7 +729,7 @@ gcloud iam policy-bindings search-target-policy-bindings \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policy-bindings search-target-policy-bindings `
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID `
     --target=TARGET_RESOURCE `
@@ -738,7 +738,7 @@ gcloud iam policy-bindings search-target-policy-bindings `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policy-bindings search-target-policy-bindings ^
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID ^
     --target=TARGET_RESOURCE ^
@@ -901,7 +901,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policy-bindings list --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID \
     --location=global \
     --filter=policyKind:ACCESS \
@@ -910,7 +910,7 @@ gcloud iam policy-bindings list --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RE
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policy-bindings list --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID `
     --location=global `
     --filter=policyKind:ACCESS `
@@ -919,7 +919,7 @@ gcloud iam policy-bindings list --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RE
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policy-bindings list --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID ^
     --location=global ^
     --filter=policyKind:ACCESS ^
@@ -1086,7 +1086,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policy-bindings describe BINDING_ID \
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID \
     --location=global --format=FORMAT
@@ -1094,7 +1094,7 @@ gcloud iam policy-bindings describe BINDING_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policy-bindings describe BINDING_ID `
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID `
     --location=global --format=FORMAT
@@ -1102,7 +1102,7 @@ gcloud iam policy-bindings describe BINDING_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policy-bindings describe BINDING_ID ^
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID ^
     --location=global --format=FORMAT

@@ -38,7 +38,7 @@ You can configure federation for continuous integration and continuous delivery 
 
     3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-        ```
+        ```bash
         gcloud auth application-default login
         ```
 

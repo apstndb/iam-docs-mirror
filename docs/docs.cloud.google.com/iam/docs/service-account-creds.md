@@ -136,12 +136,12 @@ If you enforce these constraints because you are using [workload identity federa
 
 By default, when you create a user-managed service account key, the key never expires. You can change this default by setting an expiry time for all newly created keys in your project, folder, or organization. An expiry time specifies the number of hours for which a newly created key is valid.
 
-Use expiry times when you need temporary access to a system that requires a service account key. For example, use expiry times when you're doing the following:
+👍 Use expiry times when you need temporary access to a system that requires a service account key. For example, use expiry times when you're doing the following:
 
 - Developing code in a non-production environment for an application that can only authenticate with service account keys
 - Using a third-party tool that can only authenticate with service account keys
 
-Avoid using expiry times for these scenarios:
+👎 Avoid using expiry times for these scenarios:
 
 - Production workloads. In production, an expired service account key could cause an accidental outage. Instead, use keys that do not expire, and manage their lifecycle with key rotation.
 - Non-production workloads that need permanent access, such as a continuous integration (CI) pipeline.

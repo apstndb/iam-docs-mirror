@@ -22,7 +22,7 @@ EXAMPLES
 
 To get the public key for some key ID for some service account (to validate a blob or JWT signature, for example), run:
 
-```
+```bash
 gcloud beta iam service-accounts keys get-public-key keyid --output-file=key-file --iam-account=my-iam-account@my-project.iam.gserviceaccount.com
 ```
 
@@ -54,6 +54,6 @@ NOTES
 
 This command is currently in beta and might change without notice. This variant is also available:
 
-```
+```bash
 gcloud alpha iam service-accounts keys get-public-key
 ```

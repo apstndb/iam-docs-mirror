@@ -50,6 +50,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam principal-access-boundary-policies
 ```

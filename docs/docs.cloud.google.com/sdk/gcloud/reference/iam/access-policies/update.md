@@ -22,7 +22,7 @@ EXAMPLES
 
 To update display name of `my-policy` in organization `123` , run:
 
-```
+```bash
 gcloud iam access-policies update my-policy --organization=123 --location=global --display-name=new-display-name
 ```
 
@@ -112,19 +112,19 @@ Sets `VALUE` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --annotations=string=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --annotations='{"string": "string"}'
 ```
 
 `File Example:`
 
-```
+```bash
 --annotations=path_to_file.(yaml|json)
 ```
 
@@ -142,19 +142,19 @@ Sets `VALUE` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --update-annotations=string=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --update-annotations='{"string": "string"}'
 ```
 
 `File Example:`
 
-```
+```bash
 --update-annotations=path_to_file.(yaml|json)
 ```
 
@@ -166,19 +166,19 @@ Clear annotations value and set to empty map.
 `--remove-annotations` = `REMOVE_ANNOTATIONS`  
 Remove existing value from map annotations. Sets `remove_annotations` value. `Shorthand Example:`
 
-```
+```bash
 --remove-annotations=string,string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --remove-annotations=["string"]
 ```
 
 `File Example:`
 
-```
+```bash
 --remove-annotations=path_to_file.(yaml|json)
 ```
 
@@ -258,19 +258,19 @@ If an identifier that was previously set on a policy is soft deleted, then calls
 
 `Shorthand Example:`
 
-```
+```bash
 --details-rules=conditions={string={description=string,expression=string,location=string,title=string}},description=string,effect=string,excludedPrincipals=[string],operation={excludedPermissions=[string],permissions=[string]},principals=[string] --details-rules=conditions={string={description=string,expression=string,location=string,title=string}},description=string,effect=string,excludedPrincipals=[string],operation={excludedPermissions=[string],permissions=[string]},principals=[string]
 ```
 
 `JSON Example:`
 
-```
+```bash
 --details-rules='[{"conditions": {"string": {"description": "string", "expression": "string", "location": "string", "title": "string"}}, "description": "string", "effect": "string", "excludedPrincipals": ["string"], "operation": {"excludedPermissions": ["string"], "permissions": ["string"]}, "principals": ["string"]}]'
 ```
 
 `File Example:`
 
-```
+```bash
 --details-rules=path_to_file.(yaml|json)
 ```
 
@@ -342,19 +342,19 @@ If an identifier that was previously set on a policy is soft deleted, then calls
 
 `Shorthand Example:`
 
-```
+```bash
 --add-details-rules=conditions={string={description=string,expression=string,location=string,title=string}},description=string,effect=string,excludedPrincipals=[string],operation={excludedPermissions=[string],permissions=[string]},principals=[string] --add-details-rules=conditions={string={description=string,expression=string,location=string,title=string}},description=string,effect=string,excludedPrincipals=[string],operation={excludedPermissions=[string],permissions=[string]},principals=[string]
 ```
 
 `JSON Example:`
 
-```
+```bash
 --add-details-rules='[{"conditions": {"string": {"description": "string", "expression": "string", "location": "string", "title": "string"}}, "description": "string", "effect": "string", "excludedPrincipals": ["string"], "operation": {"excludedPermissions": ["string"], "permissions": ["string"]}, "principals": ["string"]}]'
 ```
 
 `File Example:`
 
-```
+```bash
 --add-details-rules=path_to_file.(yaml|json)
 ```
 
@@ -428,19 +428,19 @@ If an identifier that was previously set on a policy is soft deleted, then calls
 
 `Shorthand Example:`
 
-```
+```bash
 --remove-details-rules=conditions={string={description=string,expression=string,location=string,title=string}},description=string,effect=string,excludedPrincipals=[string],operation={excludedPermissions=[string],permissions=[string]},principals=[string] --remove-details-rules=conditions={string={description=string,expression=string,location=string,title=string}},description=string,effect=string,excludedPrincipals=[string],operation={excludedPermissions=[string],permissions=[string]},principals=[string]
 ```
 
 `JSON Example:`
 
-```
+```bash
 --remove-details-rules='[{"conditions": {"string": {"description": "string", "expression": "string", "location": "string", "title": "string"}}, "description": "string", "effect": "string", "excludedPrincipals": ["string"], "operation": {"excludedPermissions": ["string"], "permissions": ["string"]}, "principals": ["string"]}]'
 ```
 
 `File Example:`
 
-```
+```bash
 --remove-details-rules=path_to_file.(yaml|json)
 ```
 
@@ -458,6 +458,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam access-policies update
 ```

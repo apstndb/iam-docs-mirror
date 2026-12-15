@@ -24,19 +24,19 @@ EXAMPLES
 
 To list custom roles for the organization `12345` , run:
 
-```
+```bash
 gcloud iam roles list --organization=12345
 ```
 
 To list custom roles for the project `myproject` , run:
 
-```
+```bash
 gcloud iam roles list --project=myproject
 ```
 
 To list all predefined roles, run:
 
-```
+```bash
 gcloud iam roles list
 ```
 
@@ -79,10 +79,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam roles list
 ```
 
-```
+```bash
 gcloud beta iam roles list
 ```

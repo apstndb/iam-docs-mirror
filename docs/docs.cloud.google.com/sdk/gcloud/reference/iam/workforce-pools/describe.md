@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command describes a workforce pool with ID `my-workforce-pool` :
 
-```
+```bash
 gcloud iam workforce-pools describe my-workforce-pool --location=global
 ```
 
@@ -63,10 +63,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools describe
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools describe
 ```

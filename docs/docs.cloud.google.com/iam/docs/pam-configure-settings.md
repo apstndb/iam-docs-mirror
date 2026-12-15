@@ -66,7 +66,7 @@ Before using any of the command data, make the following replacements:
 
 Save the following content in a file called `filename.yaml` :
 
-```
+```json
 emailNotificationSettings:
   customNotificationBehavior:
     adminNotifications:
@@ -91,7 +91,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam settings update \
     --location=global \
     --RESOURCE_TYPE=RESOURCE_ID \
@@ -100,7 +100,7 @@ gcloud alpha pam settings update \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam settings update `
     --location=global `
     --RESOURCE_TYPE=RESOURCE_ID `
@@ -109,7 +109,7 @@ gcloud alpha pam settings update `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam settings update ^
     --location=global ^
     --RESOURCE_TYPE=RESOURCE_ID ^
@@ -319,7 +319,7 @@ Before using any of the command data, make the following replacements:
 
 Save the following content in a file called `filename.yaml` :
 
-```
+```json
 emailNotificationSettings:
   customNotificationBehavior:
     adminNotifications:
@@ -344,7 +344,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam settings update \
     --location=global \
     --RESOURCE_TYPE=RESOURCE_ID \
@@ -353,7 +353,7 @@ gcloud alpha pam settings update \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam settings update `
     --location=global `
     --RESOURCE_TYPE=RESOURCE_ID `
@@ -362,7 +362,7 @@ gcloud alpha pam settings update `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam settings update ^
     --location=global ^
     --RESOURCE_TYPE=RESOURCE_ID ^

@@ -29,7 +29,7 @@ You can use the methods described in this document on headless machines.
 
 4.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -55,7 +55,7 @@ Run the following command to create a login configuration file:
 
 ### Linux and macOS
 
-```
+```bash
 gcloud iam workforce-pools create-login-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --output-file=LOGIN_CONFIG_PATH
@@ -63,7 +63,7 @@ gcloud iam workforce-pools create-login-config \
 
 ### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workforce-pools create-login-config `
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID `
     --output-file=LOGIN_CONFIG_PATH
@@ -81,7 +81,7 @@ The login configuration file contains the endpoints used by the gcloud CLI to en
 
 The login configuration file content looks similar to the following:
 
-```
+```json
 {
   "universe_domain": "googleapis.com",
   "universe_cloud_web_domain": "cloud.google",
@@ -107,7 +107,7 @@ To use the login configuration file with an environment variable, complete the f
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud auth login
     ```
 
@@ -121,13 +121,13 @@ To use the login configuration file with a gcloud CLI configuration property, co
 
 1.  Set the active gcloud CLI configuration's `auth/login_config_file` property to the login configuration file's path with the following command:
 
-    ```
+    ```bash
     gcloud config set auth/login_config_file LOGIN_CONFIG_PATH
     ```
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud auth login
     ```
 
@@ -135,7 +135,7 @@ To use the login configuration file with a gcloud CLI configuration property, co
 
 To stop using the login configuration file for `gcloud auth login` commands, unset the property with the following command:
 
-```
+```bash
 gcloud config unset auth/login_config_file
 ```
 
@@ -145,7 +145,7 @@ To use the login configuration file directly with the `gcloud auth login` comman
 
 - If you used the `--activate` flag when you created the login configuration file, run the following command:
 
-  ```
+  ```bash
   gcloud auth login
   ```
 
@@ -153,14 +153,14 @@ To use the login configuration file directly with the `gcloud auth login` comman
 
   ### Linux and macOS
 
-  ```
+  ```bash
   gcloud auth login \
       --login-config=LOGIN_CONFIG_PATH
   ```
 
   ### Windows (PowerShell)
 
-  ```
+  ```bash
   gcloud auth login `
       --login-config=LOGIN_CONFIG_PATH
   ```
@@ -194,7 +194,7 @@ When you use file-sourced credentials, tokens are loaded from a file. Another pr
 
 To generate the configuration file with a file-sourced credential, execute the following command:
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --subject-token-type=urn:ietf:params:oauth:token-type:id_token \
@@ -214,7 +214,7 @@ The principal must have `serviceusage.services.use` permission on this project.
 
 Running the command produces an OIDC IdP config file similar to the following:
 
-```
+```json
 {
   "type": "external_account",
   "audience": "//iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID",
@@ -233,7 +233,7 @@ When you use URL-sourced credentials, tokens are loaded from a local server with
 
 To generate a configuration file with a URL-sourced credential, execute the following command:
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --subject-token-type=urn:ietf:params:oauth:token-type:id_token \
@@ -251,7 +251,7 @@ Replace the following:
 
 Running the command produces an OIDC IdP config file similar to the following:
 
-```
+```json
 {
   "type": "external_account",
   "audience": "//iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID",
@@ -329,7 +329,7 @@ To enable this credential sourcing method with the client libraries, the `GOOGLE
 
 To generate the configuration file with an executable-sourced credential, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --subject-token-type=urn:ietf:params:oauth:token-type:id_token  \
@@ -351,7 +351,7 @@ Replace the following:
 
 Running the command produces an OIDC IdP config file similar to the following:
 
-```
+```json
 {
   "type": "external_account",
   "audience": "//iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID",
@@ -408,7 +408,7 @@ The environment variables are also the same for interactive and non-interactive 
 
 To generate an interactive executable-sourced credential, add the parameter `--executable-interactive-timeout-millis` and the parameter `--executable-output-file` .
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --subject-token-type=urn:ietf:params:oauth:token-type:id_token  \
@@ -430,7 +430,7 @@ Replace the following:
 
 Running the command produces an OIDC IdP config file similar to the following:
 
-```
+```json
 {
   "type": "external_account",
   "audience": "//iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID",
@@ -465,7 +465,7 @@ Assertions are loaded from a file. Another process must refresh this file with a
 
 > **Note:** You must pass the `--subject-token-type=urn:ietf:params:oauth:token-type:saml2` flag when you generate the configuration file.
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --output-file=federation_config.json \
@@ -547,7 +547,7 @@ To enable this credential sourcing method with the client libraries, set the `GO
 
 To generate the configuration file with a executable-sourced credential, execute the following command:
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --subject-token-type=urn:ietf:params:oauth:token-type:saml2  \
@@ -569,7 +569,7 @@ Replace the following:
 
 Running the command produces a SAML IdP config file that is similar to the following:
 
-```
+```json
 {
   "type": "external_account",
   "audience": "//iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID",
@@ -624,7 +624,7 @@ The environment variables are also the same as a non-interactive executable-sour
 
 To generate an interactive executable-sourced credential, add the parameter `--executable-interactive-timeout-millis` .
 
-```
+```bash
 gcloud iam workforce-pools create-cred-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --subject-token-type=urn:ietf:params:oauth:token-type:saml2  \
@@ -646,7 +646,7 @@ Replace the following:
 
 Running the command produces a SAML IdP config file similar to the following:
 
-```
+```json
 {
   "type": "external_account",
   "audience": "//iam.googleapis.com/locations/global/workforcePools/<var>WORKFORCE_POOL_ID<var>/providers/<var>WORKFORCE_PROVIDER_ID</var>",
@@ -668,7 +668,7 @@ Running the command produces a SAML IdP config file similar to the following:
 
 To sign in, run the following command:
 
-```
+```bash
 gcloud auth login --cred-file=/path/to/config.json
 ```
 
@@ -702,7 +702,7 @@ Support for Workforce Identity Federation in the bq tool is available in [versio
 
 The [Google Cloud Client Libraries for C++](https://github.com/googleapis/google-cloud-cpp) support Workforce Identity Federation in version 2.31.0 or later for REST-based client libraries, and when built with version 1.42.0 or later of [gRPC](https://github.com/grpc/grpc) for gRPC-based client libraries (using a `ChannelCredentials` object created by calling `grpc::GoogleDefaultCredentials()` ).
 
-```
+```c++
 auto creds = grpc::GoogleDefaultCredentials();
 
 // Create a channel, stub and make RPC calls (same as in the previous example)
@@ -731,7 +731,7 @@ Support for Workforce Identity Federation in the gcloud CLI is available in [ver
 
 Cloud Client Libraries for Go support Workforce Identity Federation when you use version v0.1.0 or later of the [`cloud.google.com/go/auth` module](https://pkg.go.dev/cloud.google.com/go/auth) or version v0.0.0-20211005180243-6b3c2da341f1 or later of the [`golang.org/x/oauth2` module](https://pkg.go.dev/golang.org/x/oauth2) .
 
-```
+```go
 import (
   "context"
   "fmt"
@@ -768,7 +768,7 @@ for {
 
 Cloud Client Libraries for Java support Workforce Identity Federation when you use version 1.2.0 or later of the [`com.google.auth:google-auth-library-oauth2-http` artifact](https://search.maven.org/artifact/com.google.auth/google-auth-library-oauth2-http) .
 
-```
+```java
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.storage.Storage;
 import com.google.cloud.storage.StorageOptions;
@@ -787,7 +787,7 @@ Cloud Client Libraries for Node.js support Workforce Identity Federation when yo
 
 Unlike workload identity pools, workforce identity pools are associated with an organization and not a Google Cloud project. When you create a `GoogleAuth` object, you must specify a project ID. For more information, see the [README for the `google-auth-library` package](https://github.com/googleapis/google-auth-library-nodejs#using-external-identities) .
 
-```
+```javascript
 const auth = new GoogleAuth({
   scopes: 'https://www.googleapis.com/auth/cloud-platform',
   // Specify a project ID.
@@ -810,7 +810,7 @@ Cloud Client Libraries for PHP support Workforce Identity Federation when you us
 
 Cloud Client Libraries for Python support Workforce Identity Federation when you use version 2.3.0 or later of the [`google-auth` package](https://github.com/googleapis/google-cloud-python/tree/main/packages/google-auth) .
 
-```
+```python
 from google.cloud import storage
 import google.auth
 
@@ -839,7 +839,7 @@ For Looker integrations, to obtain an authorization code from the authorization 
 
 You can also call the Google Cloud Security Token Service API to exchange your external credentials for Google Cloud access tokens by running the following command:
 
-```
+```bash
 curl https://sts.googleapis.com/v1/token \
     --data-urlencode "audience=//iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID" \
     --data-urlencode "grant_type=urn:ietf:params:oauth:grant-type:token-exchange" \
@@ -871,7 +871,7 @@ Replace the following:
 
 The response is similar to the following:
 
-```
+```json
 {
   "access_token": "ya29.dr.AaT61Tc6Ntv1ktbGkaQ9U_MQfiQw...",
   "issued_token_type": "urn:ietf:params:oauth:token-type:access_token",
@@ -888,7 +888,7 @@ If your credentials have expired, then no new Google Cloud tokens are issued, an
 
 You can terminate your session by executing the following command:
 
-```
+```bash
 gcloud auth revoke
 ```
 
@@ -896,7 +896,7 @@ To revoke all active sessions and short-lived credentials for a workforce pool s
 
 `gcloud` supports multiple user sessions. To get the list of sessions, including the session that is currently active, execute the following command:
 
-```
+```bash
 gcloud auth list
 ```
 
@@ -911,7 +911,7 @@ ACTIVE    ACCOUNT
 
 To switch to a different session and set it as active, execute the following command:
 
-```
+```bash
 gcloud config set account principal://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/subject/SUBJECT_ID
 ```
 

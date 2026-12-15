@@ -82,7 +82,7 @@ You can review and apply dataset-level role recommendations with the Google Clou
 
 To list your dataset-level recommendations, run the [`gcloud recommender recommendations list`](https://docs.cloud.google.com/sdk/gcloud/reference/recommender/recommendations/list) command, filtering for only BigQuery dataset recommendations:
 
-```
+```bash
 gcloud recommender recommendations list \
     --location=LOCATION \
     --recommender=google.iam.policy.Recommender \
@@ -98,7 +98,7 @@ Replace the following values:
 
 The response is similar to the following example. In this example, all users with the Editor role on the project `my-project` ( `projectEditor:my-project` ) have the BigQuery Data Editor role ( `roles/bigquery.dataEditor` ) on the dataset `dataset-1` . However, this role hasn't been used in the past 90 days. As a result, the role recommendation suggests that you revoke the role:
 
-```
+```json
 [
   {
     "associatedInsights": [
@@ -215,7 +215,7 @@ Review each recommendation carefully and consider when it was last refreshed and
 
 1.  Use the [`gcloud recommender recommendations mark-claimed` command](https://docs.cloud.google.com/sdk/gcloud/reference/recommender/recommendations/mark-claimed) to change the recommendation's state to `CLAIMED,` which prevents the recommendation from changing while you apply it:
 
-    ```
+    ```bash
     gcloud recommender recommendations mark-claimed \
         RECOMMENDATION_ID \
         --location=LOCATION \
@@ -237,7 +237,7 @@ Review each recommendation carefully and consider when it was last refreshed and
 
     If the command succeeds, the response shows the recommendation in a `CLAIMED` state, as shown in the following example. For clarity, the example omits most fields:
 
-    ```
+    ```json
     ...
     "priority": "P1",
     "recommenderSubtype": "REMOVE_ROLE_BIGQUERY_DATASET",
@@ -251,7 +251,7 @@ Review each recommendation carefully and consider when it was last refreshed and
 
 3.  Update the recommendation's state to `SUCCEEDED` , if you were able to apply the recommendation, or `FAILED` , if you could not apply the recommendation:
 
-    ```
+    ```bash
     gcloud recommender recommendations COMMAND \
         RECOMMENDATION_ID \
         --location=LOCATION \
@@ -274,7 +274,7 @@ Review each recommendation carefully and consider when it was last refreshed and
 
     For example, if you marked the recommendation as having succeeded, the response shows the recommendation in a `SUCCEEDED` state. For clarity, this example omits most fields:
 
-    ```
+    ```json
     ...
     "priority": "P1",
     "recommenderSubtype": "REMOVE_ROLE_BIGQUERY_DATASET",

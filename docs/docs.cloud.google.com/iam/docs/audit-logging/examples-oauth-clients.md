@@ -22,7 +22,7 @@ IAM can generate audit logs when you create and manage OAuth clients. To enable 
 
 The log entry is similar to the following:
 
-```
+```json
 {
   "logName": "projects/PROJECT_NUMBER/logs/cloudaudit.googleapis.com%2Factivity",
   "protoPayload": {
@@ -58,7 +58,7 @@ This log entry includes the following values, which you can use to filter logs:
 
 The log entry is similar to the following:
 
-```
+```json
 {
   "logName": "projects/PROJECT_NUMBER/logs/cloudaudit.googleapis.com%2Factivity",
   "protoPayload": {

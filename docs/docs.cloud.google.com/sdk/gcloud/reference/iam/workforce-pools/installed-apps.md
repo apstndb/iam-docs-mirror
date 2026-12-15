@@ -50,6 +50,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools installed-apps
 ```

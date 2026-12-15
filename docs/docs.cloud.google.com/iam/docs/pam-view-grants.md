@@ -87,7 +87,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam grants search \
     --entitlement=ENTITLEMENT_ID \
     --caller-relationship=CALLER_RELATIONSHIP_TYPE \
@@ -97,7 +97,7 @@ gcloud alpha pam grants search \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam grants search `
     --entitlement=ENTITLEMENT_ID `
     --caller-relationship=CALLER_RELATIONSHIP_TYPE `
@@ -107,7 +107,7 @@ gcloud alpha pam grants search `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam grants search ^
     --entitlement=ENTITLEMENT_ID ^
     --caller-relationship=CALLER_RELATIONSHIP_TYPE ^
@@ -278,7 +278,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam grants list \
     --entitlement=ENTITLEMENT_ID \
     --location=global \
@@ -287,7 +287,7 @@ gcloud alpha pam grants list \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam grants list `
     --entitlement=ENTITLEMENT_ID `
     --location=global `
@@ -296,7 +296,7 @@ gcloud alpha pam grants list `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam grants list ^
     --entitlement=ENTITLEMENT_ID ^
     --location=global ^
@@ -463,7 +463,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam grants describe \
     GRANT_ID \
     --entitlement=ENTITLEMENT_ID \
@@ -473,7 +473,7 @@ gcloud alpha pam grants describe \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam grants describe `
     GRANT_ID `
     --entitlement=ENTITLEMENT_ID `
@@ -483,7 +483,7 @@ gcloud alpha pam grants describe `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam grants describe ^
     GRANT_ID ^
     --entitlement=ENTITLEMENT_ID ^

@@ -40,7 +40,7 @@ After you enable audit logs for Data Access activity, IAM generates an audit log
 
 The following example shows an audit log entry for a request to exchange a token. In this example, a Microsoft Azure token was exchanged for a federated token:
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Fdata_access",
   "protoPayload": {
@@ -133,7 +133,7 @@ After you enable IAM audit logs for Data Access activity, IAM generates an audit
 
 The following example shows an audit log entry for a request to generate a short-lived OAuth 2.0 access token for a service account. In this example, the request was authenticated with federated credentials, and the short-lived credentials were created for the service account `my-service-account@my-project.iam.gserviceaccount.com` :
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Fdata_access",
   "protoPayload": {
@@ -174,7 +174,7 @@ For example, suppose that the user `jamie@example.com` creates a federated token
 
 The user then creates a new Pub/Sub topic, using the short-lived credentials to impersonate the service account. Pub/Sub generates a log entry that identifies the service account, as well as the subject of the token from the IdP:
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Factivity",
   "protoPayload": {

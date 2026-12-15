@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete an service account from your project, run:
 
-```
+```bash
 gcloud iam service-accounts delete my-iam-account@my-project.iam.gserviceaccount.com
 ```
 
@@ -41,10 +41,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts delete
 ```
 
-```
+```bash
 gcloud beta iam service-accounts delete
 ```

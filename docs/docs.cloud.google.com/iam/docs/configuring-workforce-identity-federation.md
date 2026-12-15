@@ -16,7 +16,7 @@ For provider-specific instructions, see [Configure Microsoft Entra ID-based Work
 
 2.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -58,7 +58,7 @@ To create the pool, execute the following command:
 
 To create the workforce identity pool, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools create WORKFORCE_POOL_ID \
     --organization=ORGANIZATION_ID \
     --display-name="DISPLAY_NAME" \
@@ -396,7 +396,7 @@ To create a workforce identity pool provider using the OIDC protocol, do the fol
 
 2.  Set the audience for SAML assertions. It is usually the `SP Entity ID` field in your IdP configuration. You must set it to the following URL:
 
-    ```
+    ```html
     https://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID
     ```
 
@@ -404,7 +404,7 @@ To create a workforce identity pool provider using the OIDC protocol, do the fol
 
     - To set up browser-based sign-in through the Google Cloud console or another browser-based sign-in method, enter following URL:
 
-      ```
+      ```html
       https://auth.cloud.google/signin-callback/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID
       ```
 
@@ -416,7 +416,7 @@ To create a workforce identity pool provider using the OIDC protocol, do the fol
 
     - To set up programmatic sign-in through your IdP, enter the following URL:
 
-      ```
+      ```html
       localhost
       ```
 
@@ -432,7 +432,7 @@ To create a workforce identity pool provider using the OIDC protocol, do the fol
 
 To configure the SAML provider using the gcloud CLI, do the following:
 
-```
+```bash
   gcloud iam workforce-pools providers create-saml WORKFORCE_PROVIDER_ID \
       --workforce-pool=WORKFORCE_POOL_ID \
       --display-name="DISPLAY_NAME" \
@@ -494,7 +494,7 @@ This section guides you through creating an asymmetric key pair that enables wor
 
 Google Cloud uses the private key to decrypt the SAML assertions that your IdP issues. To create an asymmetric key pair for use with SAML encryption, run the following command. To learn more, see [Supported SAML encryption algorithms](https://docs.cloud.google.com/iam/docs/configuring-workforce-identity-federation#supported-saml-encryption-algorithms) .
 
-```
+```bash
 gcloud iam workforce-pools providers keys create KEY_ID \
     --workforce-pool WORKFORCE_POOL_ID \
     --provider WORKFORCE_PROVIDER_ID \
@@ -512,7 +512,7 @@ Replace the following:
 
 After the key pair is created, to download the public key into a certificate file, execute the following command. Only workforce identity federation has access to the private key.
 
-```
+```bash
 gcloud iam workforce-pools providers keys describe KEY_ID \
     --workforce-pool WORKFORCE_POOL_ID \
     --provider WORKFORCE_PROVIDER_ID \
@@ -538,7 +538,7 @@ After you configure your IdP to encrypt SAML assertions, we recommend that you c
 
 To delete SAML encryption keys run the following command:
 
-```
+```bash
 gcloud iam workforce-pools providers keys delete KEY_ID \
       --workforce-pool WORKFORCE_POOL_ID \
       --provider WORKFORCE_PROVIDER_ID \
@@ -601,7 +601,7 @@ To update your IdP's signing keys, do the following:
 
     To update the workforce identity pool provider with the SAML metadata, execute the following command.
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers update-saml WORKFORCE_PROVIDER_ID \
         --workforce-pool=WORKFORCE_POOL_ID \
         --idp-metadata-path=SAML_METADATA_FILE_PATH \
@@ -624,7 +624,7 @@ The following steps are optional, but we recommend that you perform them as a be
 
 3.  Update the workforce identity pool provider resource using the SAML metadata document. Google Cloud refuses assertions that are signed with the expired signing key. To update the document, execute the following command:
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers update-saml WORKFORCE_PROVIDER_ID \
         --workforce-pool=WORKFORCE_POOL_ID \
         --idp-metadata-path=SAML_METADATA_FILE_PATH \
@@ -766,7 +766,7 @@ You can grant roles to principals, such as single identities, groups of identiti
 
 To grant a role on a project to a principal, execute the following command:
 
-```
+```bash
 gcloud projects add-iam-policy-binding PROJECT_ID \
     --role="ROLE" \
     --member="PRINCIPAL"
@@ -780,7 +780,7 @@ Replace the following:
 
 In the example that follows, the command grants the Storage Admin role ( `roles/storage.admin` ) to all identities within the group `GROUP_ID` :
 
-```
+```bash
 gcloud projects add-iam-policy-binding my-project \
     --role="roles/storage.admin" \
     --member="principalSet://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/group/GROUP_ID"

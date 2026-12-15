@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command reads an IAM policy defined in a JSON file `policy.json` and sets it for the workforce pool with ID `my-workforce-pool` :
 
-```
+```bash
 gcloud iam workforce-pools set-iam-policy my-workforce-pool policy.json --location=global
 ```
 

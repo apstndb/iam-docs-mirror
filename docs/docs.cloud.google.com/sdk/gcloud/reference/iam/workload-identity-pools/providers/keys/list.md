@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists all keys in the workload identity pool provider, including soft-deleted keys:
 
-```
+```bash
 gcloud iam workload-identity-pools providers keys list --workload-identity-pool="my-workload-identity-pool" --provider="my-provider" --location="global" --show-deleted
 ```
 

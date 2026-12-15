@@ -131,7 +131,7 @@ Before using any of the command data, make the following replacements:
 
 - `FILE_PATH` : The path to a JSON file containing the UAP rule details. Each rule should have the following format:
 
-  ```
+  ```json
   {
     "description": "DESCRIPTION",
     "effect": "EFFECT",
@@ -178,7 +178,7 @@ Before using any of the command data, make the following replacements:
 
   - `CONDITIONS` : Optional. The conditions under which the rule applies. Use the following format:
 
-    ```
+    ```json
     "conditions": {
       "SERVICE": {
         "title": "CONDITION_TITLE",
@@ -201,7 +201,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam access-policies create UAP_ID \
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID \
     --location=global --display-name=DISPLAY_NAME \
@@ -210,7 +210,7 @@ gcloud iam access-policies create UAP_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam access-policies create UAP_ID `
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID `
     --location=global --display-name=DISPLAY_NAME `
@@ -219,7 +219,7 @@ gcloud iam access-policies create UAP_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam access-policies create UAP_ID ^
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID ^
     --location=global --display-name=DISPLAY_NAME ^
@@ -250,7 +250,7 @@ Before using any of the request data, make the following replacements:
 
 - `UAP_RULES` : A list of UAP rules, which define the access to grant or deny and the principals to grant or deny access to. A UAP can have up to 100 rules. Each rule has the following format:
 
-  ```
+  ```json
   {
     "description": "DESCRIPTION",
     "effect": "EFFECT",
@@ -297,7 +297,7 @@ Before using any of the request data, make the following replacements:
 
   - `CONDITIONS` : Optional. The conditions under which the rule applies. Use the following format:
 
-    ```
+    ```json
     "conditions": {
       "SERVICE": {
         "title": "CONDITION_TITLE",
@@ -438,7 +438,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policy-bindings create BINDING_ID \
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID --location=global \
     --policy="POLICY_PARENT_RESOURCE/locations/global/accessPolicies/UAP_ID" \
@@ -448,7 +448,7 @@ gcloud iam policy-bindings create BINDING_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policy-bindings create BINDING_ID `
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID --location=global `
     --policy="POLICY_PARENT_RESOURCE/locations/global/accessPolicies/UAP_ID" `
@@ -458,7 +458,7 @@ gcloud iam policy-bindings create BINDING_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policy-bindings create BINDING_ID ^
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID --location=global ^
     --policy="POLICY_PARENT_RESOURCE/locations/global/accessPolicies/UAP_ID" ^

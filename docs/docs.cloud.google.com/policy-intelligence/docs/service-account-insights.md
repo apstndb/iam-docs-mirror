@@ -62,7 +62,7 @@ Before you run the command, replace the following values:
 
 - `PROJECT_ID` : The ID of the project that you want to list insights for.
 
-```
+```bash
 gcloud recommender insights list --insight-type=google.iam.serviceAccount.Insight \
     --project=PROJECT_ID \
     --location=global
@@ -70,7 +70,7 @@ gcloud recommender insights list --insight-type=google.iam.serviceAccount.Insigh
 
 The output lists all of the service account insights for your project. For example:
 
-```
+```yaml
 INSIGHT_ID                            CATEGORY  INSIGHT_STATE  LAST_REFRESH_TIME     SEVERITY  INSIGHT_SUBTYPE        DESCRIPTION
 446303ba-2a14-49cc-b9fa-e2d2499d4f82  SECURITY  ACTIVE         2022-05-24T07:00:00Z  LOW       SERVICE_ACCOUNT_USAGE  Service account sa-1@my-project.iam.gserviceaccount.com was inactive.
 4cfd82c3-7320-4dc6-9b67-ca0756bbd54c  SECURITY  ACTIVE         2022-05-24T07:00:00Z  LOW       SERVICE_ACCOUNT_USAGE  Service account sa-2@my-project.iam.gserviceaccount.com was inactive.
@@ -186,7 +186,7 @@ Use the [`gcloud recommender insights describe`](https://docs.cloud.google.com/s
 - `INSIGHT_ID` : The ID of the insight that you want to view. To find the ID, [list the insights](https://docs.cloud.google.com/policy-intelligence/docs/service-account-insights#list-insights) for your project.
 - `PROJECT_ID` : The ID of the project that you want to manage insights for.
 
-```
+```bash
 gcloud recommender insights describe INSIGHT_ID \
     --insight-type=google.iam.serviceAccount.Insight \
     --project=PROJECT_ID \
@@ -195,7 +195,7 @@ gcloud recommender insights describe INSIGHT_ID \
 
 The output shows the insight in detail. For example,the following insight indicates that the service account `sa-1@my-project.iam.gserviceaccount.com` has not authenticated since October 11, 2020.
 
-```
+```yaml
 category: SECURITY
 content:
   email: sa-1@my-project.iam.gserviceaccount.com
@@ -358,7 +358,7 @@ Use the [`gcloud recommender insights mark-accepted`](https://docs.cloud.google.
   1.  [Get the insight](https://docs.cloud.google.com/policy-intelligence/docs/service-account-insights#get-insight) using the `gcloud recommender insights describe` command.
   2.  Find and copy the `etag` value from the output, including the enclosing quotes. For example, `"d3cdec23cc712bd0"` .
 
-```
+```bash
 gcloud recommender insights mark-accepted INSIGHT_ID \
     --insight-type=google.iam.serviceAccount.Insight \
     --project=PROJECT_ID \
@@ -368,7 +368,7 @@ gcloud recommender insights mark-accepted INSIGHT_ID \
 
 The output shows the insight, now with the state of `ACCEPTED` :
 
-```
+```yaml
 category: SECURITY
 content:
   email: sa-1@my-project.iam.gserviceaccount.com

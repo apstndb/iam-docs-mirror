@@ -152,7 +152,7 @@ The attribute condition for a workload identity pool provider can use the `asser
 
 The following example only allows requests from identities that have a specific AWS role:
 
-```
+```bash
 attribute.aws_role == "ROLE_MAPPING"
 ```
 

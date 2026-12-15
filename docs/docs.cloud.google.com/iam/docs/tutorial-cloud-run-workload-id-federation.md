@@ -84,7 +84,7 @@ To simulate an outside workload, you can use a VM with [Jenkins installed](https
 
 2.  Install Java:
 
-    ```
+    ```bash
     $ sudo apt update
     $ sudo apt install openjdk-11-jre
     $ java -version
@@ -92,7 +92,7 @@ To simulate an outside workload, you can use a VM with [Jenkins installed](https
 
 3.  Install Jenkins:
 
-    ```
+    ```bash
     curl -fsSL https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key | sudo tee \
     /usr/share/keyrings/jenkins-keyring.asc > /dev/null
     echo deb [signed-by=/usr/share/keyrings/jenkins-keyring.asc] \
@@ -260,7 +260,7 @@ This section describes how to configure the OpenID Connect plugin for Jenkins.
 
     The following is an example of Keycloak JSON:
 
-    ```
+    ```json
     {
         "realm":"master"
         "auth-server-url":"AUTHSERVERURL"
@@ -283,7 +283,7 @@ To send a JWT from Keycloak to Google Cloud, you must install the Cloud Client L
 
 1.  On the Jenkins server, install Python. The following steps show how to install python3:
 
-    ```
+    ```bash
     sudo apt update
     sudo apt install software-properties-common
     sudo add-apt-repository ppa:deadsnakes/ppa
@@ -293,7 +293,7 @@ To send a JWT from Keycloak to Google Cloud, you must install the Cloud Client L
 
 2.  Install pip3 so that you can download and import [Cloud Client Libraries](https://docs.cloud.google.com/apis/docs/cloud-client-libraries) :
 
-    ```
+    ```bash
     pip3 –version
     sudo apt update
     sudo apt install python3-pip
@@ -302,13 +302,13 @@ To send a JWT from Keycloak to Google Cloud, you must install the Cloud Client L
 
 3.  Install the [Cloud Client Libraries for Python](https://developers.google.com/docs/api/how-tos/libraries#python) using pip3:
 
-    ```
+    ```bash
     pip3 install –upgrade google-api-python-client google-auth-httplib2 google-auth-oauthlib
     ```
 
     For example:
 
-    ```
+    ```bash
     pip3 install --upgrade google-api-python-client google-auth-httplib2 google-auth-oauthlib
     Collecting google-api-python-client
         Downloading google_api_python_client-2.42.0-py2.py3-none-any.whl (8.3 MB)
@@ -329,7 +329,7 @@ This section describes the steps that you must complete to ensure that your Goog
 
 1.  In Google Cloud, create a [service account](https://docs.cloud.google.com/iam/docs/service-accounts) so that the microservice on Cloud Run can access the permissions that are attached to it. For example, to create a service account using [gcloud CLI](https://docs.cloud.google.com/sdk/docs/install-sdk#deb) , you do the following:
 
-    ```
+    ```bash
     gcloud iam service-accounts create cloudrun-oidc \
       –-description="cloud run oidc sa"  \
       –-display-name="cloudrun-oidc"
@@ -339,7 +339,7 @@ This section describes the steps that you must complete to ensure that your Goog
 
 2.  Create a [workload identity pool](https://docs.cloud.google.com/iam/docs/configuring-workload-identity-federation#create_the_workload_identity_pool_and_provider) . To create a pool using [gcloud CLI](https://docs.cloud.google.com/sdk/docs/install-sdk#deb) , run the following:
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools create cloudrun-oidc-pool \
       --location="global" \
       —-description="cloudrun-oidc" \
@@ -348,7 +348,7 @@ This section describes the steps that you must complete to ensure that your Goog
 
 3.  Create a workload identity pool provider for OpenID Connect:
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools providers create-oidc cloud-run-provider \
       --workload-identity-pool="cloudrun-oidc-pool" \
       --issuer-uri="VAR_LINK_TO_ENDPOINT" \
@@ -363,7 +363,7 @@ This section describes the steps that you must complete to ensure that your Goog
 
 1.  On your VM that runs Keycloak, download the token to a text file. For example, on Linux, run the following:
 
-    ```
+    ```bash
     curl -L -X POST 'https://IP_FOR_KEYCLOAK:8080/auth/realms/master/protocol/openid-connect/token' -H 'Content-Type: application/x-www-form-urlencoded' \
       --data-urlencode 'client_id=jenks' \
       --data-urlencode 'grant_type=password' \
@@ -388,7 +388,7 @@ This section describes the steps that you must complete to ensure that your Goog
 
 3.  On the VM, create your credentials file:
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools create-cred-config \
     projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/cloudrun-oidc-pool/providers/cloud-run/provider \
       --output-file=sts-creds.json \
@@ -424,7 +424,7 @@ This section describes the steps that you must complete to ensure that your Goog
 
 5.  Create a role binding for the user to impersonate the service account:
 
-    ```
+    ```bash
     gcloud iam service-accounts add-iam-policy-binding SERVICE_ACCOUNT \
         --role roles/iam.workloadIdentityUser \
         --member "principal://iam.googleapis.com/projects/$PROJECT_NUMBER/locations/global/workloadIdentityPools/cloudrun-oidc-pool/subject/USER_EMAIL
@@ -438,7 +438,7 @@ This section describes the steps that you must complete to ensure that your Goog
 
 6.  Allow the service account to access the Cloud Run service:
 
-    ```
+    ```bash
     gcloud run services add-iam-policy-binding SERVICE_NAME
       --member-"serviceAccount:SERVICE_ACCOUNT" \
       --role="roles/run.invoker"
@@ -454,7 +454,7 @@ This section describes the steps that you must complete to ensure that your Goog
 
 7.  Generate an ID token:
 
-    ```
+    ```bash
     #!/usr/bin/python
     from google.auth import credentials
     from google.cloud import iam_credentials_v1

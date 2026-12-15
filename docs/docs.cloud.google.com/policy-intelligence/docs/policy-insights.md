@@ -74,7 +74,7 @@ Before you run the command, replace the following values:
 - `RESOURCE_TYPE` : The resource type that you want to list insights for. Use the value `project` , `folder` , or `organization` .
 - `RESOURCE_ID` : The ID of the project, folder, or organization that you want to list insights for.
 
-```
+```bash
 gcloud recommender insights list --insight-type=google.iam.policy.Insight \
     --RESOURCE_TYPE=RESOURCE_ID \
     --location=global
@@ -82,7 +82,7 @@ gcloud recommender insights list --insight-type=google.iam.policy.Insight \
 
 The output lists all of the policy insights for your project, folder, or organization. For example:
 
-```
+```yaml
 INSIGHT_ID                            CATEGORY  INSIGHT_STATE  LAST_REFRESH_TIME     SEVERITY  INSIGHT_SUBTYPE    DESCRIPTION
 00133c0b-5431-4b30-9172-7c903aa4af24  SECURITY  ACTIVE         2022-05-24T07:00:00Z  LOW       PERMISSIONS_USAGE  9 of the permissions in this role binding were used in the past 90 days.
 0161f2eb-acb7-4a5e-ad52-50284beaa312  SECURITY  ACTIVE         2022-05-24T07:00:00Z  LOW       PERMISSIONS_USAGE  0 of the permissions in this role binding were used in the past 90 days.
@@ -254,7 +254,7 @@ Use the [`gcloud recommender insights describe`](https://docs.cloud.google.com/s
 - `RESOURCE_TYPE` : The resource type that you want to manage insights for. Use the value `project` , `folder` , or `organization` .
 - `RESOURCE_ID` : The ID of the project, folder, or organization that you want to manage insights for.
 
-```
+```bash
 gcloud recommender insights describe INSIGHT_ID \
     --insight-type=google.iam.policy.Insight \
     --RESOURCE_TYPE=RESOURCE_ID \
@@ -263,7 +263,7 @@ gcloud recommender insights describe INSIGHT_ID \
 
 The output shows the insight in detail. For example, the following insight indicates that `my-service-account@my-project.iam.gserviceaccount.com` has used zero permissions from the Viewer role ( `roles/viewer` ) in the past 90 days:
 
-```
+```yaml
 associatedRecommendations:
 - recommendation: projects/123456789012/locations/global/recommenders/google.iam.policy.Recommender/recommendations/0573b702-96a5-4622-a916-c762e7b0731f
 category: SECURITY
@@ -525,7 +525,7 @@ Use the [`gcloud recommender insights mark-accepted`](https://docs.cloud.google.
   1.  [Get the insight](https://docs.cloud.google.com/policy-intelligence/docs/policy-insights#get-insight) using the `gcloud recommender insights describe` command.
   2.  Find and copy the `etag` value from the output, including the enclosing quotes. For example, `"d3cdec23cc712bd0"` .
 
-```
+```bash
 gcloud recommender insights mark-accepted INSIGHT_ID \
     --insight-type=google.iam.policy.Insight \
     --RESOURCE_TYPE=RESOURCE_ID \
@@ -535,7 +535,7 @@ gcloud recommender insights mark-accepted INSIGHT_ID \
 
 The output shows the insight, now with the state of `ACCEPTED` :
 
-```
+```yaml
 associatedRecommendations:
 - recommendation: projects/123456789012/locations/global/recommenders/google.iam.policy.Recommender/recommendations/0573b702-96a5-4622-a916-c762e7b0731f
 category: SECURITY

@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command updates the IAM policy `my-deny-policy` , which is attached to the resource project `123` and has the etag `abc` :
 
-```
+```bash
 gcloud iam policies update my-deny-policy --attachment-point=cloudresourcemanager.googleapis.com/projects/123 --kind=denypolicies --policy-file=policy.json --etag=abc
 ```
 
@@ -57,10 +57,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam policies update
 ```
 
-```
+```bash
 gcloud beta iam policies update
 ```

@@ -57,7 +57,7 @@ To list the dates of the most recent authentication activities for all of your s
 
 To list the most recent authentication activities for your service accounts or keys, use the `gcloud policy-intelligence query-activity` command:
 
-```
+```bash
 gcloud policy-intelligence query-activity --activity-type=ACTIVITY_TYPE \
     --project=PROJECT_ID --limit=LIMIT
 ```
@@ -70,7 +70,7 @@ Replace the following values:
 
 The response is similar to the following, which lists recent usage times for a project's service accounts:
 
-```
+```yaml
 ---
 activity:
   lastAuthenticatedTime: '2021-04-27T07:00:00Z'
@@ -222,7 +222,7 @@ The results page shows the most recent usage for the service accounts. To learn 
 
 To get the most recent authentication activity for specific service accounts, use the `gcloud policy-intelligence query-activity` command with a filter:
 
-```
+```bash
 gcloud policy-intelligence query-activity --activity-type=serviceAccountLastAuthentication \
     --project=PROJECT_ID \
     --query-filter='FILTER'
@@ -236,13 +236,13 @@ Replace the following values:
 
   To filter for a single service account, use a filter with the following format:
 
-  ```
+  ```bash
   activities.full_resource_name="//iam.googleapis.com/projects/PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT_EMAIL"
   ```
 
   To filter for multiple service accounts, use `OR` to specify multiple acceptable full resource names:
 
-  ```
+  ```bash
   activities.full_resource_name="//iam.googleapis.com/projects/PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT_1_EMAIL" OR activities.full_resource_name="//iam.googleapis.com/projects/PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT_2_EMAIL"
   ```
 
@@ -250,7 +250,7 @@ Replace the following values:
 
 The response describes the most recent usage for the service accounts:
 
-```
+```yaml
 ---
 activity:
   lastAuthenticatedTime: '2021-04-27T07:00:00Z'
@@ -279,13 +279,13 @@ Before using any of the request data, make the following replacements:
 
   To filter for a single service account, use a filter with the following format:
 
-  ```
+  ```bash
   activities.full_resource_name%3D%22%2F%2Fiam.googleapis.com%2Fprojects%2FPROJECT_ID%2FserviceAccounts%2FSERVICE_ACCOUNT_EMAIL%22
   ```
 
   To filter for multiple service accounts, use `%20OR%20` to specify multiple acceptable full resource names:
 
-  ```
+  ```bash
   activities.full_resource_name%3D%22%2F%2Fiam.googleapis.com%2Fprojects%2FPROJECT_ID%2FserviceAccounts%2FSERVICE_ACCOUNT_1_EMAIL%22%20OR%20activities.full_resource_name%3D%22%2F%2Fiam.googleapis.com%2Fprojects%2FPROJECT_ID%2FserviceAccounts%2FSERVICE_ACCOUNT_2_EMAIL%22
   ```
 
@@ -398,7 +398,7 @@ The results page shows the most recent usage for the service account keys. To le
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud iam service-accounts keys list --iam-account=SERVICE_ACCOUNT_EMAIL
     ```
 
@@ -406,7 +406,7 @@ The results page shows the most recent usage for the service account keys. To le
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud iam service-accounts keys list --iam-account=SERVICE_ACCOUNT_EMAIL
     ```
 
@@ -414,7 +414,7 @@ The results page shows the most recent usage for the service account keys. To le
 
     > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-    ```
+    ```bash
     gcloud iam service-accounts keys list --iam-account=SERVICE_ACCOUNT_EMAIL
     ```
 
@@ -434,13 +434,13 @@ Before using any of the command data, make the following replacements:
 
   To filter for a single service account key, use a filter with the following format:
 
-  ```
+  ```bash
   activities.full_resource_name="//iam.googleapis.com/projects/PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT_EMAIL/keys/KEY_ID"
   ```
 
   To filter for multiple service account keys, use `OR` to specify multiple acceptable full resource names:
 
-  ```
+  ```bash
   activities.full_resource_name="//iam.googleapis.com/projects/PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT_1_EMAIL/keys/KEY_ID_1" OR activities.full_resource_name="//iam.googleapis.com/projects/PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT_2_EMAIL/keys/KEY_ID_2"
   ```
 
@@ -452,7 +452,7 @@ Execute the following command:
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud policy-intelligence query-activity --activity-type=serviceAccountKeyLastAuthentication \
     --project=PROJECT_ID \
     --query-filter='FILTER'
@@ -462,7 +462,7 @@ gcloud policy-intelligence query-activity --activity-type=serviceAccountKeyLastA
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud policy-intelligence query-activity --activity-type=serviceAccountKeyLastAuthentication `
     --project=PROJECT_ID `
     --query-filter='FILTER'
@@ -474,7 +474,7 @@ gcloud policy-intelligence query-activity --activity-type=serviceAccountKeyLastA
 
 > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-```
+```bash
 gcloud policy-intelligence query-activity --activity-type=serviceAccountKeyLastAuthentication ^
     --project=PROJECT_ID ^
     --query-filter='FILTER'
@@ -592,7 +592,7 @@ This response describes the most recent usage for the service account keys. To l
 
     The `name` field has the following format:
 
-    ```
+    ```json
     "name": "projects/PROJECT_ID/serviceAccounts/SERVICE_ACCOUNT_EMAIL/keys/KEY_ID"
     ```
 
@@ -600,7 +600,7 @@ This response describes the most recent usage for the service account keys. To l
 
     For example, the unique ID in the following key name is `0f561cc41650ff521899de2fd653bd3de08e2da4` :
 
-    ```
+    ```json
     "name": "projects/my-project/serviceAccounts/my-account@my-project.iam.gserviceaccount.com/keys/0f561cc41650ff521899de2fd653bd3de08e2da4"
     ```
 
@@ -616,13 +616,13 @@ Before using any of the request data, make the following replacements:
 
   To filter for a single service account key, use a filter with the following format:
 
-  ```
+  ```bash
   activities.full_resource_name%3D%22%2F%2Fiam.googleapis.com%2Fprojects%2FPROJECT_ID%2FserviceAccounts%2FSERVICE_ACCOUNT_EMAIL%2Fkeys%2FKEY_ID%22
   ```
 
   To filter for multiple service account keys, use `%20OR%20` to specify multiple acceptable full resource names:
 
-  ```
+  ```bash
   activities.full_resource_name%3D%22%2F%2Fiam.googleapis.com%2Fprojects%2FPROJECT_ID%2FserviceAccounts%2FSERVICE_ACCOUNT_1_EMAIL%2Fkeys%2FKEY_ID_1%22%20OR%20activities.full_resource_name%3D%22%2F%2Fiam.googleapis.com%2Fprojects%2FPROJECT_ID%2FserviceAccounts%2FSERVICE_ACCOUNT_2_EMAIL%2Fkeys%2FKEY_ID_2%22
   ```
 

@@ -128,7 +128,7 @@ Before using any of the command data, make the following replacements:
 
 - `FILE_PATH` : The path to a JSON file containing the Principal Access Boundary policy rule details. Each rule should have the following format:
 
-  ```
+  ```json
   {
     "description": "DESCRIPTION",
     "resources": [
@@ -156,7 +156,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam principal-access-boundary-policies create PAB_POLICY_ID \
     --organization=ORG_ID --location=global \
     --display-name=DISPLAY_NAME --details-rules=FILE_PATH.json \
@@ -165,7 +165,7 @@ gcloud iam principal-access-boundary-policies create PAB_POLICY_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam principal-access-boundary-policies create PAB_POLICY_ID `
     --organization=ORG_ID --location=global `
     --display-name=DISPLAY_NAME --details-rules=FILE_PATH.json `
@@ -174,7 +174,7 @@ gcloud iam principal-access-boundary-policies create PAB_POLICY_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam principal-access-boundary-policies create PAB_POLICY_ID ^
     --organization=ORG_ID --location=global ^
     --display-name=DISPLAY_NAME --details-rules=FILE_PATH.json ^
@@ -203,7 +203,7 @@ Before using any of the request data, make the following replacements:
 
 - `PAB_RULES` : A list of Principal Access Boundary rules, which define the resources that affected principals are eligible to access. A Principal Access Boundary policy can have up to 500 rules. Each rule has the following format:
 
-  ```
+  ```json
   {
     "description": "DESCRIPTION",
     "resources": [
@@ -374,7 +374,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policy-bindings create BINDING_ID \
     --RESOURCE_TYPE=RESOURCE_ID --location=global \
     --policy="organizations/ORG_ID/locations/global/principalAccessBoundaryPolicies/PAB_POLICY_ID" \
@@ -385,7 +385,7 @@ gcloud iam policy-bindings create BINDING_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policy-bindings create BINDING_ID `
     --RESOURCE_TYPE=RESOURCE_ID --location=global `
     --policy="organizations/ORG_ID/locations/global/principalAccessBoundaryPolicies/PAB_POLICY_ID" `
@@ -396,7 +396,7 @@ gcloud iam policy-bindings create BINDING_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policy-bindings create BINDING_ID ^
     --RESOURCE_TYPE=RESOURCE_ID --location=global ^
     --policy="organizations/ORG_ID/locations/global/principalAccessBoundaryPolicies/PAB_POLICY_ID" ^

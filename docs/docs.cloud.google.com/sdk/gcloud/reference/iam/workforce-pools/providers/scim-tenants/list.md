@@ -22,13 +22,13 @@ EXAMPLES
 
 To list all SCIM tenants under provider `my-okta-provider` in pool `my-pool` located in `global` :
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants list --location=global --workforce-pool=my-pool --provider=my-okta-provider
 ```
 
 To list deleted SCIM tenants as well:
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants list --location=global --workforce-pool=my-pool --provider=my-okta-provider --show-deleted
 ```
 
@@ -94,10 +94,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers scim-tenants list
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers scim-tenants list
 ```

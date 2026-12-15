@@ -74,7 +74,7 @@ A deny policy is a collection of metadata and *deny rules* . A deny rule associa
 
 For example, the following deny policy blocks all principals from deleting projects, unless the principal is a member of the `project-admins` group or the project being deleted has a tag with the value `test` .
 
-```
+```json
 {
   "name": "policies/cloudresourcemanager.googleapis.com%2Fprojects%2F253519172624/denypolicies/limit-project-deletion",
   "uid": "06ccd2eb-d2a5-5dd1-a746-eaf4c6g3f816",
@@ -158,7 +158,7 @@ You can use deny policies to restrict certain types of administrative activities
 
 For example, imagine you want to limit custom role management for your organization to a single central team. To do so, you create a deny rule that denies the permissions required for custom role management to all users, except users in the administrative group ( `custom-role-admins` ):
 
-```
+```json
 {
   "deniedPrincipals": [
     "principalSet://goog/public:all"
@@ -196,7 +196,7 @@ For example, imagine that you have a folder, `Engineering` , that contains multi
 
 Instead of granting the Service Account Key Admin role on each individual project, you create the following deny rule, which denies create and delete permissions in the Service Account Key Admin role to the principals in the `eng` group:
 
-```
+```json
 {
   "deniedPrincipals": [
     "principalSet://goog/group/eng@example.com"
@@ -224,7 +224,7 @@ Members of the `eng` group are then able to create and delete service account ke
 
 However, imagine that you actually want a subset of the `eng` group to be able to create and delete service account keys in `example-prod` . This subset is represented by the group `eng-prod` . To allow the members of the `eng-prod` group to create and delete service account keys in `example-prod` , you can make the group exempt from the deny rule:
 
-```
+```json
 {
   "deniedPrincipals": [
     "principalSet://goog/group/eng@example.com"
@@ -253,7 +253,7 @@ For example, imagine that you tag all of your projects as `dev` , `test` , or `p
 
 To solve this problem, you create a deny rule that denies the `cloudresourcemanager.googleapis.com/projects.delete` permission to everyone except the `project-admins` group for resources that are tagged `prod` :
 
-```
+```json
 {
   "displayName": "Only project admins can delete production projects.",
   "rules": [

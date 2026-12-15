@@ -140,7 +140,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam entitlements list \
     --location=global \
     --RESOURCE_TYPE=RESOURCE_ID
@@ -148,7 +148,7 @@ gcloud alpha pam entitlements list \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam entitlements list `
     --location=global `
     --RESOURCE_TYPE=RESOURCE_ID
@@ -156,7 +156,7 @@ gcloud alpha pam entitlements list `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam entitlements list ^
     --location=global ^
     --RESOURCE_TYPE=RESOURCE_ID
@@ -339,7 +339,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam entitlements describe \
     ENTITLEMENT_ID \
     --location=global \
@@ -348,7 +348,7 @@ gcloud alpha pam entitlements describe \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam entitlements describe `
     ENTITLEMENT_ID `
     --location=global `
@@ -357,7 +357,7 @@ gcloud alpha pam entitlements describe `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam entitlements describe ^
     ENTITLEMENT_ID ^
     --location=global ^
@@ -536,7 +536,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam entitlements export \
     ENTITLEMENT_ID \
     --destination=FILENAME.yaml \
@@ -546,7 +546,7 @@ gcloud alpha pam entitlements export \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam entitlements export `
     ENTITLEMENT_ID `
     --destination=FILENAME.yaml `
@@ -556,7 +556,7 @@ gcloud alpha pam entitlements export `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam entitlements export ^
     ENTITLEMENT_ID ^
     --destination=FILENAME.yaml ^
@@ -602,7 +602,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam entitlements update \
     ENTITLEMENT_ID \
     --entitlement-file=FILENAME.yaml \
@@ -612,7 +612,7 @@ gcloud alpha pam entitlements update \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam entitlements update `
     ENTITLEMENT_ID `
     --entitlement-file=FILENAME.yaml `
@@ -622,7 +622,7 @@ gcloud alpha pam entitlements update `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam entitlements update ^
     ENTITLEMENT_ID ^
     --entitlement-file=FILENAME.yaml ^
@@ -776,7 +776,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam entitlements delete \
     ENTITLEMENT_ID \
     --location=global \
@@ -785,7 +785,7 @@ gcloud alpha pam entitlements delete \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam entitlements delete `
     ENTITLEMENT_ID `
     --location=global `
@@ -794,7 +794,7 @@ gcloud alpha pam entitlements delete `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam entitlements delete ^
     ENTITLEMENT_ID ^
     --location=global ^

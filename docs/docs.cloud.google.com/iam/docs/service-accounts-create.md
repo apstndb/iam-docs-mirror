@@ -6,7 +6,7 @@ description: How create a service account.
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to create service accounts using the Identity and Access Management (IAM) API, the Google Cloud console, and the `gcloud` command- line tool.
+Identity and Access Management (IAM) service accounts provide identities for applications and automated workloads to authenticate and access Google Cloud resources. You can create service accounts by using the Google Cloud console, the gcloud CLI, or the Identity and Access Management API.
 
 ## Before you begin
 
@@ -40,7 +40,7 @@ This page explains how to create service accounts using the Identity and Access 
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -60,7 +60,7 @@ This page explains how to create service accounts using the Identity and Access 
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -80,7 +80,7 @@ This page explains how to create service accounts using the Identity and Access 
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -100,7 +100,7 @@ This page explains how to create service accounts using the Identity and Access 
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -120,7 +120,7 @@ This page explains how to create service accounts using the Identity and Access 
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -204,7 +204,7 @@ The number of service accounts that you can have in each project depends on your
 
 2.  To create the service account, run the [`gcloud iam service-accounts create`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/create) command:
 
-    ```
+    ```bash
     gcloud iam service-accounts create SERVICE_ACCOUNT_NAME \
       --description="DESCRIPTION" \
       --display-name="DISPLAY_NAME"
@@ -220,7 +220,7 @@ The number of service accounts that you can have in each project depends on your
 
 3.  Optional: To grant your service account an [IAM role](https://docs.cloud.google.com/iam/docs/understanding-roles) on your project, run the [`gcloud projects add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding) command:
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding PROJECT_ID \
       --member="serviceAccount:SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com" \
       --role="ROLE_NAME"
@@ -236,7 +236,7 @@ The number of service accounts that you can have in each project depends on your
 
 4.  Optional: To allow users to [attach the service account to other resources](https://docs.cloud.google.com/iam/docs/attach-service-accounts) , run the [`gcloud iam service-accounts add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command to grant a user the Service Account User role ( `roles/iam.serviceAccountUser` ) on the service account:
 
-    ```
+    ```bash
     gcloud iam service-accounts add-iam-policy-binding \
       SERVICE_ACCOUNT_NAME@PROJECT_ID.iam.gserviceaccount.com \
       --member="user:USER_EMAIL" \

@@ -14,7 +14,7 @@ data_source: docs.cloud.google.com
 
 2.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -48,7 +48,7 @@ Power BI sends the `userProject` parameter during token exchange. Because of thi
 
 To grant the role to a group of federated identities, run the following command:
 
-```
+```bash
 gcloud projects add-iam-policy-binding PROJECT_ID \
     --role="roles/serviceusage.serviceUsageConsumer" \
     --member="principalSet://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/group/GROUP_ID"
@@ -68,7 +68,7 @@ This section describes how to create the workforce identity pool. You create the
 
 To create the workforce identity pool, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools create WORKFORCE_POOL_ID \
     --organization=ORGANIZATION_ID \
     --display-name="DISPLAY_NAME" \
@@ -149,7 +149,7 @@ This section shows you how to create a Microsoft Entra app using the Microsoft A
 
 To create the provider, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools providers create-oidc WORKFORCE_PROVIDER_ID \
     --workforce-pool=WORKFORCE_POOL_ID \
     --location=global \
@@ -221,7 +221,7 @@ In this section, you create an allow policy that grants the role BigQuery Data V
 
 To create the policy, run the following command:
 
-```
+```bash
 gcloud projects add-iam-policy-binding BIGQUERY_PROJECT_ID \
     --role="roles/bigquery.dataViewer" \
     --member="principalSet://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/group/GROUP_ID"

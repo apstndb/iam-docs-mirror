@@ -20,7 +20,7 @@ If you receive a `redirect URI mismatch` error from the third-party application 
 
 To resolve this issue, find the generated redirect URI by viewing the auth provider details in the Google Cloud console or running the following `gcloud` command:
 
-```
+```bash
 gcloud alpha agent-identity authProviders describe AUTH_PROVIDER_NAME \
     --location="LOCATION"
 ```
@@ -41,7 +41,7 @@ If Google Cloud can't fetch the OIDC metadata or JWKS, ensure that the endpoint 
 
 If your agent can't authenticate, the following error might occur. This error is typically caused by a Google-managed Context-Aware Access policy that enforces mTLS binding and DPoP cryptographic proofs:
 
-```
+```json
 {
   "error": {
     "code": 401,
@@ -53,7 +53,7 @@ If your agent can't authenticate, the following error might occur. This error is
 
 To resolve this error, you can opt out of the default Context-Aware Access policy when you have specific token-sharing requirements or must inject the token directly in the header. To opt out, set the following environment variable when you [deploy your agent](https://docs.cloud.google.com/gemini-enterprise-agent-platform/scale/runtime/deploy-an-agent#environment-variables) :
 
-```
+```python
 config={
   "env_vars": {
     "GOOGLE_API_ENABLE_RUNTIME_BOUND_TOKEN": "false",
@@ -67,7 +67,7 @@ config={
 
 If you validate your API key, the following error might occur. This error indicates that the service is blocked:
 
-```
+```json
 "details": [
   {
     "@type": "type.googleapis.com/google.rpc.ErrorInfo",
@@ -99,7 +99,7 @@ To resolve this error, perform these steps:
 
 When sending requests to a third-party service, the following error might occur. This error indicates that the API key is invalid:
 
-```
+```json
 "details": [
   {
     "@type": "type.googleapis.com/google.rpc.ErrorInfo",
@@ -125,7 +125,7 @@ To resolve this error, verify that you copied the correct API key string from th
 
 When running `adk web` locally or interacting with your deployed agent, the following `403 Forbidden` error might occur:
 
-```
+```bash
 google.api_core.exceptions.Forbidden: 403 POST https://agentidentitycredentials.mtls.googleapis.com/v1alpha/projects/PROJECT_ID/locations/LOCATION/authProviders/AUTH_PROVIDER_NAME/credentials:retrieve?%24alt=json%3Benum-encoding%3Dint: Permission 'agentidentity.authProviders.retrieveCredentials' denied on resource '//agentidentity.googleapis.com/projects/PROJECT_ID/locations/LOCATION/authProviders/AUTH_PROVIDER_NAME' (or it may not exist).
 ```
 
@@ -152,20 +152,20 @@ To resolve this error, configure your tools and SDKs to send requests to a [supp
 
 - If you use the Google Cloud CLI to manage agent identities or auth providers, set the `CLOUDSDK_API_ENDPOINT_OVERRIDES_AGENTIDENTITY` environment variable:
 
-  ```
+  ```bash
   export CLOUDSDK_API_ENDPOINT_OVERRIDES_AGENTIDENTITY="https://agentidentity.LOCATION.rep.googleapis.com/"
   ```
 
   Alternatively, set the `api_endpoint_overrides/agentidentity` property in your active gcloud CLI configuration:
 
-  ```
+  ```bash
   gcloud config set api_endpoint_overrides/agentidentity \
       https://agentidentity.LOCATION.rep.googleapis.com/
   ```
 
 - If you use the Agent Development Kit (ADK) to retrieve credentials in your agent, set the `AGENT_IDENTITY_CREDENTIALS_TARGET_HOST` environment variable in your agent environment:
 
-  ```
+  ```bash
   export AGENT_IDENTITY_CREDENTIALS_TARGET_HOST="agentidentitycredentials.LOCATION.rep.googleapis.com"
   ```
 

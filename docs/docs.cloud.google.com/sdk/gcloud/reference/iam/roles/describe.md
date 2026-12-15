@@ -27,19 +27,19 @@ EXAMPLES
 
 To print metadata for the role `spanner.databaseAdmin` of the organization `1234567` , run:
 
-```
+```bash
 gcloud iam roles describe roles/spanner.databaseAdmin --organization=1234567
 ```
 
 To print metadata for the role `spanner.databaseAdmin` of the project `myproject` , run:
 
-```
+```bash
 gcloud iam roles describe roles/spanner.databaseAdmin --project=myproject
 ```
 
 To print metadata for a predefined role, `spanner.databaseAdmin` , run:
 
-```
+```bash
 gcloud iam roles describe roles/spanner.databaseAdmin
 ```
 
@@ -72,10 +72,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam roles describe
 ```
 
-```
+```bash
 gcloud beta iam roles describe
 ```

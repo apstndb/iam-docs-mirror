@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete a key with ID `b4f1037aeef9ab37deee9` for the service account `my-iam-account@my-project.iam.gserviceaccount.com` , run:
 
-```
+```bash
 gcloud iam service-accounts keys delete b4f1037aeef9ab37deee9 --iam-account=my-iam-account@my-project.iam.gserviceaccount.com
 ```
 
@@ -38,7 +38,7 @@ The service account from which to delete a key.
 
 To list all service accounts in the project, run:
 
-```
+```bash
 gcloud iam service-accounts list
 ```
 
@@ -52,10 +52,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts keys delete
 ```
 
-```
+```bash
 gcloud beta iam service-accounts keys delete
 ```

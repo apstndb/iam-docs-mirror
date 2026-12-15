@@ -91,7 +91,7 @@ If you are connecting to Google Cloud services (such as Cloud Translation or Goo
 
     - To verify a Cloud Translation API key, run the following command:
 
-      ```
+      ```bash
       curl -X POST \
         -H "Content-Type: application/json" \
         -H "X-goog-api-key: YOUR_API_KEY" \
@@ -103,7 +103,7 @@ If you are connecting to Google Cloud services (such as Cloud Translation or Goo
 
     - To verify a Google Maps Weather API key, run the following command:
 
-      ```
+      ```bash
       curl -X GET \
         "https://weather.googleapis.com/v1/currentConditions:lookup?key=YOUR_API_KEY&location.latitude=37.4220&location.longitude=-122.0841"
       ```
@@ -150,7 +150,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
 1.  Create the auth provider:
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors create AUTH_PROVIDER_NAME \
         --project="PROJECT_ID" \
         --location="LOCATION" \
@@ -159,7 +159,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
 2.  Verify that your auth provider appears in the list and its state is `ENABLED` :
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors list \
        --project="PROJECT_ID" \
        --location="LOCATION"
@@ -169,7 +169,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
     1.  Grant access to your deployed agent's SPIFFE ID (Agent Identity):
 
-        ```
+        ```bash
         gcloud alpha agent-identity connectors add-iam-policy-binding AUTH_PROVIDER_NAME \
             --project="PROJECT_ID" \
             --location="LOCATION" \
@@ -179,7 +179,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
     2.  Grant access to your personal user account for local development and testing ( `adk web` ):
 
-        ```
+        ```bash
         gcloud alpha agent-identity connectors add-iam-policy-binding AUTH_PROVIDER_NAME \
             --project="PROJECT_ID" \
             --location="LOCATION" \
@@ -209,7 +209,7 @@ To authenticate your agent, you can use the ADK.
 
 Reference the auth provider in your agent's code using the MCP toolset in the ADK.
 
-```
+```python
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
 from google.adk.integrations.agent_identity import GcpAuthProvider, GcpAuthProviderScheme
@@ -244,7 +244,7 @@ agent = LlmAgent(
 
 The following example demonstrates an `agent.py` configuration that connects an agent to a Google Maps MCP server:
 
-```
+```python
 import os
 from google.adk.agents import Agent
 from google.adk.apps import App
@@ -287,7 +287,7 @@ app = App(
 
 Reference the auth provider in your agent's code using an authenticated function tool in the ADK.
 
-```
+```python
 import httpx
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
@@ -350,7 +350,7 @@ vertex_app = agent_engines.AdkApp(app_name=app)
 
 The following example demonstrates an `agent.py` configuration that connects an agent to the Google Maps Weather API using an authenticated function tool:
 
-```
+```python
 import os
 import httpx
 from google.adk.agents import Agent
@@ -417,7 +417,7 @@ app = App(
 
 Reference the auth provider in your agent's code using the Agent Registry MCP toolset in the ADK.
 
-```
+```python
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
 from google.adk.integrations.agent_identity import GcpAuthProvider
@@ -460,7 +460,7 @@ When you deploy your agent to Google Cloud, ensure that Agent Identity is enable
 
 If you're deploying to Agent Runtime on Gemini Enterprise Agent Platform , use the `identity_type=AGENT_IDENTITY` flag:
 
-```
+```python
 import vertexai
 from vertexai import types
 from vertexai.agent_engines import AdkApp

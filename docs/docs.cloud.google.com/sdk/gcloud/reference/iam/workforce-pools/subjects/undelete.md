@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command undeletes a workforce pool subject with the ID `my-workforce-pool-subject` :
 
-```
+```bash
 gcloud iam workforce-pools subjects undelete my-workforce-pool-subject --workforce-pool="my-workforce-pool" --location="global"
 ```
 

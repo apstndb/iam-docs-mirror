@@ -60,7 +60,7 @@ Consider a scenario where you want to let a user, Noam, act as a limited IAM adm
 
 To grant this limited ability, you conditionally grant Noam the Project IAM Admin role ( `roles/resourcemanager.projectIamAdmin` ). The Project IAM Admin role allows Noam to grant and revoke IAM roles, and the condition limits which roles Noam can grant and revoke:
 
-```
+```json
 {
   "version": 3,
   "etag": "BwWKmjvelug=",
@@ -111,7 +111,7 @@ To help prevent this privilege escalation, you instead [create a Google group](h
 
 After you create the group, you conditionally grant the group the Project IAM Admin role ( `roles/resourcemanager.projectIamAdmin` ). The Project IAM Admin role allows group members to grant and revoke IAM roles, and the condition limits which roles they can grant and revoke:
 
-```
+```json
 {
   "version": 3,
   "etag": "BwWKmjvelug=",
@@ -292,7 +292,7 @@ To allow a principal to grant or revoke only certain roles, use the condition ex
 
     Command:
 
-    ```
+    ```bash
     gcloud resource-type get-iam-policy resource-id --format=json > path
     ```
 
@@ -304,7 +304,7 @@ To allow a principal to grant or revoke only certain roles, use the condition ex
 
     The allow policy is saved in JSON format, for example:
 
-    ```
+    ```json
     {
       "bindings": [
         {
@@ -323,7 +323,7 @@ To allow a principal to grant or revoke only certain roles, use the condition ex
 
     To let a principal only modify bindings for certain roles, add the highlighted conditional role binding:
 
-    ```
+    ```json
     {
       "bindings": [
         {
@@ -379,7 +379,7 @@ To allow a principal to grant or revoke only certain roles, use the condition ex
 
     Set the new allow policy by executing the [`set-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/set-iam-policy) command for the resource:
 
-    ```
+    ```bash
     gcloud resource-type set-iam-policy resource-id path
     ```
 
@@ -481,7 +481,7 @@ To allow a principal to grant or revoke only certain roles, use the condition ex
 
     Add a conditional role binding that lets a principal grant and revoke only certain roles. Make sure to change the `version` field to the value `3` :
 
-    ```
+    ```json
     {
       "version": 3,
       "etag": "BwWKmjvelug=",
@@ -547,7 +547,7 @@ To allow a principal to grant or revoke only certain roles, use the condition ex
 
       For example, to set the policy shown in the previous step, replace `POLICY` with the following:
 
-      ```
+      ```json
       {
         "version": 3,
         "etag": "BwWKmjvelug=",

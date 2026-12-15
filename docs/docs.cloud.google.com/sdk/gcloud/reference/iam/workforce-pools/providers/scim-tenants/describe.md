@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe a SCIM tenant with ID `my-tenant` under provider `my-provider` in pool `my-pool` located in `global` :
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants describe my-tenant --location=global --workforce-pool=my-pool --provider=my-provider
 ```
 
@@ -75,10 +75,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers scim-tenants describe
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers scim-tenants describe
 ```

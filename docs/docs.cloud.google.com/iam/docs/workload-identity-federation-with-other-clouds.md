@@ -38,7 +38,7 @@ This document covers only AWS and Azure VMs. If you use Amazon Elastic Kubernete
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -319,7 +319,7 @@ You now have collected all of the information that you need to create a workload
 
     Example:
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools providers create-aws example-provider \
       --location="global" \
       --workload-identity-pool="pool-1" \
@@ -352,7 +352,7 @@ You now have collected all of the information that you need to create a workload
 
     Example:
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools providers create-oidc example-provider \
         --location="global" \
         --workload-identity-pool="pool-1" \
@@ -799,7 +799,7 @@ To let tools and client libraries use your credential configuration, do the foll
 
     To check which version of this module your client library uses, run the following commands:
 
-    ```
+    ```bash
     cd $GOPATH/src/cloud.google.com/go
     go list -m golang.org/x/oauth2
     ```
@@ -810,7 +810,7 @@ To let tools and client libraries use your credential configuration, do the foll
 
     To check which version of this artifact your client library uses, run the following Maven command in your application directory:
 
-    ```
+    ```bash
     mvn dependency:list -DincludeArtifactIds=google-auth-library-oauth2-http
     ```
 
@@ -820,7 +820,7 @@ To let tools and client libraries use your credential configuration, do the foll
 
     To check which version of this package your client library uses, run the following command in your application directory:
 
-    ```
+    ```bash
     npm list google-auth-library
     ```
 
@@ -832,7 +832,7 @@ To let tools and client libraries use your credential configuration, do the foll
 
     To check which version of this package your client library uses, run the following command in the environment where the package is installed:
 
-    ```
+    ```bash
     pip show google-auth
     ```
 
@@ -895,7 +895,7 @@ If you can't use the client libraries, you can follow these steps to let an exte
 
     A `GetCallerIdentity` token looks similar to the following:
 
-    ```
+    ```json
     {
       "url": "https://sts.amazonaws.com?Action=GetCallerIdentity&Version=2011-06-15",
       "method": "POST",

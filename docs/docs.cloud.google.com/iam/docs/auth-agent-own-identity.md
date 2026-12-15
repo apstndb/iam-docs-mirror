@@ -73,7 +73,7 @@ To grant an agent access to a resource, use the Google Cloud console or the gclo
 
 To grant an agent access to a resource, run the following command:
 
-```
+```bash
 gcloud SERVICE add-iam-policy-binding RESOURCE_NAME \
     --member="PRINCIPAL_IDENTIFIER" \
     --role="ROLE"
@@ -99,7 +99,7 @@ The Google Cloud client libraries automatically use Agent Identity when your age
 
 The following Python snippet shows how to manually use Agent Identity credentials to call the Cloud Vision API using the Agent Development Kit (ADK).
 
-```
+```python
 from google.cloud import vision
 from google.auth import default
 from google.adk.tools import tool
@@ -151,7 +151,7 @@ However, you can opt out across the runtime environment in the following rare ca
 
 To opt out across the runtime environment, set the following environment variable when you [deploy your agent](https://docs.cloud.google.com/iam/docs/auth-agent-own-identity#deploy-agent) :
 
-```
+```python
 config={
   "env_vars": {
     "GOOGLE_API_ENABLE_RUNTIME_BOUND_TOKEN": "false",
@@ -169,7 +169,7 @@ Some services, such as Cloud Run, enforce certificate binding when the `cnf` cla
 
 In the Python `google-auth` library ( `2.61.0` or later on GKE and `2.62.0` or later on Cloud Run), set `bind_id_token=False` :
 
-```
+```python
 from google.auth.transport.requests import AuthorizedSession
 from google.auth.transport.requests import Request
 from google.oauth2 import id_token
@@ -198,7 +198,7 @@ Replace `TARGET_SERVICE_URL` with the audience URI or URL of the receiving servi
 
 When you deploy your agent to Google Cloud, ensure that Agent Identity is enabled. If you're deploying to Agent Runtime on Gemini Enterprise Agent Platform , use the `identity_type=AGENT_IDENTITY` flag:
 
-```
+```python
 import vertexai
 from vertexai import types
 from vertexai.agent_engines import AdkApp

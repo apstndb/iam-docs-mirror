@@ -22,7 +22,7 @@ EXAMPLES
 
 To create a policy binding instance called `my-binding` that references a principal access boundary policy run:
 
-```
+```bash
 gcloud iam policy-bindings create my-binding --organization=123 --location=global --policy=organizations/123/locations/global/principalAccessBoundaryPolicies/my-policy --target-principal-set=//cloudresourcemanager.googleapis.com/organizations/123
 ```
 
@@ -134,19 +134,19 @@ Sets `VALUE` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --annotations=string=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --annotations='{"string": "string"}'
 ```
 
 `File Example:`
 
-```
+```bash
 --annotations=path_to_file.(yaml|json)
 ```
 
@@ -181,7 +181,7 @@ Represents a textual expression in the Common Expression Language (CEL) syntax. 
 
 Example (Comparison):
 
-```
+```bash
 title: "Summary size limit"
 description: "Determines if a summary is less than 100 chars"
 expression: "document.summary.size() < 100"
@@ -189,7 +189,7 @@ expression: "document.summary.size() < 100"
 
 Example (Equality):
 
-```
+```bash
 title: "Requestor is owner"
 description: "Determines if requestor is the document owner"
 expression: "document.owner == request.auth.claims.email"
@@ -197,7 +197,7 @@ expression: "document.owner == request.auth.claims.email"
 
 Example (Logic):
 
-```
+```bash
 title: "Public documents"
 description: "Determine whether the document should be publicly visible"
 expression: "document.type != 'private' && document.type != 'internal'"
@@ -205,7 +205,7 @@ expression: "document.type != 'private' && document.type != 'internal'"
 
 Example (Data Manipulation):
 
-```
+```bash
 title: "Notification string"
 description: "Create a notification string with a timestamp."
 expression: "'New message received at ' + string(document.create_time)"
@@ -243,6 +243,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam policy-bindings create
 ```

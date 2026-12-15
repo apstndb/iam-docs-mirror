@@ -91,7 +91,7 @@ The claims format depends on whether your workforce identity pool provider uses 
 
 For workforce identity pools without SCIM provisioning enabled, the endpoint returns profile attributes, custom claims, and group memberships inline:
 
-```
+```json
 {
   "sub": "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/user@example.com",
   "email": "user@example.com",
@@ -108,7 +108,7 @@ For workforce identity pools without SCIM provisioning enabled, the endpoint ret
 
 For workforce identity pools with SCIM provisioning enabled, group memberships are returned as distributed claims. The response includes `_claim_names` and `_claim_sources` that reference the `/groups` endpoint:
 
-```
+```json
 {
   "sub": "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/user@example.com",
   "name": "Jane Doe",

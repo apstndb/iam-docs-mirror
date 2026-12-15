@@ -22,13 +22,13 @@ EXAMPLES
 
 To lint an IAM condition of resource `//cloudresourcemanager.googleapis.com/v1/projects/example-project` , and the condtion to lint is expression='true', title='title', description='description', run:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --resource-name='//cloudresourcemanager.googleapis.com/v1/projects/example-project' --expression='true' --title='title' --description='description'
 ```
 
 To lint an IAM condition of resource `//cloudresourcemanager.googleapis.com/v1/projects/example-project` , and the condition is read from a local YAML file `condition.yaml` , run:
 
-```
+```bash
 gcloud alpha iam policies lint-condition --resource-name='//cloudresourcemanager.googleapis.com/v1/projects/example-project' --condition-from-file='condition.yaml'
 ```
 
@@ -63,11 +63,11 @@ The full resource name of the policy containing the condition to lint. See <http
 
 To get a URI from most list commands in gcloud, pass the --uri flag. For example:
 
-```
+```bash
 gcloud compute instances list --project prj --uri
 ```
 
-```
+```bash
 https://www.googleapis.com/compute/v1/projects/prj/zones/us-east1-c/instances/i1
 https://www.googleapis.com/compute/v1/projects/prj/zones/us-east1-d/instances/i2
 ```

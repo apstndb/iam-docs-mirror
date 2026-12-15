@@ -127,7 +127,7 @@ When you have entered a value into each field, the equivalent YAML configuration
 
 1.  To create a custom constraint, create a YAML file using the following format:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes: RESOURCE_NAME
 methodTypes:
@@ -163,7 +163,7 @@ The deny action means that if the condition evaluates to true, the operation to 
 
 1.  After you have created the YAML file for a new custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
 
@@ -173,7 +173,7 @@ After this operation is complete, your custom constraints are available as organ
 
 1.  To verify that the custom constraint exists, use the [`gcloud org-policies list-custom-constraints`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/list-custom-constraints) command:
 
-```
+```bash
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
@@ -202,7 +202,7 @@ You can enforce a constraint by creating an organization policy that references 
 
 1.  To create an organization policy with boolean rules, create a policy YAML file that references the constraint:
 
-```
+```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
 spec:
   rules:
@@ -220,7 +220,7 @@ Replace the following:
 
 1.  To enforce the organization policy in [dry-run mode](https://docs.cloud.google.com/organization-policy/test-policies) , run the following command with the `dryRunSpec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
@@ -228,7 +228,7 @@ Replace `POLICY_PATH` with the full path to your organization policy YAML file. 
 
 1.  After you verify that the organization policy in dry-run mode works as intended, set the live policy with the `org-policies set-policy` command and the `spec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 ```
 
@@ -247,7 +247,7 @@ Before you begin, you must know the following:
 
 1.  Save the following file as `constraint-limit-pam-duration.yaml` :
 
-    ```
+    ```yaml
     name: organizations/ORGANIZATION_ID/customConstraints/custom.allowEntitlementWithMaxRequestDurationLessThan2h
     resourceTypes:
     - privilegedaccessmanager.googleapis.com/Entitlement
@@ -264,13 +264,13 @@ Before you begin, you must know the following:
 
 2.  Apply the constraint:
 
-    ```
+    ```bash
     gcloud org-policies set-custom-constraint ~/constraint-limit-pam-duration.yaml
     ```
 
 3.  Verify that the constraint exists:
 
-    ```
+    ```bash
     gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
     ```
 
@@ -286,7 +286,7 @@ Before you begin, you must know the following:
 
 1.  Save the following file as `policy-restrict-duration.yaml` :
 
-    ```
+    ```yaml
     name: projects/PROJECT_ID/policies/custom.allowEntitlementWithMaxRequestDurationLessThan2h
     spec:
       rules:
@@ -297,13 +297,13 @@ Before you begin, you must know the following:
 
 2.  Apply the policy:
 
-    ```
+    ```bash
     gcloud org-policies set-policy ~/policy-restrict-duration.yaml
     ```
 
 3.  Verify that the policy exists:
 
-    ```
+    ```bash
     gcloud org-policies list --project=PROJECT_ID
     ```
 
@@ -320,7 +320,7 @@ After you apply the policy, wait about two minutes for Google Cloud to start enf
 
 To test the custom organization policy, try to create an entitlement with a maximum request duration of 3 hours (10,800 seconds) in your test project:
 
-```
+```bash
 gcloud beta pam entitlements create ent-test-id \
     --project=PROJECT_ID \
     --location=global \
@@ -354,7 +354,7 @@ This table provides syntax examples for some common custom constraints.
 <tbody>
 <tr class="odd">
 <td>Limit maximum request duration for all entitlements to 4 hours</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.limitPamEntitlementDuration
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.limitPamEntitlementDuration
 resourceTypes:
 - privilegedaccessmanager.googleapis.com/Entitlement
 methodTypes:
@@ -368,7 +368,7 @@ description: &gt;-
 </tr>
 <tr class="even">
 <td>Require approver justification for all entitlements</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.requirePamApproverJustification
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.requirePamApproverJustification
 resourceTypes:
 - privilegedaccessmanager.googleapis.com/Entitlement
 methodTypes:
@@ -385,7 +385,7 @@ description: &gt;-
 </tr>
 <tr class="odd">
 <td>Restrict grants from being requested for more than 1 hour</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.limitPamGrantDuration
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.limitPamGrantDuration
 resourceTypes:
 - privilegedaccessmanager.googleapis.com/Grant
 methodTypes:

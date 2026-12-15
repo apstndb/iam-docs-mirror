@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists all workload identity pools in the default project, including soft-deleted pools:
 
-```
+```bash
 gcloud iam workload-identity-pools list --location="global" --show-deleted
 ```
 
@@ -78,10 +78,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools list
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools list
 ```

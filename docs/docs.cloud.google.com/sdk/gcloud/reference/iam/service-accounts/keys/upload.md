@@ -24,7 +24,7 @@ EXAMPLES
 
 The following command uploads a public key certificate to a service account:
 
-```
+```bash
 gcloud iam service-accounts keys upload test_data/public_key.cert --iam-account=my-iam-account@my-project.iam.gserviceaccount.com
 ```
 
@@ -66,10 +66,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts keys upload
 ```
 
-```
+```bash
 gcloud beta iam service-accounts keys upload
 ```

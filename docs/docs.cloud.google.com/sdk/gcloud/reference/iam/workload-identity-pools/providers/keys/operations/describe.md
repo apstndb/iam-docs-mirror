@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe the long-running workload identity pool provider key operation with the ID `my-operation` , run:
 
-```
+```bash
 gcloud iam workload-identity-pools providers keys operations describe my-operation --workload-identity-pool="my-pool" --provider="my-provider" --key="my-key" --location="global"
 ```
 

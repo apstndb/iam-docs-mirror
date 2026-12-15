@@ -22,13 +22,13 @@ EXAMPLES
 
 List testable permissions for a resource identified via full resource name:
 
-```
+```bash
 gcloud iam list-testable-permissions //cloudresourcemanager.googleapis.com/organizations/1234567
 ```
 
 List testable permissions for a resource identified via URI:
 
-```
+```bash
 gcloud iam list-testable-permissions https://www.googleapis.com/compute/v1/projects/example-project
 ```
 
@@ -39,7 +39,7 @@ The full resource name or URI to get the testable permissions for.
 
 See ["Resource Names"](https://cloud.google.com/apis/design/resource_names) for details. To get a URI from most `list` commands in [`gcloud`](https://docs.cloud.google.com/sdk/gcloud/reference) , pass the `--uri` flag. For example:
 
-```
+```bash
 gcloud compute instances list --project prj --uri https://compute.googleapis.com/compute/v1/projects/prj/zones/us-east1-c/instances/i1 https://compute.googleapis.com/compute/v1/projects/prj/zones/us-east1-d/instances/i2
 ```
 
@@ -58,10 +58,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam list-testable-permissions
 ```
 
-```
+```bash
 gcloud beta iam list-testable-permissions
 ```

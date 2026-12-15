@@ -78,7 +78,7 @@ To generate a root certificate and a signed intermediate certificate with valid 
 
 1.  Create an `openssl` configuration file to create your signing certificates. At minimum, the file is similar to the following, but you can set additional fields as needed.
 
-    ```
+    ```bash
     cat > example.cnf << EOF
     [req]
     distinguished_name = empty_distinguished_name
@@ -96,7 +96,7 @@ To generate a root certificate and a signed intermediate certificate with valid 
 
 2.  Create the root certificate.
 
-    ```
+    ```bash
     openssl req -x509 \
         -new -sha256 -newkey rsa:2048 -nodes \
         -days 3650 -subj '/CN=root' \
@@ -107,7 +107,7 @@ To generate a root certificate and a signed intermediate certificate with valid 
 
 3.  Create the signing request for the intermediate certificate.
 
-    ```
+    ```bash
     openssl req \
         -new -sha256 -newkey rsa:2048 -nodes \
         -subj '/CN=int' \
@@ -118,7 +118,7 @@ To generate a root certificate and a signed intermediate certificate with valid 
 
 4.  Create the intermediate certificate.
 
-    ```
+    ```bash
     openssl x509 -req \
         -CAkey root.key -CA root.cert \
         -set_serial 1 \
@@ -130,7 +130,7 @@ To generate a root certificate and a signed intermediate certificate with valid 
 
 5.  Create the signing request for leaf certificate.
 
-    ```
+    ```bash
     openssl req -new -sha256 -newkey rsa:2048 -nodes \
         -subj '/CN=example' \
         -config example.cnf \
@@ -140,7 +140,7 @@ To generate a root certificate and a signed intermediate certificate with valid 
 
 6.  Create the leaf certificate issued by the intermediate.
 
-    ```
+    ```bash
     openssl x509 -req \
         -CAkey int.key -CA int.cert \
         -set_serial 1 -days 1 \
@@ -155,13 +155,13 @@ To include new or existing certificates in a trust store, format the certificate
 
 1.  Save the root certificate as a one-line string.
 
-    ```
+    ```bash
     export ROOT_CERT=$(cat root.cert | sed 's/^[ ]*//g' | sed -z '$ s/\n$//' | tr '\n' $ | sed 's/\$/\\n/g')
     ```
 
 2.  Save an intermediate certificate as a one-line string.
 
-    ```
+    ```bash
     export INTERMEDIATE_CERT=$(cat int.cert | sed 's/^[ ]*//g' | sed -z '$ s/\n$//' | tr '\n' $ | sed 's/\$/\\n/g')
     ```
 
@@ -173,7 +173,7 @@ This file contains the certificate content from the environment variables that y
 
 To create the trust store file, run the following command:
 
-```
+```bash
 cat << EOF > trust_store.yaml
 trustStore:
   trustAnchors:
@@ -746,7 +746,7 @@ To let tools and client libraries use your credential configuration, do the foll
 
     To check which version of these modules your client library uses, run the following command while in the directory containing the go.mod file for your module:
 
-    ```
+    ```bash
       go list -m cloud.google.com/go/auth
       go list -m cloud.google.com/api
     ```
@@ -757,7 +757,7 @@ To let tools and client libraries use your credential configuration, do the foll
 
     To check which version of this package your client library uses, run the following command in the environment where the package is installed:
 
-    ```
+    ```bash
       pip show google-auth
     ```
 
@@ -785,17 +785,17 @@ Format the certificates that need to be included in the chain as a JSON-formatte
 
 1.  Save the leaf certificate and the intermediate certificate to base64-encoded strings.
 
-    ```
+    ```bash
     export LEAF_CERT=$(openssl x509 -in leaf.cert -out leaf.der -outform DER && cat leaf.der | openssl enc -base64 -A)
     ```
 
-    ```
+    ```bash
     export INTERMEDIATE_CERT=$(openssl x509 -in int.cert -out int.der -outform DER && cat int.der | openssl enc -base64 -A)
     ```
 
 2.  Create a JSON-formatted list of strings that can be passed as `subject_token` in the call to Security Token Service, later in this guide.
 
-    ```
+    ```bash
     export TRUST_CHAIN="[\\\"${LEAF_CERT}\\\", \\\"${INTERMEDIATE_CERT}\\\"]"
     ```
 
@@ -856,7 +856,7 @@ To obtain the access token, do the following:
 
 3.  Use the bearer access token to access Google Cloud resources—for example:
 
-    ```
+    ```bash
     curl -X GET 'https://storage.googleapis.com/my_object' -H "Authorization: Bearer $ACCESS_TOKEN"
     ```
 

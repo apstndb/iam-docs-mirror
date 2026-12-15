@@ -22,7 +22,7 @@ For more information, see [Setting up a C++ development environment](https://doc
 
 For more information, see [Setting up a C# development environment](https://docs.cloud.google.com/dotnet/docs/setup) .
 
-```
+```bash
 install-package Google.Cloud.PolicyTroubleshooter.V1
 ```
 
@@ -30,7 +30,7 @@ install-package Google.Cloud.PolicyTroubleshooter.V1
 
 For more information, see [Setting up a Go development environment](https://docs.cloud.google.com/go/docs/setup) .
 
-```
+```bash
 go get cloud.google.com/go/policytroubleshooter/apiv1
 ```
 
@@ -51,7 +51,7 @@ If you are using Maven, add this to your pom.xml file.
 
 For more information, see [Setting up a Node.js development environment](https://docs.cloud.google.com/nodejs/docs/setup) .
 
-```
+```bash
 npm install @google-cloud/policy-troubleshooter
 ```
 
@@ -61,7 +61,7 @@ For more information, see [Using PHP on Google Cloud](https://docs.cloud.google.
 
 Add the library as a dependency to your `composer.json` file:
 
-```
+```json
 "require": {
   "google/cloud-policy-troubleshooter": "^0.2.3"
 }
@@ -71,7 +71,7 @@ Add the library as a dependency to your `composer.json` file:
 
 For more information, see [Setting up a Python development environment](https://docs.cloud.google.com/python/docs/setup) .
 
-```
+```bash
 pip install google-cloud-policy-troubleshooter
 ```
 
@@ -79,7 +79,7 @@ pip install google-cloud-policy-troubleshooter
 
 For more information, see [Setting up a Ruby development environment](https://docs.cloud.google.com/ruby/docs/setup) .
 
-```
+```bash
 gem install google-cloud-policy_troubleshooter-v1
 ```
 

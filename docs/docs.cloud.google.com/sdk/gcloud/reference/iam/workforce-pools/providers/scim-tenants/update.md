@@ -22,13 +22,13 @@ EXAMPLES
 
 To update the display name and description of a SCIM tenant with ID `my-tenant` under provider `my-okta-provider` in pool `my-pool` located in `global` :
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants update my-tenant --location=global --workforce-pool=my-pool --provider=my-okta-provider --display-name="Updated Tenant Name" --description="New description"
 ```
 
 To update the claim mapping for the same tenant:
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants update my-tenant --location=global --workforce-pool=my-pool --provider=my-okta-provider --claim-mapping="google.subject=new_external_id,google.groups=all_groups"
 ```
 
@@ -92,10 +92,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers scim-tenants update
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers scim-tenants update
 ```

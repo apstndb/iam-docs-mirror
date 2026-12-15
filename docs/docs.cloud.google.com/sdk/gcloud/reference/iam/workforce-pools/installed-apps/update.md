@@ -22,7 +22,7 @@ EXAMPLES
 
 To update an installed app with ID `my-installed-app` in the workforce pool `my-workforce-pool` , run:
 
-```
+```bash
 gcloud iam workforce-pools installed-apps update my-installed-app --workforce-pool="my-workforce-pool" --location="global" --description="My Installed App description" --display-name="My Installed App"
 ```
 
@@ -80,6 +80,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools installed-apps update
 ```

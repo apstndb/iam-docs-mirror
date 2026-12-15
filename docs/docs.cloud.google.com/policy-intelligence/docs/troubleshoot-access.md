@@ -181,7 +181,7 @@ Execute the [gcloud beta policy-troubleshoot iam](https://docs.cloud.google.com/
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud VERSION policy-intelligence troubleshoot-policy iam RESOURCE --principal-email=EMAIL \
     --permission=PERMISSION
 ```
@@ -190,7 +190,7 @@ gcloud VERSION policy-intelligence troubleshoot-policy iam RESOURCE --principal-
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud VERSION policy-intelligence troubleshoot-policy iam RESOURCE --principal-email=EMAIL `
     --permission=PERMISSION
 ```
@@ -199,7 +199,7 @@ gcloud VERSION policy-intelligence troubleshoot-policy iam RESOURCE --principal-
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud VERSION policy-intelligence troubleshoot-policy iam RESOURCE --principal-email=EMAIL ^
     --permission=PERMISSION
 ```
@@ -1505,7 +1505,7 @@ Execute the [gcloud policy-troubleshoot iam](https://docs.cloud.google.com/sdk/g
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud policy-intelligence troubleshoot-policy iam RESOURCE --principal-email=EMAIL \
     --permission=PERMISSION --destination-ip=DESTINATION_IP \
     --destination-port=DESTINATION_PORT --request-time=REQUEST_TIME \
@@ -1517,7 +1517,7 @@ gcloud policy-intelligence troubleshoot-policy iam RESOURCE --principal-email=EM
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud policy-intelligence troubleshoot-policy iam RESOURCE --principal-email=EMAIL `
     --permission=PERMISSION --destination-ip=DESTINATION_IP `
     --destination-port=DESTINATION_PORT --request-time=REQUEST_TIME `
@@ -1529,7 +1529,7 @@ gcloud policy-intelligence troubleshoot-policy iam RESOURCE --principal-email=EM
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud policy-intelligence troubleshoot-policy iam RESOURCE --principal-email=EMAIL ^
     --permission=PERMISSION --destination-ip=DESTINATION_IP ^
     --destination-port=DESTINATION_PORT --request-time=REQUEST_TIME ^

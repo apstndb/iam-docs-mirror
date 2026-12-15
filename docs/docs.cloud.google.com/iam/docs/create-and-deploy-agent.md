@@ -28,14 +28,14 @@ Create a sample agent using `google-agents-cli` and deploy it with Agent Identit
 
 1.  Install `uv` , and then run the `google-agents-cli` setup:
 
-    ```
+    ```bash
     pip install uv
     uvx google-agents-cli setup
     ```
 
 2.  Create an agent project using the prototype template:
 
-    ```
+    ```bash
     uvx google-agents-cli create AGENT_PROJECT --prototype --yes
     ```
 
@@ -58,14 +58,14 @@ Create a sample agent using `google-agents-cli` and deploy it with Agent Identit
 
 3.  Rename the default application folder ( `app` ) to match your agent name ( `AGENT_NAME` , for example, `maps_agent` ). Agent names must be a valid Python identifier: they must start with a letter, and contain only letters, numbers, and underscores.
 
-    ```
+    ```bash
     cd AGENT_PROJECT
     mv app AGENT_NAME
     ```
 
 4.  Update your `agent.py` configuration file to reflect the new name:
 
-    ```
+    ```python
     # In AGENT_PROJECT/AGENT_NAME/agent.py
     app = App(
         root_agent=root_agent,
@@ -81,14 +81,14 @@ Create a sample agent using `google-agents-cli` and deploy it with Agent Identit
 
     1.  Add the following imports:
 
-        ```
+        ```python
         from functools import cached_property
         from google.genai import Client
         ```
 
     2.  Add the following subclass after the imports:
 
-        ```
+        ```python
         class GlobalGemini(Gemini):
             @cached_property
             def api_client(self) -> Client:
@@ -97,7 +97,7 @@ Create a sample agent using `google-agents-cli` and deploy it with Agent Identit
 
     3.  Find the following code:
 
-        ```
+        ```python
         root_agent = Agent(
             name="root_agent",
             model=Gemini(
@@ -105,7 +105,7 @@ Create a sample agent using `google-agents-cli` and deploy it with Agent Identit
 
         Change it to reference the new subclass:
 
-        ```
+        ```python
         root_agent = Agent(
             name="root_agent",
             model=GlobalGemini(
@@ -113,13 +113,13 @@ Create a sample agent using `google-agents-cli` and deploy it with Agent Identit
 
 6.  Enable Agent Identity by creating a config file:
 
-    ```
+    ```bash
     echo '{ "identity_type": "AGENT_IDENTITY" }' > AGENT_NAME/.agent_engine_config.json
     ```
 
 7.  Create a `requirements.txt` file for the deployment dependencies:
 
-    ```
+    ```bash
     uv export \
         --no-emit-workspace \
         --no-hashes \
@@ -144,7 +144,7 @@ Create a sample agent using `google-agents-cli` and deploy it with Agent Identit
 
 9.  Test your agent locally:
 
-    ```
+    ```bash
     uv run adk web . --port 8501 --reload_agents
     ```
 
@@ -160,7 +160,7 @@ Create a sample agent using `google-agents-cli` and deploy it with Agent Identit
 
 11. Deploy your agent to Google Cloud:
 
-    ```
+    ```bash
     uv run adk deploy agent_engine AGENT_NAME \
         --project="PROJECT_ID" \
         --region="LOCATION"

@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete the OAuth client credential with ID `my-oauth-client-credential` in the default project, run:
 
-```
+```bash
 gcloud iam oauth-clients credentials delete my-oauth-client-credential --location="global" --oauth-client="my-oauth-client"
 ```
 
@@ -75,6 +75,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam oauth-clients credentials delete
 ```

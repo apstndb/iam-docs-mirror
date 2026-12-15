@@ -446,7 +446,7 @@ To deploy a test Pod in your cluster, do the following:
 
 1.  Get the cluster credentials.
 
-    ```
+    ```bash
     gcloud container clusters get-credentials CLUSTER_NAME \
         --location=CLUSTER_ZONE \
         --project=CLUSTER_PROJECT_ID
@@ -454,7 +454,7 @@ To deploy a test Pod in your cluster, do the following:
 
 2.  Create the Kubernetes namespace.
 
-    ```
+    ```bash
     kubectl create namespace KUBERNETES_NAMESPACE
     ```
 
@@ -462,7 +462,7 @@ To deploy a test Pod in your cluster, do the following:
 
     > **Note:** If you use an Autopilot cluster, you can omit the `nodeSelector` from your PodSpec.
 
-    ```
+    ```bash
     cat <<EOF | kubectl apply -f -
     apiVersion: v1
     kind: Pod
@@ -498,7 +498,7 @@ To deploy a test Pod in your cluster using a self-managed workload identity pool
 
 2.  Get the cluster credentials.
 
-    ```
+    ```bash
     gcloud container clusters get-credentials CLUSTER_NAME \
         --location=CLUSTER_ZONE \
         --project=CLUSTER_PROJECT_ID
@@ -508,7 +508,7 @@ To deploy a test Pod in your cluster using a self-managed workload identity pool
 
     > **Note:** The Kubernetes namespace must match the fleet namespace in the team scope that you created when configuring the self-managed pool.
 
-    ```
+    ```bash
     kubectl create namespace KUBERNETES_NAMESPACE
     ```
 
@@ -518,7 +518,7 @@ To deploy a test Pod in your cluster using a self-managed workload identity pool
 
     > **Note:** If you use an Autopilot cluster, you can omit the `nodeSelector` from your PodSpec.
 
-    ```
+    ```bash
     cat <<EOF | kubectl apply -f -
     apiVersion: v1
     kind: Pod
@@ -550,7 +550,7 @@ To deploy a test Pod in your cluster using a self-managed workload identity pool
 
 To list the workload credentials, run the following command. It can take a few minutes to create the credentials.
 
-```
+```bash
 kubectl exec -it example-pod -n KUBERNETES_NAMESPACE -- ls  /var/run/secrets/workload-spiffe-credentials
 ```
 
@@ -568,13 +568,13 @@ To view the certificate, do the following:
 
 1.  Export the certificate to a certificate file.
 
-    ```
+    ```bash
     kubectl exec -it example-pod --namespace=KUBERNETES_NAMESPACE -- cat /var/run/secrets/workload-spiffe-credentials/certificates.pem | openssl x509 -noout -text > certfile
     ```
 
 2.  View the certificate file.
 
-    ```
+    ```bash
     cat certfile
     ```
 

@@ -99,7 +99,7 @@ When you have entered a value into each field, the equivalent YAML configuration
 
 1.  To create a custom constraint, create a YAML file using the following format:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes: RESOURCE_NAME
 methodTypes:
@@ -135,7 +135,7 @@ The deny action means that if the condition evaluates to true, the operation to 
 
 1.  After you have created the YAML file for a new custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
 
@@ -145,7 +145,7 @@ After this operation is complete, your custom constraints are available as organ
 
 1.  To verify that the custom constraint exists, use the [`gcloud org-policies list-custom-constraints`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/list-custom-constraints) command:
 
-```
+```bash
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
@@ -175,7 +175,7 @@ You can enforce a constraint by creating an organization policy that references 
 
 1.  To create an organization policy with boolean rules, create a policy YAML file that references the constraint:
 
-```
+```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
 spec:
   rules:
@@ -193,7 +193,7 @@ Replace the following:
 
 1.  To enforce the organization policy in [dry-run mode](https://docs.cloud.google.com/organization-policy/test-policies) , run the following command with the `dryRunSpec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
@@ -201,7 +201,7 @@ Replace `POLICY_PATH` with the full path to your organization policy YAML file. 
 
 1.  After you verify that the organization policy in dry-run mode works as intended, set the live policy with the `org-policies set-policy` command and the `spec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 ```
 
@@ -220,7 +220,7 @@ Before you begin, you must know the following:
 
 1.  Save the following file as `constraint-enable-trust-domains.yaml` :
 
-    ```
+    ```yaml
     name: organizations/ORGANIZATION_ID/customConstraints/custom.enableOnlyTrustDomains
     resourceTypes:
     - iam.googleapis.com/WorkloadIdentityPool
@@ -236,13 +236,13 @@ Before you begin, you must know the following:
 
 2.  Apply the constraint:
 
-    ```
+    ```bash
     gcloud org-policies set-custom-constraint constraint-enable-trust-domains.yaml
     ```
 
 3.  Verify that the constraint exists:
 
-    ```
+    ```bash
     gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
     ```
 
@@ -258,7 +258,7 @@ Before you begin, you must know the following:
 
 1.  Save the following file as `policy-enable-trust-domains.yaml` :
 
-    ```
+    ```yaml
     name: projects/PROJECT_ID/policies/custom.enableOnlyTrustDomains
     spec:
       rules:
@@ -269,13 +269,13 @@ Before you begin, you must know the following:
 
 2.  Apply the policy:
 
-    ```
+    ```bash
     gcloud org-policies set-policy policy-enable-trust-domains.yaml
     ```
 
 3.  Verify that the policy exists:
 
-    ```
+    ```bash
     gcloud org-policies list --project=PROJECT_ID
     ```
 
@@ -292,7 +292,7 @@ After you apply the policy, wait for about two minutes for Google Cloud to start
 
 Try to create a workload identity pool without setting the mode to trust domain. This fails if the constraint is enforced:
 
-```
+```bash
 gcloud iam workload-identity-pools create POOL_ID \
     --location=global \
     --project=PROJECT_ID
@@ -322,7 +322,7 @@ This table provides syntax examples for some common custom constraints.
 <tbody>
 <tr class="odd">
 <td>Disallow trust domains from being configured to issue 2048-bit RSA keys</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disallowRsa2048Keys
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disallowRsa2048Keys
     resourceTypes:
     - iam.googleapis.com/WorkloadIdentityPool
     methodTypes:
@@ -335,7 +335,7 @@ This table provides syntax examples for some common custom constraints.
 </tr>
 <tr class="even">
 <td>Disallow trust domains from allowing authentication from other trust domains</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disallowAdditionalTrustBundles
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disallowAdditionalTrustBundles
     resourceTypes:
     - iam.googleapis.com/WorkloadIdentityPool
     methodTypes:

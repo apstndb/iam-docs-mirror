@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command deletes a workload identity pool managed identity in the default project with the ID `my-managed-identity` .
 
-```
+```bash
 gcloud iam workload-identity-pools managed-identities delete my-managed-identity --location="global" --workload-identity-pool="my-workload-identity-pool" --namespace="my-namespace"
 ```
 

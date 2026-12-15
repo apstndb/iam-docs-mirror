@@ -112,7 +112,7 @@ Principals who are subject to Principal Access Boundary policies will lose acces
 
 To make principals eligible to access resources in the Google-owned organization, [add the following rule](https://docs.cloud.google.com/iam/docs/principal-access-boundary-policies-edit#edit-policy) to a Principal Access Boundary policy that applies to the principals:
 
-```
+```json
 {
   "description": "Make principals eligible to access Google-owned public resources",
   "resources": [
@@ -261,11 +261,11 @@ These resources' principal sets contain the following identities:
 
 | Principal set                   | Google Workspace identities in the `example.com` domain | Workforce identity federation pools in `example.com` | Service accounts, workload identity pools, and agent identities in `project-1` | Service accounts, workload identity pools, and agent identities in `project-2` | Service accounts, workload identity pools, and agent identities in `project-3` |
 |---------------------------------|---------------------------------------------------------|------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|--------------------------------------------------------------------------------|
-| Principal set for `example.com` |                                                         |                                                      |                                                                                |                                                                                |                                                                                |
-| Principal set for `folder-a`    |                                                         |                                                      |                                                                                |                                                                                |                                                                                |
-| Principal set for `project-1`   |                                                         |                                                      |                                                                                |                                                                                |                                                                                |
-| Principal set for `project-2`   |                                                         |                                                      |                                                                                |                                                                                |                                                                                |
-| Principal set for `project-3`   |                                                         |                                                      |                                                                                |                                                                                |                                                                                |
+| Principal set for `example.com` | ✓                                                       | ✓                                                    | ✓                                                                              | ✓                                                                              | ✓                                                                              |
+| Principal set for `folder-a`    | ✗                                                       | ✗                                                    | ✗                                                                              | ✓                                                                              | ✓                                                                              |
+| Principal set for `project-1`   | ✗                                                       | ✗                                                    | ✓                                                                              | ✗                                                                              | ✗                                                                              |
+| Principal set for `project-2`   | ✗                                                       | ✗                                                    | ✗                                                                              | ✓                                                                              | ✗                                                                              |
+| Principal set for `project-3`   | ✗                                                       | ✗                                                    | ✗                                                                              | ✗                                                                              | ✓                                                                              |
 
 As a result, the following principals are affected by the following Principal Access Boundary policies:
 
@@ -321,7 +321,7 @@ A Principal Access Boundary policy is a collection of metadata and Principal Acc
 
 For example, the following Principal Access Boundary policy makes the principals who are subject to the policy eligible to access the resources in the organization with the ID `0123456789012` .
 
-```
+```json
 {
   "name": "organizations/0123456789012/locations/global/principalAccessBoundaryPolicies/example-policy",
   "uid": "puid_0123456789012345678",
@@ -385,7 +385,7 @@ A policy binding for a Principal Access Boundary policy contains the name of a p
 
 For example, the following policy binding binds the policy `example-policy` to all principals in the `example.com` organization, which has the ID `0123456789012` . The policy binding also contains a condition that prevents the policy from being enforced for the principal `super-admin@example.com` .
 
-```
+```json
 {
   "name": "organizations/0123456789012/locations/global/policyBindings/example-policy-binding",
   "uid": "buid_01234567890123456789", 

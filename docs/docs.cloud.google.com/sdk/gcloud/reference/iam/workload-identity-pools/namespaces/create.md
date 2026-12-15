@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command creates a workload identity pool namespace with the ID `my-namespace` :
 
-```
+```bash
 gcloud iam workload-identity-pools namespaces create my-namespace --location="global" --workload-identity-pool="my-workload-identity-pool" --description="My namespace description" --disabled
 ```
 

@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command describes the long running workload identity poolProvider operation with the ID `my-operation` :
 
-```
+```bash
 gcloud iam workload-identity-pools operations describe my-operation --workload-identity-pool="my-workload-identity-pool" --location="global"
 ```
 
@@ -75,10 +75,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools operations describe
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools operations describe
 ```

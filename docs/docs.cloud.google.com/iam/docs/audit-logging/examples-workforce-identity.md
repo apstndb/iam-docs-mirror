@@ -27,7 +27,7 @@ To configure audit logs for the token exchange process or Google Cloud console (
 
 The following example shows a log entry for creating a workforce pool. In this example, the user `sam@example.com` created a workforce pool with the ID `my-pool` under the organization with the ID `123456789012` .
 
-```
+```json
 {
   "logName": "organizations/123456789012/logs/cloudaudit.googleapis.com%2Factivity",
   "protoPayload": {
@@ -74,7 +74,7 @@ After you enable Cloud Audit Logs for Data Access activity, IAM generates an aud
 
 The following example shows an audit log entry for a request to exchange a token using Security Token Service ( `sts.googleapis.com` ). In this example, an OIDC token is exchanged for a federated token:
 
-```
+```json
 {
   "logName": "organizations/123456789012/logs/cloudaudit.googleapis.com%2Fdata_access",
   "protoPayload": {
@@ -200,7 +200,7 @@ After you exchange the IdP's token for a federated token, you can use the federa
 
 The following example shows an audit log entry for a request to list the Cloud Storage buckets in a project using a federated token.
 
-```
+```json
 {
   "logName": "projects/my-project/logs/cloudaudit.googleapis.com%2Fdata_access",
   "protoPayload": {
@@ -225,7 +225,7 @@ After you [set up your workforce identity pools](https://docs.cloud.google.com/i
 
 This section provides an example Cloud Audit Logs entry that is logged as a result of a successful sign-in. In this example, the user, `user@example.com` , signs in using a provider `locations/global/workforcePools/my-pool/providers/my-provider` . In this case, the following Cloud Audit Logs entry is generated:
 
-```
+```json
 {
   "logName": "organizations/my-organization-id/logs/cloudaudit.googleapis.com%2Fdata_access",
   "protoPayload": {
@@ -258,7 +258,7 @@ This section provides an example Cloud Audit Logs entry that is logged as a resu
 
 The Cloud Audit Logs entry for SAML providers can additionally contain signing key information in the metadata field.
 
-```
+```json
 {
   "metadata": {
     "mappedPrincipal": "principal://iam.googleapis.com/locations/global/workforcePools/my-pool/subject/user@example.com",
@@ -276,7 +276,7 @@ The Cloud Audit Logs entry for SAML providers can additionally contain signing k
 
 This section provides an example Cloud Audit Logs entry that is logged as a result of a failed sign-in. In this example, the user, `user@example.com` attempts to sign in using a provider `locations/global/workforcePools/my-pool/providers/my-provider` but is denied access due to an attribute condition not being satisfied. In this case, the following Cloud Audit Logs entry is generated:
 
-```
+```json
 {
   "logName": "organizations/my-organization-id/logs/cloudaudit.googleapis.com%2Fdata_access",
   "protoPayload": {
@@ -318,7 +318,7 @@ This section provides an example Cloud Audit Logs entry that is logged as a resu
 
 > **Note:** The Cloud Audit Logs entry is written only for the initiator of the sign-out action.
 
-```
+```json
 {
   "logName": "organizations/my-organization-id/logs/cloudaudit.googleapis.com%2Fdata_access",
   "protoPayload": {
@@ -368,7 +368,7 @@ After you enable Cloud Audit Logs for Data Access audit logs activity, IAM gener
 
 The following example shows an audit log entry for a request to exchange a token. In this example, the principal is federated by using an OIDC provider:
 
-```
+```json
 {
   "logName": "organizations/123456789012/logs/cloudaudit.googleapis.com%2Fdata_access",
   "protoPayload": {
@@ -408,7 +408,7 @@ The following sections describe these logs in more detail and provide example lo
 
 Even when a session length policy in an Access Context Manager `GcpUserAccessBinding` resource matches an OAuth sign-in request, Google Cloud might not grant an extended session. When Google Cloud can't grant the extended session, Security Token Service ( `sts.googleapis.com` ) logs the reason in the `protoPayload.metadata.extendedSessionNotProvidedReason` field of the Data Access audit log entry for `OauthSignIn` . The reason is typically either the configuration of the workforce identity pool provider or a missing IdP refresh token. For example, the following audit log entry reports that Google Cloud didn't grant an extended session because a refresh token is missing:
 
-```
+```json
 {
   "protoPayload": {
     "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
@@ -466,7 +466,7 @@ Even when a session length policy in an Access Context Manager `GcpUserAccessBin
 
 When an authorization code or refresh token is exchanged and a refresh token is issued for an extended session, the Data Access audit log entry for `ExchangeOauthToken` includes the `protoPayload.metadata.refresh_token_expire_time` field. This field indicates when the extended session expires, as shown in the following example:
 
-```
+```json
 {
   "protoPayload": {
     "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
@@ -531,7 +531,7 @@ Workforce Identity Federation writes a `severity=ERROR` platform log entry whene
 
 The following example shows a platform log entry for a failed background attribute refresh:
 
-```
+```json
 {
   "insertId": "9f8e7d6c5b",
   "jsonPayload": {
@@ -560,7 +560,7 @@ The following example shows a platform log entry for a failed background attribu
 
 When you enable detailed audit logging ( `--detailed-audit-logging` ) on the workforce identity pool provider, Workforce Identity Federation writes a `severity=INFO` platform log entry that contains the updated attributes each time a background attribute refresh succeeds:
 
-```
+```json
 {
   "insertId": "4b3a2c1d0e",
   "jsonPayload": {

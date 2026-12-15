@@ -22,7 +22,7 @@ EXAMPLES
 
 To list all policy instances in organization `123` , run:
 
-```
+```bash
 gcloud iam principal-access-boundary-policies list --organization=123 --location=global
 ```
 
@@ -82,6 +82,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam principal-access-boundary-policies list
 ```

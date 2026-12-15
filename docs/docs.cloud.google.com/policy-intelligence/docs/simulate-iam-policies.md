@@ -166,7 +166,7 @@ To simulate a change to an allow policy, follow the [read-modify-write](https://
 
 1.  Read the current allow policy by running the following command:
 
-    ```
+    ```bash
     gcloud resource-type get-iam-policy resource-id --format=format > filepath
     ```
 
@@ -179,7 +179,7 @@ To simulate a change to an allow policy, follow the [read-modify-write](https://
 
     For example, the following command gets the allow policy for the project `my-project` in JSON format and saves it to the user's home directory:
 
-    ```
+    ```bash
     gcloud projects get-iam-policy my-project --format=json > ~/policy.json
     ```
 
@@ -189,7 +189,7 @@ To simulate a change to an allow policy, follow the [read-modify-write](https://
 
 3.  Run the following command to simulate the change to the allow policy:
 
-    ```
+    ```bash
     gcloud iam simulator replay-recent-access \
         full-resource-name \
         filepath \
@@ -216,7 +216,7 @@ To simulate a change to an allow policy, follow the [read-modify-write](https://
 
     The following is a sample response for an allow policy simulation involving the user `my-user@example.com` . In this case, if the proposed change were applied, `my-user@example.com` would potentially no longer have the `resourcemanager.projects.list` and `resourcemanager.projects.get` permissions for the project `my-project` , and would certainly no longer have the `resourcemanager.projects.update` permission for the project `my-project` :
 
-    ```
+    ```json
     [
       {
         "accessTuple": {
@@ -1138,7 +1138,7 @@ When you use the `replay-recent-access` command, the gcloud CLI's response conta
 
 Each replay result describes an access attempt whose result would have been different if the proposed allow policy had been in place at the time of the attempt. For example, the following replay result shows that `my-user@example.com` used the `resourcemanager.projects.update` permission in the past to perform an action in the project `my-project` . However, if the proposed allow policy had been in place, they would have been denied access.
 
-```
+```json
 {
   "accessTuple": {
     "fullResourceName": "//cloudresourcemanager.googleapis.com/projects/my-project",
@@ -1231,7 +1231,7 @@ When you call the `replays.results.list` method, the response contains a list of
 
 Each replay result describes an access attempt whose result would have been different if the proposed allow policy had been in place at the time of the attempt. For example, the following replay result shows that `my-user@example.com` used the `resourcemanager.projects.update` permission in the past to perform an action in the project `my-project` . However, if the proposed allow policy had been in place, they would have been denied access.
 
-```
+```json
 {
   "accessTuple": {
     "fullResourceName": "//cloudresourcemanager.googleapis.com/projects/my-project",
@@ -1488,7 +1488,7 @@ Policy Simulator generates the following types of errors:
 <td><code>UNSUPPORTED_RESOURCE</code></td>
 <td>12</td>
 <td><p>The proposed allow policy changes permissions associated with unsupported resource types. This error appears in the <code>replayResult.error</code> field and contains a list of the permissions associated with unsupported resource types. For example:</p>
-<pre data-fenced=""><code>&quot;error&quot;: {
+<pre class="json"><code>&quot;error&quot;: {
   &quot;code&quot;: 12,
   &quot;details&quot;: [
     {
@@ -1604,7 +1604,7 @@ Policy Simulator generates the following types of errors:
 <td><code>UNSUPPORTED_RESOURCE</code></td>
 <td>12</td>
 <td><p>The proposed allow policy changes permissions associated with unsupported resource types. This error appears in the <code>replayResult.error</code> field and contains a list of the permissions associated with unsupported resource types. For example:</p>
-<pre data-fenced=""><code>&quot;error&quot;: {
+<pre class="json"><code>&quot;error&quot;: {
   &quot;code&quot;: 12,
   &quot;details&quot;: [
     {
@@ -1653,7 +1653,7 @@ To apply a simulated change to an allow policy, follow these steps:
 
 Use the [`set-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/projects/set-iam-policy) command, and provide a path to the JSON file that contains the simulated allow policy that you want to apply:
 
-```
+```bash
 gcloud resource-type set-iam-policy resource-id filepath
 ```
 
@@ -1746,7 +1746,7 @@ If you are using the gcloud CLI, you can save Policy Simulator results as JSON, 
 
 To save a simulation's results as a JSON or YAML file, add the following flag to the `replay-recent-access` command when running the simulation:
 
-```
+```bash
 --output=output-format > filename
 ```
 
@@ -1759,7 +1759,7 @@ Replace the following values:
 
 To save a CSV file, add the following flag to the `replay-recent-access` command when running the simulation:
 
-```
+```bash
 --flatten="diffs[]" --format=csv(output-fields) > filename
 ```
 
@@ -1772,7 +1772,7 @@ Optionally, you can add additional fields, such as `errors[]` to the [`--flatten
 
 The following is an example of a `replay-recent-access` command that saves the most important fields of the simulation results as the CSV file `simulation-results.csv` :
 
-```
+```bash
 gcloud iam simulator replay-recent-access --flatten="diffs[]" \
     --format="csv(diffs.accessTuple.principal, diffs.accessTuple.permission, \
     diffs.accessTuple.fullResourceName, diffs.diff.accessDiff.accessChange, \

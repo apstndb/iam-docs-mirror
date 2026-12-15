@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists all namespaces in the workload identity pool, including soft-deleted namespaces:
 
-```
+```bash
 gcloud iam workload-identity-pools namespaces list --workload-identity-pool="my-workload-identity-pool" --location="global" --show-deleted
 ```
 

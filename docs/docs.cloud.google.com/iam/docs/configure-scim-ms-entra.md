@@ -378,7 +378,7 @@ After configuring SCIM, you can use `curl` to query the IAM SCIM service endpoin
 
 To verify that a user synced correctly, search for the user's `userName` by using the following filter:
 
-```
+```bash
 curl -H "Authorization: Bearer SCIM_TOKEN" \
   "https://iamscim.googleapis.com/v1alpha1/tenants/SCIM_TENANT_UID/Users?filter=userName%20eq%20%22USER_NAME%22"
 ```
@@ -403,7 +403,7 @@ Example response:
 
 To verify that a group synced correctly, search for the group's `displayName` by using the following filter:
 
-```
+```bash
 curl -H "Authorization: Bearer SCIM_TOKEN" \
   "https://iamscim.googleapis.com/v1alpha1/tenants/SCIM_TENANT_UID/Groups?filter=displayName%20eq%20%22GROUP_NAME%22"
 ```
@@ -428,7 +428,7 @@ Example response:
 
 To verify if a specific user is a member of a group, use a filter that specifies both the group ID and the user ID.
 
-```
+```bash
 curl -H "Authorization: Bearer SCIM_TOKEN" \
   "https://iamscim.googleapis.com/v1alpha1/tenants/SCIM_TENANT_UID/Groups?filter=id%20eq%20%22GROUP_ID%22%20and%20members%20eq%20%22USER_ID%22"
 ```

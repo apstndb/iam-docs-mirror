@@ -248,7 +248,7 @@ To do this, Enterprise Example Organization's Admin performs the following tasks
 
 3.  Create the following allow policy for the `example-organization-partner` pool:
 
-    ```
+    ```json
     {
       "bindings": [
         {
@@ -277,7 +277,7 @@ Workforce Identity Federation administrative features, including workforce pool 
 
 For Security Token Service API requests where the audience is a [Workforce Identity Federation](https://docs.cloud.google.com/iam/docs/federated-identity-supported-services) pool (which is an organization-level resource), you must configure egress rules. This is necessary because VPC Service Controls does not support adding organization-level resources directly to perimeters. The following egress rules allow requests originating from the perimeter to reach the Workforce STS APIs that interact with organization-level Workforce pools:
 
-```
+```yaml
 - egressTo:
     operations:
       - serviceName: 'sts.googleapis.com'

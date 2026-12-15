@@ -24,7 +24,7 @@ EXAMPLES
 
 The following command undeletes a service account with unique id `103271949540120710052` :
 
-```
+```bash
 gcloud iam service-accounts undelete 103271949540120710052
 ```
 
@@ -47,10 +47,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts undelete
 ```
 
-```
+```bash
 gcloud beta iam service-accounts undelete
 ```

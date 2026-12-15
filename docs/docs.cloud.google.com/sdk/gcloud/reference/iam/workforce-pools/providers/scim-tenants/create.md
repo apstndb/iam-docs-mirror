@@ -24,13 +24,13 @@ EXAMPLES
 
 To create a SCIM tenant with ID `my-tenant` under provider `my-okta-provider` in pool `my-pool` located in `global` with claim mappings:
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants create my-tenant --location=global --workforce-pool=my-pool --provider=my-okta-provider --claim-mapping="google.subject=user.externalId,google.group=group.externalId"
 ```
 
 To create a SCIM tenant `sales-tenant` under provider `salesforce` in pool `partner-pool` located in `europe-west1` with claim mappings:
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants create sales-tenant --location=europe-west1 --workforce-pool=partner-pool --provider=salesforce --claim-mapping="google.subject=user.externalId,google.group=group.externalId"
 ```
 
@@ -96,10 +96,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers scim-tenants create
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers scim-tenants create
 ```

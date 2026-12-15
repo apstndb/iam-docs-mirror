@@ -22,7 +22,7 @@ EXAMPLES
 
 To search for policy bindings with target, run:
 
-```
+```bash
 gcloud iam policy-bindings search-target-policy-bindings --organization=123 --location=global --target=//cloudresourcemanager.googleapis.com/organizations/123
 ```
 
@@ -111,6 +111,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam policy-bindings search-target-policy-bindings
 ```

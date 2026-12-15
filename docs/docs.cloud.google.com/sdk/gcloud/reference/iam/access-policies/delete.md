@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete `my-policy` instance, run:
 
-```
+```bash
 gcloud iam access-policies delete my-policy
 ```
 
@@ -101,6 +101,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam access-policies delete
 ```

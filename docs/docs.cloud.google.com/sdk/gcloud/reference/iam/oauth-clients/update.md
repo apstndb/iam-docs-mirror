@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command updates the OAuth client with ID `my-oauth-client` in the default project:
 
-```
+```bash
 gcloud iam oauth-clients update my-oauth-client --location="global" --display-name="My oauth client" --description="My oauth client description" --disabled --allowed-grant-types="authorization-code-grant,refresh-token-grant" --allowed-scopes="https://www.googleapis.com/auth/cloud-platform\
 ,openid" --allowed-redirect-uris="http://localhost/"
 ```
@@ -106,6 +106,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam oauth-clients update
 ```

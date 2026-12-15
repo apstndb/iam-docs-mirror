@@ -24,7 +24,7 @@ EXAMPLES
 
 To create a SCIM token with ID `my-token` under tenant `my-tenant` provider `my-provider` in pool `my-pool` located in `global` :
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants tokens create my-token --location=global --workforce-pool=my-pool --provider=my-provider --scim-tenant=my-tenant
 ```
 
@@ -88,10 +88,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers scim-tenants tokens create
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers scim-tenants tokens create
 ```

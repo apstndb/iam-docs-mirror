@@ -35,10 +35,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools providers operations
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools providers operations
 ```

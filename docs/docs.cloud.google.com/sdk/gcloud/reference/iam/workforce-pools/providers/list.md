@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists the workforce pool providers in the workforce pool with ID `my-workforce-pool` , including soft-deleted pools:
 
-```
+```bash
 gcloud iam workforce-pools providers list --workforce-pool="my-workforce-pool" --location="global" --show-deleted
 ```
 
@@ -82,10 +82,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers list
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers list
 ```

@@ -720,13 +720,13 @@ Congratulations! You used the IAM methods in the Resource Manager API to modify 
 
 1.  Optional: Revoke the authentication credentials that you created, and delete the local credential file.
 
-    ```
+    ```bash
     gcloud auth application-default revoke
     ```
 
 2.  Optional: Revoke credentials from the gcloud CLI.
 
-    ```
+    ```bash
     gcloud auth revoke
     ```
 

@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command removes an attestation rule with a Google Cloud resource on a workload identity pool managed identity `my-managed-identity` .
 
-```
+```bash
 gcloud iam workload-identity-pools managed-identities remove-attestation-rule my-managed-identity --namespace="my-namespace" --workload-identity-pool="my-workload-identity-pool" --location="global" --google-cloud-resource="//compute.googleapis.com/projects/123/type/Instance/attached_service_account.uid/12345"
 ```
 

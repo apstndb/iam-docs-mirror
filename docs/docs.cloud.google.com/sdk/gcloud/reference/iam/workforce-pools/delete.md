@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command deletes a workforce pool with ID `my-workforce-pool` :
 
-```
+```bash
 gcloud iam workforce-pools delete my-workforce-pool --location=global
 ```
 
@@ -68,10 +68,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools delete
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools delete
 ```

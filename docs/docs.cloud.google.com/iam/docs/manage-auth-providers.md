@@ -58,7 +58,7 @@ To update the description or authentication details of an auth provider, use the
 
 1.  To update an auth provider, run the following command:
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors update AUTH_PROVIDER_NAME \
         --location="LOCATION" \
         --description="NEW_DESCRIPTION" \
@@ -98,7 +98,7 @@ If you want to temporarily stop an agent from using an auth provider without del
 
 1.  To enable an auth provider, run the following command:
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors update AUTH_PROVIDER_NAME \
         --location="LOCATION" \
         --state=enabled
@@ -106,7 +106,7 @@ If you want to temporarily stop an agent from using an auth provider without del
 
 2.  To disable an auth provider, run the following command:
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors update AUTH_PROVIDER_NAME \
         --location="LOCATION" \
         --state=disabled
@@ -139,7 +139,7 @@ When you no longer need an auth provider, you can delete it. Deleting an auth pr
 
 1.  To delete an auth provider, run the following command:
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors delete AUTH_PROVIDER_NAME \
         --location="LOCATION"
     ```
@@ -171,7 +171,7 @@ If you accidentally delete an auth provider, you can restore it from its soft-de
 
 1.  To restore an auth provider, run the following command:
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors undelete AUTH_PROVIDER_NAME \
         --location="LOCATION"
     ```

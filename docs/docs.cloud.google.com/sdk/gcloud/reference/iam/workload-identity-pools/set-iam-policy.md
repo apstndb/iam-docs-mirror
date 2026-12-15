@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command reads an IAM policy defined in a JSON file `policy.json` and sets it for the workload identity pool with ID `my-workload-identity-pool` :
 
-```
+```bash
 gcloud iam workload-identity-pools set-iam-policy my-workload-identity-pool policy.json --location="global"
 ```
 

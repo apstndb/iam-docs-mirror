@@ -230,7 +230,7 @@ Different services offer different attributes and functions that you can use to 
 
 For example, if you're adding a condition that uses an attribute provided by IAM, you preface the condition with `iam.googleapis.com` :
 
-```
+```json
 "conditions": {
   "iam.googleapis.com": {
     "title": "CONDITION_TITLE",

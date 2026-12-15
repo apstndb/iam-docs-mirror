@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists the apps that are installed in the workforce pool with ID `my-workforce-pool` , including soft-deleted pools:
 
-```
+```bash
 gcloud iam workforce-pools installed-apps list --workforce-pool="my-workforce-pool" --location="global" --show-deleted
 ```
 
@@ -82,6 +82,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools installed-apps list
 ```

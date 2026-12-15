@@ -428,7 +428,7 @@ By default, Workforce Identity Federation uses only the SAML assertion or ID tok
 
 | Source              | Google Cloud | Gemini Enterprise |
 |---------------------|--------------|-------------------|
-| SAML or ID token    |              |                   |
+| SAML or ID token    | ✓            | ✓                 |
 | Microsoft Graph API | \-           | \-                |
 | SCIM tenant         | \-           | \-                |
 
@@ -437,7 +437,7 @@ If you use Microsoft Entra ID as your IdP, you can enable the [extra attributes]
 | Source              | Google Cloud | Gemini Enterprise |
 |---------------------|--------------|-------------------|
 | SAML or ID token    | \-           | \-                |
-| Microsoft Graph API |              |                   |
+| Microsoft Graph API | ✓            | ✓                 |
 | SCIM tenant         | \-           | \-                |
 
 If you use Gemini Enterprise, you can configure Workforce Identity Federation to use a SCIM tenant, which changes the behavior as follows:
@@ -447,9 +447,9 @@ If you use Gemini Enterprise, you can configure Workforce Identity Federation to
 
 | Source              | Google Cloud | Gemini Enterprise |
 |---------------------|--------------|-------------------|
-| SAML or ID token    |              | \-                |
+| SAML or ID token    | ✓            | \-                |
 | Microsoft Graph API | \-           | \-                |
-| SCIM tenant         | \-           |                   |
+| SCIM tenant         | \-           | ✓                 |
 
 For each group membership, Workforce Identity Federation derives a principal identifier by performing the following steps:
 
@@ -498,10 +498,10 @@ The following approaches can help you mitigate these risks and reduce the number
 
   | Group Type            | Google Cloud | Gemini (Sync-less) | Gemini (SCIM) |
   |-----------------------|--------------|--------------------|---------------|
-  | Access groups         |              |                    | \-            |
-  | Enforcement groups    |              |                    | \-            |
-  | Organizational groups | Not needed   | \*                 | \-            |
-  | Collaboration groups  | Not needed   | \*                 | \-            |
+  | Access groups         | ✓            | ✓                  | \-            |
+  | Enforcement groups    | ✓            | ✓                  | \-            |
+  | Organizational groups | Not needed   | ✓ \*               | \-            |
+  | Collaboration groups  | Not needed   | ✓ \*               | \-            |
 
   \* Required only if using data-ingestion-based connectors.
 

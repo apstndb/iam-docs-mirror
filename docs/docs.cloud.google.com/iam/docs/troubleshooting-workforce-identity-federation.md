@@ -137,7 +137,7 @@ To resolve this issue, do the following:
 
     To disable programmatic sign-in, run the following command:
 
-    ```
+    ```bash
     gcloud iam workforce-pools update WORKFORCE_POOL_ID \
         --location="global" \
         --disable-programmatic-signin
@@ -196,7 +196,7 @@ This error occurs for a SAML workforce identity pool provider when the attribute
 
 For example, consider a SAML workforce identity pool provider that has the attribute mapping, `attribute.role=assertion.attributes.userRole` . In a SAML assertion, an `Attribute` can have multiple `AttributeValue` tags as shown in the example that follows. Thus, all SAML attributes are considered lists, so `assertion.attributes.userRole` is a list.
 
-```
+```yaml
 <saml:Attribute Name="userRole">
     <saml:AttributeValue>
       security-admin
@@ -472,7 +472,7 @@ To resolve this issue, do the following:
 
     > **Note:** Each SCIM tenant supports a maximum of two SCIM tokens. If you already have two tokens, you must delete an existing token before creating a new one. For more information, see [SCIM token creation fails](https://docs.cloud.google.com/iam/docs/troubleshooting-workforce-identity-federation#scim-token-creation-fails) .
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers scim-tenants tokens create SCIM_TOKEN_ID \
         --workforce-pool="WORKFORCE_POOL_ID" \
         --provider="PROVIDER_ID" \
@@ -516,7 +516,7 @@ To resolve this issue, do the following:
 
 2.  List existing SCIM tenants to check if a tenant already exists:
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers scim-tenants list \
         --workforce-pool="WORKFORCE_POOL_ID" \
         --provider="PROVIDER_ID" \
@@ -530,7 +530,7 @@ To resolve this issue, do the following:
 
 3.  If a previously deleted tenant is soft-deleted, permanently delete it using the `--hard-delete` flag:
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers scim-tenants delete SCIM_TENANT_ID \
         --workforce-pool="WORKFORCE_POOL_ID" \
         --provider="PROVIDER_ID" \
@@ -557,7 +557,7 @@ To resolve this issue, do the following:
 
 2.  List existing SCIM tokens to check if the limit of two tokens has been reached:
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers scim-tenants tokens list \
         --workforce-pool="WORKFORCE_POOL_ID" \
         --provider="PROVIDER_ID" \
@@ -573,7 +573,7 @@ To resolve this issue, do the following:
 
 3.  If the SCIM tenant already has two tokens, delete an unused or invalid token:
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers scim-tenants tokens delete SCIM_TOKEN_ID \
         --workforce-pool="WORKFORCE_POOL_ID" \
         --provider="PROVIDER_ID" \
@@ -629,7 +629,7 @@ To resolve this issue, do the following:
 
     - **Verify user sync** :
 
-      ```
+      ```bash
       curl -G -H "Authorization: Bearer SCIM_TOKEN" \
         "https://iamscim.googleapis.com/v1alpha1/tenants/SCIM_TENANT_UID/Users" \
         --data-urlencode 'filter=userName eq "USER_NAME"'
@@ -637,7 +637,7 @@ To resolve this issue, do the following:
 
     - **Verify group sync** :
 
-      ```
+      ```bash
       curl -G -H "Authorization: Bearer SCIM_TOKEN" \
         "https://iamscim.googleapis.com/v1alpha1/tenants/SCIM_TENANT_UID/Groups" \
         --data-urlencode 'filter=displayName eq "GROUP_NAME"'
@@ -645,7 +645,7 @@ To resolve this issue, do the following:
 
     - **Verify group membership** : Confirm that a user is a member of a group:
 
-      ```
+      ```bash
       curl -G -H "Authorization: Bearer SCIM_TOKEN" \
         "https://iamscim.googleapis.com/v1alpha1/tenants/SCIM_TENANT_UID/Groups" \
         --data-urlencode 'filter=id eq "GROUP_ID" and members eq "USER_ID"'
@@ -668,7 +668,7 @@ To resolve this issue, do the following:
 
 4.  **Verify SCIM usage on the provider** : Check the `scimUsage` field on the workforce pool provider that owns the SCIM tenant:
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers describe PROVIDER_ID \
         --workforce-pool="WORKFORCE_POOL_ID" \
         --location="global"
@@ -685,7 +685,7 @@ To resolve this issue, do the following:
 
     ### OIDC
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers update-oidc PROVIDER_ID \
         --workforce-pool="WORKFORCE_POOL_ID" \
         --location="global" \
@@ -694,7 +694,7 @@ To resolve this issue, do the following:
 
     ### SAML
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers update-saml PROVIDER_ID \
         --workforce-pool="WORKFORCE_POOL_ID" \
         --location="global" \
@@ -955,7 +955,7 @@ When you update a user's attributes or group memberships in your IdP during an a
 
 - **OIDC background attribute refresh** : Workforce Identity Federation synchronizes attributes every 12 hours ( `43200s` ) by default. On OIDC workforce identity pool providers that use the authorization code flow, you can set the `--attribute-sync-interval` flag ( `attributeSyncInterval` field) to a value between 30 minutes ( `1800s` ) and 12 hours ( `43200s` ):
 
-  ```
+  ```bash
   gcloud iam workforce-pools providers update-oidc PROVIDER_ID \
       --workforce-pool="WORKFORCE_POOL_ID" \
       --location="global" \

@@ -31,7 +31,7 @@ Conditions are specified in the role bindings of a resource's allow policy. If a
 
 To add a condition to a role binding, you define the `condition` field:
 
-```
+```json
 "bindings": [
   {
     "role": "ROLE",
@@ -70,7 +70,7 @@ Conditions in deny policies have the same structure as conditions in allow polic
 
 To add a condition to a deny rule, you define the `denialCondition` field:
 
-```
+```json
 "rules": [
   {
     "denyRule": {
@@ -115,7 +115,7 @@ Conditions in UAPs are similar to conditions in allow and deny policies, with a 
 
 To add a condition to a UAP rule, you add an item to the `conditions` field:
 
-```
+```json
 "rules": [
   {
     "principals": [
@@ -145,7 +145,7 @@ When writing a condition, you always preface the condition with the name of the 
 
 For example, if you're adding a condition that uses an attribute provided by IAM, you preface the condition with `iam.googleapis.com` :
 
-```
+```json
 "conditions": {
   "iam.googleapis.com": {
     "title": "CONDITION_TITLE",
@@ -157,7 +157,7 @@ For example, if you're adding a condition that uses an attribute provided by IAM
 
 If you want to add an attribute provided by Eventarc, you need to add a second condition:
 
-```
+```json
 "conditions": {
   "iam.googleapis.com": {
     "title": "CONDITION_TITLE",
@@ -184,7 +184,7 @@ Conditions are specified in each policy binding. If a policy binding has a condi
 
 To add a condition to a policy binding, you define the `condition` field in the policy binding:
 
-```
+```json
 {
   "displayName": "DISPLAY_NAME",
   "target": {
@@ -208,7 +208,7 @@ To learn how to create policy bindings for Principal Access Boundary policies, s
 
 The `condition` object has the following structure:
 
-```
+```json
 "condition": {
     "title": ...,
     "description": ...,
@@ -362,14 +362,14 @@ request.time.getHours('Europe/Berlin') >= 9 &&
 request.time.getHours('Europe/Berlin') <= 17 &&
 // Days of the week range from 0 to 6, where 0 == Sunday and 6 == Saturday.
 request.time.getDayOfWeek('Europe/Berlin') >= 1 &&
-request.time.getDayOfWeek('Europe/Berlin') <= '
+request.time.getDayOfWeek('Europe/Berlin') <= 5
 ```
 
 In a role binding, the following condition expression allows access only for June of 2020, based on the time zone for Berlin, Germany:
 
 ```
-request.time.getFullYear('Europe/Berlin') == 2020
-request.time.getMonth('Europe/Berlin') < 6
+request.time.getFullYear('Europe/Berlin') == 2020 &&
+request.time.getMonth('Europe/Berlin') == 5
 ```
 
 To specify a timestamp, use [RFC 3339](https://www.ietf.org/rfc/rfc3339.txt) format. To specify a time zone, use the identifiers in the [IANA Time Zone Database](https://www.iana.org/time-zones) .
@@ -417,12 +417,12 @@ request.path.startsWith('/admin')
 
 #### Example expression with different types of attributes
 
-In a role binding, the following condition expression allows access if the request is made during a specific time, matching a resource name prefix, and for a specific resource type:
+In a role binding, the following condition expression allows access if the request is made during a specific time. If the request is to access an instance, then the resource in the request must also match a specific name prefix:
 
 ```
 request.time > timestamp('2018-08-03T16:00:00-07:00') &&
 request.time < timestamp('2018-08-03T16:05:00-07:00') &&
-resource.name.startsWith('projects/project-123/zones/us-east1-b/instances/dev' ||
+(resource.name.startsWith('projects/project-123/zones/us-east1-b/instances/dev') ||
 resource.type != 'compute.googleapis.com/Instance')
 ```
 

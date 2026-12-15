@@ -14,7 +14,7 @@ Workforce Identity Federation lets you use PingFederate as an identity provider 
 
 2.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -44,7 +44,7 @@ If you configure permissions in a development or test environment—but not in a
 
 To create the workforce identity pool, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools create WORKFORCE_POOL_ID \
     --organization=ORGANIZATION_ID \
     --display-name="DISPLAY_NAME" \
@@ -96,7 +96,7 @@ To set up a PingFederate application that uses the SAML 2.0 protocol, do the fol
 
 3.  In **General Info** , set the **Partner's Entity ID (Connection ID)** to the following:
 
-    ```
+    ```html
     https://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID
     ```
 
@@ -108,7 +108,7 @@ To set up a PingFederate application that uses the SAML 2.0 protocol, do the fol
 
 7.  To set up console (federated) sign-in, in **Assertion Consumer Service URL** , add the following endpoint URL:
 
-    ```
+    ```html
     https://auth.cloud.google/signin-callback/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID
     ```
 
@@ -151,7 +151,7 @@ This section describes how to create a [workforce identity pool provider](https:
 
     To create the SAML workforce identity pool provider, run the following command:
 
-    ```
+    ```bash
     gcloud iam workforce-pools providers create-saml WORKFORCE_PROVIDER_ID \
         --workforce-pool="WORKFORCE_POOL_ID" \
         --display-name="DISPLAY_NAME" \
@@ -250,7 +250,7 @@ You can manage roles for single identities, a group of identities, or an entire 
 
 To grant the Storage Admin role ( `roles/storage.admin` ) to all identities within a specific department for the `TEST_PROJECT_ID` project, run the following command:
 
-```
+```bash
 gcloud projects add-iam-policy-binding TEST_PROJECT_ID \
     --role="roles/storage.admin" \
     --member="principalSet://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/attribute.department/DEPARTMENT_VALUE"
@@ -266,7 +266,7 @@ Replace the following:
 
 To grant the Storage Admin role ( `roles/storage.admin` ) to all identities within the `GROUP_ID` group for the `TEST_PROJECT_ID` project, run the following command:
 
-```
+```bash
 gcloud projects add-iam-policy-binding TEST_PROJECT_ID \
     --role="roles/storage.admin" \
     --member="principalSet://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/group/GROUP_ID"
@@ -306,7 +306,7 @@ Run the following command to create a login configuration file:
 
 ### Linux and macOS
 
-```
+```bash
 gcloud iam workforce-pools create-login-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --output-file=LOGIN_CONFIG_PATH
@@ -314,7 +314,7 @@ gcloud iam workforce-pools create-login-config \
 
 ### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workforce-pools create-login-config `
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID `
     --output-file=LOGIN_CONFIG_PATH
@@ -332,7 +332,7 @@ The login configuration file contains the endpoints used by the gcloud CLI to en
 
 The login configuration file content looks similar to the following:
 
-```
+```json
 {
   "universe_domain": "googleapis.com",
   "universe_cloud_web_domain": "cloud.google",
@@ -356,7 +356,7 @@ To use the login configuration file with an environment variable, complete the f
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud auth login
     ```
 
@@ -370,13 +370,13 @@ To use the login configuration file with a gcloud CLI configuration property, co
 
 1.  Set the active gcloud CLI configuration's `auth/login_config_file` property to the login configuration file's path with the following command:
 
-    ```
+    ```bash
     gcloud config set auth/login_config_file LOGIN_CONFIG_PATH
     ```
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud auth login
     ```
 
@@ -384,7 +384,7 @@ To use the login configuration file with a gcloud CLI configuration property, co
 
 To stop using the login configuration file for `gcloud auth login` commands, unset the property with the following command:
 
-```
+```bash
 gcloud config unset auth/login_config_file
 ```
 
@@ -394,7 +394,7 @@ To use the login configuration file directly with the `gcloud auth login` comman
 
 - If you used the `--activate` flag when you created the login configuration file, run the following command:
 
-  ```
+  ```bash
   gcloud auth login
   ```
 
@@ -402,14 +402,14 @@ To use the login configuration file directly with the `gcloud auth login` comman
 
   ### Linux and macOS
 
-  ```
+  ```bash
   gcloud auth login \
       --login-config=LOGIN_CONFIG_PATH
   ```
 
   ### Windows (PowerShell)
 
-  ```
+  ```bash
   gcloud auth login `
       --login-config=LOGIN_CONFIG_PATH
   ```
@@ -432,7 +432,7 @@ To sign in to PingFederate with the gcloud CLI using the SAML protocol, do the f
 
 3.  Generate a configuration file:
 
-    ```
+    ```bash
     gcloud iam workforce-pools create-cred-config \
         locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
         --subject-token-type=urn:ietf:params:oauth:token-type:saml2 \
@@ -448,7 +448,7 @@ To sign in to PingFederate with the gcloud CLI using the SAML protocol, do the f
 
 4.  The configuration file that's generated looks similar to the following:
 
-    ```
+    ```json
     {
       "type": "external_account",
       "audience": "//iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID",
@@ -463,7 +463,7 @@ To sign in to PingFederate with the gcloud CLI using the SAML protocol, do the f
 
 5.  To sign in to the gcloud CLI using token exchange, run the following command:
 
-    ```
+    ```bash
     gcloud auth login --cred-file=config.json
     ```
 
@@ -473,7 +473,7 @@ To sign in to PingFederate with the gcloud CLI using the SAML protocol, do the f
 
 6.  To list the credentialed accounts and the active account, run the following command:
 
-    ```
+    ```bash
     gcloud auth list
     ```
 
@@ -492,7 +492,7 @@ To verify your access in the console (federated), do the following:
 
 To list Cloud Storage buckets and objects for the project that you have access to, run the following command:
 
-```
+```bash
 gcloud alpha storage ls --project="TEST_PROJECT_ID"
 ```
 

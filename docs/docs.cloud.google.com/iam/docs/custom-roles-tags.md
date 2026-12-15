@@ -6,7 +6,7 @@ description: Learn how to add tags to custom roles to granularly control who can
 data_source: docs.cloud.google.com
 ---
 
-This guide describes how to create and manage tags for custom roles.
+Users with the correct permissions can view, update, and delete custom roles. To refine which custom roles these users can access, you can attach tags to your custom roles, then add conditions that reference those tags to your allow policies. This document shows you how to attach, list, and detach tags on custom roles.
 
 ## About tags
 

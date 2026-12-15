@@ -83,7 +83,7 @@ The format for this command varies depending on the resource type you're managin
 
 Optionally, add the following arguments to the command to specify the format and export the results:
 
-```
+```bash
 --format=FORMAT > PATH
 ```
 
@@ -251,7 +251,7 @@ The format for this command varies depending on the resource type you're managin
 
 Optionally, add the following arguments to the command to specify the format and export the results:
 
-```
+```bash
 --format=FORMAT > PATH
 ```
 
@@ -280,7 +280,7 @@ To ensure that you don't overwrite other changes, don't edit or remove the allow
 
 To edit the roles that an allow policy grants, you need to edit the role bindings in the allow policy. Role bindings have the following format:
 
-```
+```json
 {
   "role": "ROLE_NAME",
   "members": [
@@ -327,7 +327,7 @@ Edit the allow policy by adding the principal to an existing role binding. Note 
 
 For example, imagine the allow policy contains the following role binding, which grants the Compute Instance Admin role ( `roles/compute.instanceAdmin` ) to Kai:
 
-```
+```json
 {
   "role": "roles/compute.instanceAdmin",
   "members": [
@@ -338,7 +338,7 @@ For example, imagine the allow policy contains the following role binding, which
 
 To grant that same role to Raha, add Raha's principal identifier to the existing role binding:
 
-```
+```json
 {
   "role": "roles/compute.instanceAdmin",
   "members": [
@@ -354,7 +354,7 @@ Edit the allow policy by adding the principal to an existing role binding. Note 
 
 For example, imagine the allow policy contains the following role binding, which grants the Compute Instance Admin role ( `roles/compute.instanceAdmin` ) to Kai:
 
-```
+```json
 {
   "role": "roles/compute.instanceAdmin",
   "members": [
@@ -365,7 +365,7 @@ For example, imagine the allow policy contains the following role binding, which
 
 To grant that same role to Raha, add Raha's principal identifier to the existing role binding:
 
-```
+```json
 {
   "role": "roles/compute.instanceAdmin",
   "members": [
@@ -383,7 +383,7 @@ Edit the allow policy by adding a new role binding that grants the role to the p
 
 For example, to grant the Compute Load Balancer Admin role ( `roles/compute.loadBalancerAdmin` ) to Raha, add the following role binding to the `bindings` array for the allow policy:
 
-```
+```json
 {
   "role": "roles/compute.loadBalancerAdmin",
   "members": [
@@ -398,7 +398,7 @@ Edit the allow policy by adding a new role binding that grants the role to the p
 
 For example, to grant the Compute Load Balancer Admin role ( `roles/compute.loadBalancerAdmin` ) to Raha, add the following role binding to the `bindings` array for the allow policy:
 
-```
+```json
 {
   "role": "roles/compute.loadBalancerAdmin",
   "members": [

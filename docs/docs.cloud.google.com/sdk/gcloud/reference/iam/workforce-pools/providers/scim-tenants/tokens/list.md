@@ -22,13 +22,13 @@ EXAMPLES
 
 To list all SCIM tokens under tenant `my-tenant` provider `my-provider` in pool `my-pool` located in `global` :
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants tokens list --location=global --workforce-pool=my-pool --provider=my-provider --scim-tenant=my-tenant
 ```
 
 To list deleted SCIM tokens as well:
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants tokens list --location=global --workforce-pool=my-pool --provider=my-provider --scim-tenant=my-tenant --show-deleted
 ```
 
@@ -100,10 +100,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers scim-tenants tokens list
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers scim-tenants tokens list
 ```

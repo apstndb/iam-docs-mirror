@@ -14,6 +14,12 @@ You can see the latest product updates for all of Google Cloud on the [Google Cl
 
 To get the latest product updates delivered to you, add the URL of this page to your [feed reader](https://wikipedia.org/wiki/Comparison_of_feed_aggregators) , or add the [feed URL](https://docs.cloud.google.com/feeds/iam-release-notes.xml) directly.
 
+## December 14, 2026
+
+Feature
+
+When you use extended session length for Workforce Identity Federation, you can define the attribute sync interval to configure how often user attributes are synced from your OIDC workforce identity provider. For more information, see [Configure the attribute sync interval](https://docs.cloud.google.com/access-context-manager/docs/extended-session-length-for-workforce-identity-federation#configure-attribute-sync-interval) .
+
 ## December 08, 2026
 
 Change

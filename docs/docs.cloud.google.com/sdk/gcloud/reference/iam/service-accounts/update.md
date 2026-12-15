@@ -24,7 +24,7 @@ EXAMPLES
 
 To update the description and display name for a service account, run:
 
-```
+```bash
 gcloud iam service-accounts update my-iam-account@my-project.iam.gserviceaccount.com --description="Updated description." --display-name="Updated Name"
 ```
 
@@ -69,10 +69,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts update
 ```
 
-```
+```bash
 gcloud beta iam service-accounts update
 ```

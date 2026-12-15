@@ -24,7 +24,7 @@ EXAMPLES
 
 To enable a key with ID `b4f1037aeef9ab37deee9` for the service account `my-iam-account@my-project.iam.gserviceaccount.com` , run:
 
-```
+```bash
 gcloud iam service-accounts keys enable b4f1037aeef9ab37deee9 --iam-account=my-iam-account@my-project.iam.gserviceaccount.com
 ```
 
@@ -69,10 +69,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts keys enable
 ```
 
-```
+```bash
 gcloud beta iam service-accounts keys enable
 ```

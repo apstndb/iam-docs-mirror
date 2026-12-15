@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command undeletes the workload identity pool with the ID `my-workload-identity-pool` :
 
-```
+```bash
 gcloud iam workload-identity-pools undelete my-workload-identity-pool --location="global"
 ```
 
@@ -69,10 +69,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools undelete
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools undelete
 ```

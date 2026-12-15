@@ -87,7 +87,7 @@ If you are connecting to Google Cloud services (such as Cloud Translation or Goo
 
     - To verify a Cloud Translation API key, run the following command:
 
-      ```
+      ```bash
       curl -X POST \
         -H "Content-Type: application/json" \
         -H "X-goog-api-key: YOUR_API_KEY" \
@@ -99,7 +99,7 @@ If you are connecting to Google Cloud services (such as Cloud Translation or Goo
 
     - To verify a Google Maps Weather API key, run the following command:
 
-      ```
+      ```bash
       curl -X GET \
         "https://weather.googleapis.com/v1/currentConditions:lookup?key=YOUR_API_KEY&location.latitude=37.4220&location.longitude=-122.0841"
       ```
@@ -146,7 +146,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
 1.  Create the auth provider:
 
-    ```
+    ```bash
     gcloud agent-identity auth-providers create AUTH_PROVIDER_NAME \
         --project="PROJECT_ID" \
         --location="LOCATION" \
@@ -155,7 +155,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
 2.  Verify that your auth provider appears in the list and its state is `ENABLED` :
 
-    ```
+    ```bash
     gcloud agent-identity auth-providers list \
        --project="PROJECT_ID" \
        --location="LOCATION"
@@ -165,7 +165,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
     1.  Grant access to your deployed agent's SPIFFE ID (Agent Identity):
 
-        ```
+        ```bash
         gcloud agent-identity auth-providers add-iam-policy-binding AUTH_PROVIDER_NAME \
             --project="PROJECT_ID" \
             --location="LOCATION" \
@@ -175,7 +175,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
     2.  Grant access to your personal user account for local development and testing ( `adk web` ):
 
-        ```
+        ```bash
         gcloud agent-identity auth-providers add-iam-policy-binding AUTH_PROVIDER_NAME \
             --project="PROJECT_ID" \
             --location="LOCATION" \
@@ -381,7 +381,7 @@ To authenticate your agent, you can use the ADK.
 
 Install the required ADK extras in your agent project directory:
 
-```
+```bash
 uv add "google-adk[agent-identity,mcp]"
 ```
 
@@ -389,7 +389,7 @@ If you aren't using `uv` , run `pip install "google-adk[agent-identity,mcp]"` .
 
 Reference the auth provider in your agent's code using the MCP toolset in the ADK.
 
-```
+```python
 from google.adk.agents import Agent
 from google.adk.auth.credential_manager import CredentialManager
 from google.adk.integrations.agent_identity import GcpAuthProvider, GcpAuthProviderScheme
@@ -426,7 +426,7 @@ agent = Agent(
 
 The following example demonstrates an `agent.py` configuration that connects an agent to a Google Maps MCP server:
 
-```
+```python
 import os
 from google.adk.agents import Agent
 from google.adk.apps import App
@@ -474,7 +474,7 @@ app = App(
 
 Install the required ADK extra in your agent project directory:
 
-```
+```bash
 uv add "google-adk[agent-identity]"
 ```
 
@@ -486,7 +486,7 @@ Reference the auth provider in your agent's code using an authenticated function
 
 The following example demonstrates an `agent.py` configuration that connects an agent to the Google Maps Weather API using an authenticated function tool:
 
-```
+```python
 import os
 import httpx
 from google.adk.agents import Agent
@@ -557,7 +557,7 @@ app = App(
 
 Install the required ADK extras in your agent project directory:
 
-```
+```bash
 uv add "google-adk[agent-identity,mcp,a2a]"
 ```
 
@@ -569,7 +569,7 @@ You don't construct an auth scheme for this flow. The MCP server's outbound bind
 
 > **Caution:** Use the same region for the auth provider, the MCP server, and the Agent Registry client. Auth providers aren't available in the `global` location, so if you set `location="global"` , creating the outbound binding fails with the error `Location of auth provider does not match location of binding` .
 
-```
+```python
 from google.adk.agents import Agent
 from google.adk.auth.credential_manager import CredentialManager
 from google.adk.integrations.agent_identity import GcpAuthProvider
@@ -608,13 +608,13 @@ If you're using the Agent Development Kit (ADK) and the Agent CLI, do the follow
 
 1.  In your agent application folder, create a configuration file named `.agent_engine_config.json` to enable Agent Identity:
 
-    ```
+    ```bash
     echo '{ "identity_type": "AGENT_IDENTITY" }' > AGENT_NAME/.agent_engine_config.json
     ```
 
 2.  Re-export your project dependencies to `requirements.txt` so that the deployed container includes the ADK extras you added:
 
-    ```
+    ```bash
     uv export \
         --no-emit-workspace \
         --no-hashes \
@@ -624,7 +624,7 @@ If you're using the Agent Development Kit (ADK) and the Agent CLI, do the follow
 
 3.  Deploy your agent to Agent Runtime on Gemini Enterprise Agent Platform :
 
-    ```
+    ```bash
     uv run adk deploy agent_engine AGENT_NAME \
         --project="PROJECT_ID" \
         --region="LOCATION"
@@ -642,7 +642,7 @@ If you're deploying programmatically using the Vertex AI Python SDK, use the `id
 
 > **Caution:** The SDK serializes your app object, so the `CredentialManager.register_auth_provider()` call that your local script runs at import time doesn't run in the deployed container. Instead, register the auth provider in your app's `set_up()` method, which the runtime calls when the container starts. Otherwise, the agent fails at query time with `No auth provider registered for custom auth scheme 'gcpAuthProviderScheme'` . For more information, see [Deployment considerations](https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/runtime/create-a-custom-agent#deployment-considerations) .
 
-```
+```python
 import vertexai
 from vertexai import types
 from vertexai.agent_engines import AdkApp

@@ -27,13 +27,13 @@ EXAMPLES
 
 To undelete the role `ProjectUpdater` of the organization `1234567` , run:
 
-```
+```bash
 gcloud iam roles undelete ProjectUpdater --organization=1234567
 ```
 
 To undelete the role `ProjectUpdater` of the project `myproject` , run:
 
-```
+```bash
 gcloud iam roles undelete ProjectUpdater --project=myproject
 ```
 
@@ -66,10 +66,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam roles undelete
 ```
 
-```
+```bash
 gcloud beta iam roles undelete
 ```

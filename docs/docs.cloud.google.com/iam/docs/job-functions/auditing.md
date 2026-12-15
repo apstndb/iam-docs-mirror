@@ -40,7 +40,7 @@ Data in the Data Access logs is deemed as personally identifiable information (P
 
 The allow policy bound to the organization resource for this scenario will look similar to the following:
 
-```
+```json
 {
   "bindings": [{
     "role": "roles/resourcemanager.organizationAdmin",
@@ -67,7 +67,7 @@ The allow policy bound to the organization resource for this scenario will look 
 
 The allow policy bound at the bucket configured as the destination sink for this scenario will look similar to the following:
 
-```
+```json
 {
   "bindings": [{
     "role": "roles/storage.objectViewer",
@@ -99,7 +99,7 @@ Access to the exported copies is controlled entirely by IAM permissions and role
 
 The allow policy bound to the development team's folder resource for this scenario will look similar to the following:
 
-```
+```json
 {
   "bindings": [{
     "role": "roles/logging.viewer",
@@ -118,7 +118,7 @@ The allow policy bound to the development team's folder resource for this scenar
 
 The allow policy bound to the organization resource for this scenario will look similar to the following:
 
-```
+```json
 {
   "bindings": [{
     "role": "roles/logging.viewer",
@@ -137,7 +137,7 @@ The allow policy bound to the organization resource for this scenario will look 
 
 The allow policy bound at the BigQuery dataset that is configured as the destination sink for this scenario will look similar to the following:
 
-```
+```json
 {
   "bindings": [{
     "role": "roles/bigquery.dataViewer",
@@ -167,7 +167,7 @@ The table below explains IAM logging roles that an Organization Administrator ca
 
 The allow policy bound to the Organization resource for this scenario will look similar to the following:
 
-```
+```json
 {
   "bindings": [{
     "role": "roles/logging.viewer",
@@ -180,7 +180,7 @@ The allow policy bound to the Organization resource for this scenario will look 
 
 The allow policy bound at the BigQuery dataset that is configured as the destination sink for this scenario will look similar to the following:
 
-```
+```json
 {
   "bindings": [{
     "role": "roles/bigquery.dataViewer",

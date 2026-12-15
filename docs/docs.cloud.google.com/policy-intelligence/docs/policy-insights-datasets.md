@@ -72,7 +72,7 @@ Before you run the command, replace the following values:
 - `PROJECT_ID` : The ID of the project that you want to list insights for.
 - `LOCATION` : The location of the datasets whose insights you want to list.
 
-```
+```bash
 gcloud recommender insights list --insight-type=google.iam.policy.Insight \
     --project=PROJECT_ID \
     --location=LOCATION\
@@ -81,7 +81,7 @@ gcloud recommender insights list --insight-type=google.iam.policy.Insight \
 
 The output lists all of the dataset-level policy insights for your project in the specified location. For example:
 
-```
+```yaml
 INSIGHT_ID                            CATEGORY  INSIGHT_STATE  LAST_REFRESH_TIME     SEVERITY  INSIGHT_SUBTYPE                     DESCRIPTION
 101d03ad-6148-4628-943e-fcf1a3af6b57  SECURITY  ACTIVE         2024-02-02T08:00:00Z  LOW       PERMISSIONS_USAGE_BIGQUERY_DATASET  0 of the permissions in this role binding were used in the past 90 days.
 15133dd9-4cbc-41e9-8990-b189241676d8  SECURITY  ACTIVE         2024-02-02T08:00:00Z  LOW       PERMISSIONS_USAGE_BIGQUERY_DATASET  0 of the permissions in this role binding were used in the past 90 days.
@@ -227,7 +227,7 @@ Use the [`gcloud recommender insights describe`](https://docs.cloud.google.com/s
 - `PROJECT_ID` : The ID of the project that you want to manage insights for.
 - `LOCATION` : The location of the dataset whose insight you want to get.
 
-```
+```bash
 gcloud recommender insights describe INSIGHT_ID \
     --insight-type=google.iam.policy.Insight \
     --project=PROJECT_ID \
@@ -236,7 +236,7 @@ gcloud recommender insights describe INSIGHT_ID \
 
 The output shows the insight in detail. For example, the following insight indicates that all users with the Editor role on the project `my-project` ( `projectEditor:my-project` ) have the BigQuery Data Editor role ( `roles/bigquery.dataEditor` ) on the dataset `dataset-1` , but that none of the permissions in that role were used in the past 90 days:
 
-```
+```yaml
 associatedRecommendations:
 - recommendation: projects/1069248613794/locations/us/recommenders/google.iam.policy.Recommender/recommendations/9327f951-1ceb-488e-9e49-f17eb21f6e5e
 category: SECURITY
@@ -426,7 +426,7 @@ Use the [`gcloud recommender insights mark-accepted`](https://docs.cloud.google.
   1.  [Get the insight](https://docs.cloud.google.com/policy-intelligence/docs/policy-insights-datasets#get-insight) using the `gcloud recommender insights describe` command.
   2.  Find and copy the `etag` value from the output, including the enclosing quotes. For example, `"d3cdec23cc712bd0"` .
 
-```
+```bash
 gcloud recommender insights mark-accepted INSIGHT_ID \
     --insight-type=google.iam.policy.Insight \
     --project=PROJECT_ID \
@@ -436,7 +436,7 @@ gcloud recommender insights mark-accepted INSIGHT_ID \
 
 The output shows the insight, now with the state of `ACCEPTED` :
 
-```
+```yaml
 associatedRecommendations:
 - recommendation: projects/1069248613794/locations/us/recommenders/google.iam.policy.Recommender/recommendations/9327f951-1ceb-488e-9e49-f17eb21f6e5e
 category: SECURITY

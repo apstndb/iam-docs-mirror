@@ -24,7 +24,7 @@ To search policy bindings associated with Principal Access Boundary Policy, run:
 
 \$ [gcloud iam principal-access-boundary-policies](https://docs.cloud.google.com/sdk/gcloud/reference/iam/principal-access-boundary-policies) \\
 
-```
+```bash
 search-policy-bindings my-policy --organization=123 \
 --location=global
 ```
@@ -88,6 +88,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam principal-access-boundary-policies search-policy-bindings
 ```

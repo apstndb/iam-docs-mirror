@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command updates the workload identity pool managed identity with the ID `my-managed-identity` :
 
-```
+```bash
 gcloud iam workload-identity-pools managed-identities update my-managed-identity --location="global" --workload-identity-pool="my-workload-identity-pool" --namespace="my-namespace" --description="My managed identity description" --disabled
 ```
 

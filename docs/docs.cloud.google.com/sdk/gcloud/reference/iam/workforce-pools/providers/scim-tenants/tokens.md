@@ -47,10 +47,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers scim-tenants tokens
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers scim-tenants tokens
 ```

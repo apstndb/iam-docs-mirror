@@ -14,7 +14,7 @@ Access tokens returned by the [`SecurityTokenService`](https://docs.cloud.google
 
 If you encounter the following error, you might be attempting to use a federated access token with a service that doesn't support them.
 
-```
+```json
 {
   "error": {
     "code": 401,
@@ -49,7 +49,7 @@ To resolve issues with your JWK, do the following:
 
 1.  Edit your JWK and remove the `x5c` (X.509 Certificate Chain) and `x5t` (X.509 Certificate SHA-1 Thumbprint) fields.
 
-    ```
+    ```json
     {
       "kty": "RSA",
       "use": "sig",
@@ -68,7 +68,7 @@ To resolve issues with your JWK, do the following:
 
 If you receive the following error, it might be because Google Cloud is unable to fetch your IdP's OIDC metadata document or JWKS:
 
-```
+```json
 {
   "error": "invalid_grant",
   "error_description":"Error connecting to the given credential's issuer."
@@ -83,7 +83,7 @@ If you still receive the error, check that the token issuer, the `iss` claim in 
 
 If you receive the following error while requesting a token from the [`SecurityTokenService`](https://docs.cloud.google.com/iam/docs/reference/sts/rest/v1/TopLevel/token) API, it's because the `headers` field in your AWS `GetCallerIdentity` token is missing a required header or includes unsupported headers:
 
-```
+```json
 {
   "error": "invalid_grant",
   "error_description": "The given AWS request doesn't contain all the required headers."
@@ -104,7 +104,7 @@ This error also occurs if your Signature Version 4 signer includes additional he
 
 If you receive the following error, it's because the incoming credentials received by the [`SecurityTokenService`](https://docs.cloud.google.com/iam/docs/reference/sts/rest/v1/TopLevel/token) API generate a `google.subject` claim that exceeds the character limit:
 
-```
+```json
 {
   "error": "invalid_request",
   "error_description":"The size of mapped attribute google.subject exceeds the 127 bytes limit. Either modify your attribute mapping or the incoming assertion to produce a mapped attribute that is less than 127 bytes."
@@ -123,7 +123,7 @@ If you receive the error `429 Too Many Requests` , while requesting a token from
 
 The error includes a message similar to the following:
 
-```
+```json
 {
   "error": "quota_exceeded",
   "error_description":"The request was throttled due to rate limit: sts.googleapis.com/requests. Please retry after a few seconds."

@@ -22,13 +22,13 @@ EXAMPLES
 
 To create a login configuration by using the short-format audience, run:
 
-```
+```bash
 gcloud iam workforce-pools create-login-config $WORKFORCE_POOL_ID/$PROVIDER_ID --output-file=login-config.json
 ```
 
 To create a login configuration by using the full resource name audience, run:
 
-```
+```bash
 gcloud iam workforce-pools create-login-config locations/global/workforcePools/$WORKFORCE_POOL_ID/providers/$PROVIDER_ID --output-file=login-config.json
 ```
 
@@ -57,10 +57,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools create-login-config
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools create-login-config
 ```

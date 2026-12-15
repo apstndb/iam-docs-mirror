@@ -82,7 +82,7 @@ To identify the service agents that you need to create and the resources that yo
 
     - `EXPRESSION` : Optional. An expression to filter the results. For example, the following expression filters for all services whose names contain `googleapis.com` but don't contain `sandbox` :
 
-      ```
+      ```bash
       name ~ googleapis.com AND name !~ sandbox
       ```
 
@@ -94,13 +94,13 @@ To identify the service agents that you need to create and the resources that yo
 
     #### Linux, macOS, or Cloud Shell
 
-    ```
+    ```bash
     gcloud services list --available --filter='EXPRESSION' --limit=LIMIT
     ```
 
     #### Windows (PowerShell)
 
-    ```
+    ```bash
     gcloud services list --available --filter='EXPRESSION' --limit=LIMIT
     ```
 
@@ -108,7 +108,7 @@ To identify the service agents that you need to create and the resources that yo
 
     > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-    ```
+    ```bash
     gcloud services list --available --filter='EXPRESSION' --limit=LIMIT
     ```
 
@@ -211,21 +211,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud workload-identity service-agents generate --service="ENDPOINT" \
     --location="global" --RESOURCE_TYPE="RESOURCE_ID"
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud workload-identity service-agents generate --service="ENDPOINT" `
     --location="global" --RESOURCE_TYPE="RESOURCE_ID"
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud workload-identity service-agents generate --service="ENDPOINT" ^
     --location="global" --RESOURCE_TYPE="RESOURCE_ID"
 ```
@@ -508,7 +508,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID \
     --member=PRINCIPAL --role=ROLE_NAME \
     --condition=CONDITION
@@ -516,7 +516,7 @@ gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID `
     --member=PRINCIPAL --role=ROLE_NAME `
     --condition=CONDITION
@@ -524,7 +524,7 @@ gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID ^
     --member=PRINCIPAL --role=ROLE_NAME ^
     --condition=CONDITION
@@ -653,7 +653,7 @@ Use the list of roles and service agents that you created in [Trigger service ag
 
 2.  For each service agent that you want to grant a role to, create a role binding granting the service agent the required role. For example, the following role binding grants the AI Platform Custom Code Service Agent the Vertex AI Custom Code Service Agent role ( `roles/aiplatform.customCodeServiceAgent` ):
 
-    ```
+    ```json
       {
         "role": "roles/aiplatform.customCodeServiceAgent",
         "members": [

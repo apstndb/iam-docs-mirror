@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command creates a disabled SAML workforce pool provider with the ID `my-workforce-pool-provider` . Explicit values for all required and optional parameters are provided.
 
-```
+```bash
 gcloud iam workforce-pools providers create-saml my-workforce-pool-provider --workforce-pool="my-workforce-pool" --location="global" --display-name="My Workforce Pool Provider" --description="My workforce pool provider description." --disabled --detailed-audit-logging --attribute-mapping="google.subject=assertion.sub" --attribute-condition="true" --idp-metadata-path="path/to/metdata/file.xml"
 ```
 
@@ -92,7 +92,7 @@ The maximum length of an attribute mapping expression is 2048 characters. When e
 
 Example: Map the `sub` claim of the incoming credential to the `subject` Google Cloud IAM attribute.
 
-```
+```json
 {"google.subject": "assertion.sub"}
 ```
 
@@ -119,7 +119,7 @@ The maximum length of the attribute condition expression is 4096 characters. If 
 
 Example: Only allow credentials with a mapped `google.groups` value of `admins` .
 
-```
+```bash
 "'admins' in google.groups"
 ```
 
@@ -170,7 +170,7 @@ Additionally, Workforce Identity Federation automatically adds the following [\`
 
 - `AZURE_AD_GROUPS_ID` : `securityEnabled` filter is applied.
 
-```
+```bash
 The --extended-attributes-filter flag is restricted. We suggest you use SCIM instead.
 ```
 
@@ -209,10 +209,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers create-saml
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers create-saml
 ```

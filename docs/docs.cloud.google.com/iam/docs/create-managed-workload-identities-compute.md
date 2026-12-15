@@ -47,7 +47,7 @@ To establish mutual TLS (mTLS) connections between Compute Engine workloads, you
 
     To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-    ```
+    ```bash
     gcloud services enable iam.googleapis.com privateca.googleapis.com
     ```
 
@@ -303,7 +303,7 @@ After you create your CA hierarchy and authorize the workload identity pool to r
 
 1.  Create an `issuance-config.yaml` file with the following content:
 
-    ```
+    ```yaml
     inlineCertificateIssuanceConfig:
     caPools:
     REGION: projects/PROJECT_ID/locations/REGION/caPools/SUBORDINATE_CA_POOL_ID
@@ -571,7 +571,7 @@ To enable mutual authentication for workloads in different trust domains, you ca
 
 1.  Create a `trust-config.yaml` file with the following content:
 
-    ```
+    ```yaml
     inlineTrustConfig:
     additionalTrustBundles:
       POOL_ID.global.PROJECT_NUMBER.workload.id.goog:

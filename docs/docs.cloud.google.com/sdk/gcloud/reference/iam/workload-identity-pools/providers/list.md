@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists all workload identity pool providers in the workload identity pool, including soft-deleted providers:
 
-```
+```bash
 gcloud iam workload-identity-pools providers list --workload-identity-pool="my-workload-identity-pool" --location="global" --show-deleted
 ```
 
@@ -88,10 +88,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools providers list
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools providers list
 ```

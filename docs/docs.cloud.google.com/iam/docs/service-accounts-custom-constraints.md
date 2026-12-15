@@ -61,7 +61,7 @@ A custom constraint is defined in a YAML file by the resources, methods, conditi
 
 To create a YAML file for a custom constraint:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes:
 - iam.googleapis.com/RESOURCE_TYPE
@@ -126,7 +126,7 @@ When you have entered a value into each field, the equivalent YAML configuration
 
 1.  To create a custom constraint, create a YAML file using the following format:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes: RESOURCE_NAME
 methodTypes:
@@ -159,7 +159,7 @@ The allow action means that if the condition evaluates to true, the operation to
 
 1.  After you have created the YAML file for a new custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
 
@@ -169,7 +169,7 @@ After this operation is complete, your custom constraints are available as organ
 
 1.  To verify that the custom constraint exists, use the [`gcloud org-policies list-custom-constraints`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/list-custom-constraints) command:
 
-```
+```bash
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
@@ -199,7 +199,7 @@ You can enforce a constraint by creating an organization policy that references 
 
 1.  To create an organization policy with boolean rules, create a policy YAML file that references the constraint:
 
-```
+```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
 spec:
   rules:
@@ -217,7 +217,7 @@ Replace the following:
 
 1.  To enforce the organization policy in [dry-run mode](https://docs.cloud.google.com/organization-policy/test-policies) , run the following command with the `dryRunSpec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
@@ -225,7 +225,7 @@ Replace `POLICY_PATH` with the full path to your organization policy YAML file. 
 
 1.  After you verify that the organization policy in dry-run mode works as intended, set the live policy with the `org-policies set-policy` command and the `spec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 ```
 
@@ -237,7 +237,7 @@ Optionally, you can test the organization policy by setting the policy and then 
 
 This section describes how to test the following organization policy constraint:
 
-```
+```yaml
 name: organizations/ORG_ID/customConstraints/custom.denyServiceAccountCreation
 resourceTypes: iam.googleapis.com/ServiceAccount
 methodTypes:
@@ -266,7 +266,7 @@ If you want to test this custom constraint, do the following:
     - `INVALID_DESCRIPTION` : The invalid string that will be checked for in the description of the service account
     - `DISPLAY_NAME` : The service account name to display in the Google Cloud console
 
-```
+```bash
 gcloud iam service-accounts create SERVICE_ACCOUNT_NAME \
     --description="INVALID_DESCRIPTION" --display-name="DISPLAY_NAME"
 ```
@@ -311,7 +311,7 @@ For more information about CEL macros available for use in custom constraint con
 
 <tr class="odd">
 <td>Disable service account creation.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disableServiceAccountCreation
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disableServiceAccountCreation
     resourceTypes:
     - iam.googleapis.com/ServiceAccount
     methodTypes:
@@ -322,7 +322,7 @@ For more information about CEL macros available for use in custom constraint con
 </tr>
 <tr class="even">
 <td>Disable service account key creation.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disableServiceAccountKeyCreation
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disableServiceAccountKeyCreation
     resourceTypes:
     - iam.googleapis.com/ServiceAccountKey
     methodTypes:
@@ -333,7 +333,7 @@ For more information about CEL macros available for use in custom constraint con
 </tr>
 <tr class="odd">
 <td>Disable service account key upload.</td>
-<td><pre data-fenced=""><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disableServiceAccountKeyUpload
+<td><pre class="yaml"><code>name: organizations/ORGANIZATION_ID/customConstraints/custom.disableServiceAccountKeyUpload
     resourceTypes:
     - iam.googleapis.com/ServiceAccountKey
     methodTypes:

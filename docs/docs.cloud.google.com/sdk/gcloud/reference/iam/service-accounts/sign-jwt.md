@@ -24,7 +24,7 @@ EXAMPLES
 
 To create a sign JWT with a system-managed service account key, run:
 
-```
+```bash
 gcloud iam service-accounts sign-jwt --iam-account=my-iam-account@my-project.iam.gserviceaccount.com input.json output.jwt
 ```
 
@@ -55,10 +55,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts sign-jwt
 ```
 
-```
+```bash
 gcloud beta iam service-accounts sign-jwt
 ```

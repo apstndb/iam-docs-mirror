@@ -22,13 +22,13 @@ EXAMPLES
 
 To create a custom role `ProjectUpdater` from a YAML file, run:
 
-```
+```bash
 gcloud iam roles create ProjectUpdater --organization=12345 --file=role_file_path
 ```
 
 To create a custom role `ProjectUpdater` with flags, run:
 
-```
+```bash
 gcloud iam roles create ProjectUpdater --project=myproject --title=ProjectUpdater --description="Have access to get and update the project" --permissions=resourcemanager.projects.get,resourcemanager.projects.update
 ```
 
@@ -84,10 +84,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam roles create
 ```
 
-```
+```bash
 gcloud beta iam roles create
 ```

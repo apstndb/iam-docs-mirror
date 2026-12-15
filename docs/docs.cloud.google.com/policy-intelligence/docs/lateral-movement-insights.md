@@ -67,7 +67,7 @@ Before you run the command, replace the following values:
 - `RESOURCE_TYPE` : The resource type that you want to list insights for. Use the value `project` , `folder` , or `organization` .
 - `RESOURCE_ID` : The ID of the project, folder, or organization that you want to list insights for.
 
-```
+```bash
 gcloud recommender insights list --insight-type=google.iam.policy.LateralMovementInsight \
     --RESOURCE_TYPE=RESOURCE_ID \
     --location=global
@@ -75,7 +75,7 @@ gcloud recommender insights list --insight-type=google.iam.policy.LateralMovemen
 
 The output lists all of the lateral movement insights for your project, folder, or organization. For example:
 
-```
+```yaml
 INSIGHT_ID                            CATEGORY  INSIGHT_STATE  LAST_REFRESH_TIME     SEVERITY  INSIGHT_SUBTYPE              DESCRIPTION
 046f8b89-bcee-46cd-9ac4-06818ed5273a  SECURITY  ACTIVE         2022-05-24T07:00:00Z  LOW       CROSS_PROJECT_IMPERSONATION  Service account sa-1@another-project.iam.gserviceaccount.com from another project can impersonate 2 service account(s) under this project.
 1328df82-5af2-4493-9850-d8ede4e72b27  SECURITY  ACTIVE         2022-05-24T07:00:00Z  LOW       CROSS_PROJECT_IMPERSONATION  Service account sa-2@another-project.iam.gserviceaccount.com from another project can impersonate 1 service account(s) under this project.
@@ -214,7 +214,7 @@ Use the [`gcloud recommender insights describe`](https://docs.cloud.google.com/s
 - `RESOURCE_TYPE` : The resource type that you want to manage insights for. Use the value `project` , `folder` , or `organization` .
 - `RESOURCE_ID` : The ID of the project, folder, or organization that you want to manage insights for.
 
-```
+```bash
 gcloud recommender insights describe INSIGHT_ID \
     --insight-type=google.iam.policy.LateralMovementInsight \
     --RESOURCE_TYPE=RESOURCE_ID \
@@ -223,7 +223,7 @@ gcloud recommender insights describe INSIGHT_ID \
 
 The output shows the insight in detail. For example, the following insight indicates that the IAM policy on project `123456789012` allows `sa-1@another-project.iam.gserviceaccount.com` to impersonate `target-service-account-1@this-project.iam.gserviceaccount.com` and `target-service-account-2@this-project.iam.gserviceaccount.com` .
 
-```
+```yaml
 associatedRecommendations:
 - recommendation: projects/123456789012/locations/global/recommenders/google.iam.policy.Recommender/recommendations/03f3dc20-f9e7-4502-95ab-bf7d3164846f
 category: SECURITY
@@ -545,7 +545,7 @@ Use the [`gcloud recommender insights mark-accepted`](https://docs.cloud.google.
   1.  [Get the insight](https://docs.cloud.google.com/policy-intelligence/docs/lateral-movement-insights#get-insight) using the `gcloud recommender insights describe` command.
   2.  Find and copy the `etag` value from the output, including the enclosing quotes. For example, `"d3cdec23cc712bd0"` .
 
-```
+```bash
 gcloud recommender insights mark-accepted INSIGHT_ID \
     --insight-type=google.iam.policy.LateralMovementInsight \
     --RESOURCE_TYPE=RESOURCE_ID \
@@ -555,7 +555,7 @@ gcloud recommender insights mark-accepted INSIGHT_ID \
 
 The output shows the insight, now with the state of `ACCEPTED` :
 
-```
+```yaml
 associatedRecommendations:
 - recommendation: projects/123456789012/locations/global/recommenders/google.iam.policy.Recommender/recommendations/03f3dc20-f9e7-4502-95ab-bf7d3164846f
 category: SECURITY

@@ -114,7 +114,7 @@ Execute the [gcloud asset analyze-iam-policy](https://docs.cloud.google.com/sdk/
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID \
     --full-resource-name=FULL_RESOURCE_NAME \
     --permissions='PERMISSIONS'
@@ -124,7 +124,7 @@ gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID `
     --full-resource-name=FULL_RESOURCE_NAME `
     --permissions='PERMISSIONS'
@@ -136,7 +136,7 @@ gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID `
 
 > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID ^
     --full-resource-name=FULL_RESOURCE_NAME ^
     --permissions='PERMISSIONS'
@@ -341,7 +341,7 @@ Execute the [gcloud asset analyze-iam-policy](https://docs.cloud.google.com/sdk/
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID \
     --roles='ROLES' \
     --permissions='PERMISSIONS'
@@ -351,7 +351,7 @@ gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID `
     --roles='ROLES' `
     --permissions='PERMISSIONS'
@@ -363,7 +363,7 @@ gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID `
 
 > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID ^
     --roles='ROLES' ^
     --permissions='PERMISSIONS'
@@ -568,7 +568,7 @@ Execute the [gcloud asset analyze-iam-policy](https://docs.cloud.google.com/sdk/
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID \
     --full-resource-name=FULL_RESOURCE_NAME \
     --identity=PRINCIPAL
@@ -578,7 +578,7 @@ gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID `
     --full-resource-name=FULL_RESOURCE_NAME `
     --identity=PRINCIPAL
@@ -588,7 +588,7 @@ gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID `
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID ^
     --full-resource-name=FULL_RESOURCE_NAME ^
     --identity=PRINCIPAL
@@ -783,7 +783,7 @@ Execute the [gcloud asset analyze-iam-policy](https://docs.cloud.google.com/sdk/
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID \
     --identity=PRINCIPAL \
     --permissions='PERMISSIONS'
@@ -793,7 +793,7 @@ gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID `
     --identity=PRINCIPAL `
     --permissions='PERMISSIONS'
@@ -805,7 +805,7 @@ gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID `
 
 > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID ^
     --identity=PRINCIPAL ^
     --permissions='PERMISSIONS'
@@ -987,7 +987,7 @@ Execute the [gcloud asset analyze-iam-policy](https://docs.cloud.google.com/sdk/
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID \
     --identity=PRINCIPAL \
     --full-resource-name=FULL_RESOURCE_NAME \
@@ -999,7 +999,7 @@ gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID \
 
 > **Note:** Ensure you have initialized the Google Cloud CLI with authentication and a project by running either [gcloud init](https://docs.cloud.google.com/sdk/gcloud/reference/init) ; or [gcloud auth login](https://docs.cloud.google.com/sdk/gcloud/reference/auth/login) and [gcloud config set project](https://docs.cloud.google.com/sdk/gcloud/reference/config/set) .
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID `
     --identity=PRINCIPAL `
     --full-resource-name=FULL_RESOURCE_NAME `
@@ -1013,7 +1013,7 @@ gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID `
 
 > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-```
+```bash
 gcloud asset analyze-iam-policy --RESOURCE_TYPE=RESOURCE_ID ^
     --identity=PRINCIPAL ^
     --full-resource-name=FULL_RESOURCE_NAME ^
@@ -1259,7 +1259,7 @@ This section describes several common flags that you can add when you use the gc
 
 To enable any options, first add an `options` field to your analysis query. For example:
 
-```
+```json
 {
   "analysisQuery": {
     "resourceSelector": {

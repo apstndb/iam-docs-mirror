@@ -146,13 +146,13 @@ Add the [Service Account Credentials client library for C#](https://googleapis.d
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -166,13 +166,13 @@ Add the [Service Account Credentials client library for Go](https://pkg.go.dev/c
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -186,13 +186,13 @@ Add the [Service Account Credentials client library for Java](https://github.com
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -206,13 +206,13 @@ Add the [Service Account Credentials client library for Node.js](https://github.
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -226,13 +226,13 @@ Add the [Service Account Credentials client library for PHP](https://github.com/
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -246,13 +246,13 @@ Add the [Service Account Credentials client library for Python](https://docs.clo
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -266,13 +266,13 @@ Add the [Service Account Credentials client library for Ruby](https://github.com
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -358,13 +358,13 @@ Add the [Service Account Credentials client library for C#](https://googleapis.d
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -388,13 +388,13 @@ Add the [Service Account Credentials client library for Go](https://pkg.go.dev/c
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -418,13 +418,13 @@ Add the [Service Account Credentials client library for Java](https://github.com
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -452,13 +452,13 @@ Add the [Service Account Credentials client library for Node.js](https://github.
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -486,13 +486,13 @@ Add the [Service Account Credentials client library for PHP](https://github.com/
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -516,13 +516,13 @@ Add the [Service Account Credentials client library for Python](https://docs.clo
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
@@ -550,13 +550,13 @@ Add the [Service Account Credentials client library for Ruby](https://github.com
 
 The name of the service account must use the wildcard character `-` to represent the project ID:
 
-Valid: Name with wildcard character
+👍 Valid: Name with wildcard character
 
 ```
 projects/-/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com
 ```
 
-Invalid: Name with project ID
+👎 Invalid: Name with project ID
 
 ```
 projects/my-project/serviceAccounts/my-service-account@my-project.iam.gserviceaccount.com

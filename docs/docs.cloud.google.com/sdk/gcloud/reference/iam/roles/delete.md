@@ -27,13 +27,13 @@ EXAMPLES
 
 To delete the role `ProjectUpdater` of the organization `1234567` , run:
 
-```
+```bash
 gcloud iam roles delete ProjectUpdater --organization=1234567
 ```
 
 To delete the role `ProjectUpdater` of the project `myproject` , run:
 
-```
+```bash
 gcloud iam roles delete ProjectUpdater --project=myproject
 ```
 
@@ -66,10 +66,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam roles delete
 ```
 
-```
+```bash
 gcloud beta iam roles delete
 ```

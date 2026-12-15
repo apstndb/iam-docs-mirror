@@ -24,7 +24,7 @@ This section describes errors that return a `PermissionDenied` RPC error code.
 
 This error looks similar to the following:
 
-```
+```html
 Permission denied while issuing the certificate: failed to issue the certificate from the GKE Auth: rpc error: code = PermissionDenied desc = Permission 'privateca.caPools.get' denied on resource 'privateca.googleapis.com/projects/CA_POOL_PROJECT_NUMBER/locations/REGION/caPools/CA_POOL_ID' (or it may not exist). Ensure that the CaPool exists and you have authorized the Managed Workload Identity to request certificates from the CaPool.
 ```
 
@@ -32,7 +32,7 @@ The error occurred because the workload identity pool is missing the `CA Service
 
 To resolve this error, grant the role to the pool:
 
-```
+```bash
 gcloud privateca pools add-iam-policy-binding SUBORDINATE_CA_POOL_ID \
    --project=CA_POOL_PROJECT_ID \
    --location=REGION \
@@ -54,7 +54,7 @@ Replace the following:
 
 This error looks similar to the following:
 
-```
+```html
 failed to issue the certificate from the GKE Auth: rpc error: code = PermissionDenied desc = Permission denied on resource 'projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_NAME/... (or it may not exist).
 ```
 
@@ -70,13 +70,13 @@ This section describes errors that return a `FailedPrecondition` RPC error code,
 
 The Pod description can include either of the following messages:
 
-```
+```html
 failed to issue the certificate from the GKE Auth: rpc error: code = FailedPrecondition desc = There are no CaPools configured for certificate issuance. Ensure you have added certificate issuance configuration to the workload identity pool 'projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/WI_POOL_NAME', which contains at least one CaPool.
 ```
 
 or
 
-```
+```html
 failed to issue the certificate from the GKE Auth: rpc error: code = FailedPrecondition desc = Missing Certificate issuance configuration in the Trust Domain. Ensure you have added certificate issuance configuration to the workload identity pool 'projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/WI_POOL_NAME' which contains at least one CaPool.
 ```
 
@@ -88,7 +88,7 @@ To resolve this error, [create a CIC](https://docs.cloud.google.com/iam/docs/cre
 
 This error looks similar to the following:
 
-```
+```html
 failed to issue the certificate from the GKE Auth: rpc error: code = FailedPrecondition desc = Failed to request certificates from the CaPool... There are no enabled CAs in the CaPool. Ensure that there is at least one enabled Certificate Authority to issue a certificate.
 ```
 
@@ -100,7 +100,7 @@ To resolve this error, verify that a Certificate Authority exists in the configu
 
 This error looks similar to the following:
 
-```
+```html
 failed to issue the certificate from the GKE Auth: rpc error: code = FailedPrecondition desc = Unable to find a CaPool in the workload's region. Ensure you have setup a subordinate CaPool in 'WORKLOAD_REGION' and added it to the certificate issuance configuration of the Workload Identity Pool...
 ```
 
@@ -116,7 +116,7 @@ This section describes errors that return a `ResourceExhausted` RPC error code.
 
 This error looks similar to the following:
 
-```
+```html
 failed to issue the certificate from the GKE Auth: rpc error: code = ResourceExhausted desc = Quota exceeded for quota metric 'QUOTA_METRIC' and limit 'QUOTA_LIMIT' of service 'privateca.googleapis.com' for consumer 'project_number:PROJECT_NUMBER'.
 ```
 
@@ -134,7 +134,7 @@ This section describes errors that return an `InvalidArgument` RPC error code.
 
 This error looks similar to the following:
 
-```
+```html
 failed to issue the certificate from the GKE Auth: rpc error: code = InvalidArgument desc = Public key algorithm is not permitted by the CaPool's issuance policy. Ensure that the requested keyAlgorithm 'KEY_ALGO_IN_CSR' is permitted by the CAs in the CaPool 'privateca.googleapis.com/projects/PROJECT_NAME/locations/WORKLOAD_REGION/caPools/CA_POOL_NAME'.
 ```
 
@@ -150,7 +150,7 @@ This section describes errors that return an `Unknown` RPC error code.
 
 This error looks similar to the following:
 
-```
+```html
 failed to issue the certificate from the GKE Auth: rpc error: code = Unknown desc = Failed to get certificates using the CaPool... PRIVATE_CA_ERROR_MESSAGE
 ```
 

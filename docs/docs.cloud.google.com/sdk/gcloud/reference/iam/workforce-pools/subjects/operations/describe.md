@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe the long-running workforce pool subject operation with the ID `my-operation` , run:
 
-```
+```bash
 gcloud iam workforce-pools subjects operations describe my-operation --workforce-pool="my-workforce-pool" --subject="my-subject" --location="global"
 ```
 

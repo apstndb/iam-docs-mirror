@@ -57,7 +57,7 @@ You can manage access to projects, folders, and organizations with the Google Cl
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -77,7 +77,7 @@ You can manage access to projects, folders, and organizations with the Google Cl
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -97,7 +97,7 @@ You can manage access to projects, folders, and organizations with the Google Cl
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -178,7 +178,7 @@ You can view who has access to your project, folder, or organization using the G
 
     To get the allow policy for the resource, run the `get-iam-policy` command for the resource:
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE get-iam-policy RESOURCE_ID --format=FORMAT > PATH
     ```
 
@@ -194,7 +194,7 @@ You can view who has access to your project, folder, or organization using the G
 
     For example, the following command gets the policy for the project `my-project` and saves it to your home directory in JSON format:
 
-    ```
+    ```bash
     gcloud projects get-iam-policy my-project --format=json > ~/policy.json
     ```
 
@@ -492,7 +492,7 @@ To grant a role to a principal for more than one project, folder, or organizatio
 
     #### Linux, macOS, or Cloud Shell
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID \
         --member=PRINCIPAL --role=ROLE_NAME \
         --condition=CONDITION
@@ -500,7 +500,7 @@ To grant a role to a principal for more than one project, folder, or organizatio
 
     #### Windows (PowerShell)
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID `
         --member=PRINCIPAL --role=ROLE_NAME `
         --condition=CONDITION
@@ -508,7 +508,7 @@ To grant a role to a principal for more than one project, folder, or organizatio
 
     #### Windows (cmd.exe)
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE add-iam-policy-binding RESOURCE_ID ^
         --member=PRINCIPAL --role=ROLE_NAME ^
         --condition=CONDITION
@@ -542,7 +542,7 @@ To revoke a single role from a principal, do the following:
 
 2.  To quickly revoke a role from a user, run the `remove-iam-policy-binding` command:
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE remove-iam-policy-binding RESOURCE_ID 
 
         --member=PRINCIPAL --role=ROLE_NAME
@@ -568,7 +568,7 @@ To revoke a single role from a principal, do the following:
 
     For example, to revoke the Project Creator role from the service account `example-service-account@example-project.iam.gserviceaccount.com` for the project `example-project` :
 
-    ```
+    ```bash
     gcloud projects remove-iam-policy-binding example-project 
 
           --member=serviceAccount:example-service-account@example-project.iam.gserviceaccount.com 
@@ -643,25 +643,25 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud RESOURCE_TYPE get-iam-policy RESOURCE_ID --format=FORMAT > PATH
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud RESOURCE_TYPE get-iam-policy RESOURCE_ID --format=FORMAT > PATH
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud RESOURCE_TYPE get-iam-policy RESOURCE_ID --format=FORMAT > PATH
 ```
 
 For example, the following command gets the allow policy for the project `my-project` and saves it to your home directory in JSON format:
 
-```
+```bash
 gcloud projects get-iam-policy my-project --format json > ~/policy.json
 ```
 
@@ -858,7 +858,7 @@ To help prevent you from overwriting other changes, don't edit or remove the all
 
 To edit the roles that an allow policy grants, you need to edit the role bindings in the allow policy. Role bindings have the following format:
 
-```
+```json
 {
   "role": "ROLE_NAME",
   "members": [
@@ -905,7 +905,7 @@ Edit the returned allow policy by adding the principal to an existing role bindi
 
 For example, imagine the allow policy contains the following role binding, which grants the Security Reviewer role ( `roles/iam.securityReviewer` ) to Kai:
 
-```
+```json
 {
   "role": "roles/iam.securityReviewer",
   "members": [
@@ -916,7 +916,7 @@ For example, imagine the allow policy contains the following role binding, which
 
 To grant that same role to Raha, add Raha's principal identifier to the existing role binding:
 
-```
+```json
 {
   "role": "roles/iam.securityReviewer",
   "members": [
@@ -1072,7 +1072,7 @@ Edit the returned allow policy by adding the principal to an existing role bindi
 
 For example, imagine the allow policy contains the following role binding, which grants the Security Reviewer role ( `roles/iam.securityReviewer` ) to Kai:
 
-```
+```json
 {
   "role": "roles/iam.securityReviewer",
   "members": [
@@ -1083,7 +1083,7 @@ For example, imagine the allow policy contains the following role binding, which
 
 To grant that same role to Raha, add Raha's principal identifier to the existing role binding:
 
-```
+```json
 {
   "role": "roles/iam.securityReviewer",
   "members": [
@@ -1101,7 +1101,7 @@ Edit the allow policy by adding a new role binding that grants the role to the p
 
 For example, to grant the Compute Storage Admin role ( `roles/compute.storageAdmin` ) to Raha, add the following role binding to the `bindings` array for the allow policy:
 
-```
+```json
 {
   "role": "roles/compute.storageAdmin",
   "members": [
@@ -1212,7 +1212,7 @@ Edit the allow policy by adding a new role binding that grants the role to the p
 
 For example, to grant the Compute Storage Admin role ( `roles/compute.storageAdmin` ) to Raha, add the following role binding to the `bindings` array for the allow policy:
 
-```
+```json
 {
   "role": "roles/compute.storageAdmin",
   "members": [
@@ -1484,19 +1484,19 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud RESOURCE_TYPE set-iam-policy RESOURCE_ID PATH
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud RESOURCE_TYPE set-iam-policy RESOURCE_ID PATH
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud RESOURCE_TYPE set-iam-policy RESOURCE_ID PATH
 ```
 
@@ -1504,7 +1504,7 @@ The response contains the updated allow policy.
 
 For example, the following command sets the allow policy stored in `policy.json` as the allow policy for the project `my-project` :
 
-```
+```bash
 gcloud projects set-iam-policy my-project ~/policy.json
 ```
 

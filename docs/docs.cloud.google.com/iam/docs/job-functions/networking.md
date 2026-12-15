@@ -44,7 +44,7 @@ For this scenario you need three separate allow policies: one for the organizati
 
 The first allow policy, which needs to be attached at the organization level, grants the network and security team the roles they need to administer shared VPC host projects. This includes the ability to associate service projects with the host project. It also grants the network and security team the ability to manage all network and security resources in all projects in the organization.
 
-```
+```json
 {
   "bindings": [
     {
@@ -71,7 +71,7 @@ The first allow policy, which needs to be attached at the organization level, gr
 
 The second allow policy needs to be associated with the host project and enables the developers in the organization the ability to use the shared networks in the shared VPC host project.
 
-```
+```json
 {
   "bindings": [
     {
@@ -92,7 +92,7 @@ You could place all service projects in a folder and set this particular allow p
 
 You also need to grant the developers the Network User role in the service project.
 
-```
+```json
 {
   "bindings": [
     {
@@ -151,7 +151,7 @@ For this scenario you need three separate allow policies: one for the organizati
 
 The first allow policy, which needs to be attached at the organization level, grants the network team the roles they need to administer shared VPC host projects and to manage all network resources. This includes the ability to associate service projects with the host project. The network admin role also grants the network team the ability to view but not modify firewall rules. It also grants the security team the ability to set allow policies and manage firewall rules and SSL certificates in all projects in the organization.
 
-```
+```json
 {
   "bindings": [
     {
@@ -184,7 +184,7 @@ The first allow policy, which needs to be attached at the organization level, gr
 
 The second allow policy needs to be associated with the host project. This allow policy enables the developers in the organization to use the shared networks in the shared VPC host project.
 
-```
+```json
 {
   "bindings": [
     {
@@ -203,7 +203,7 @@ You could place all service projects in a folder and set this particular allow p
 
 > **Note:** You also need to grant the developers the network user role in the service project.
 
-```
+```json
 {
   "bindings": [
     {
@@ -256,7 +256,7 @@ This approach facilitates limiting access to those resources that temporary staf
 
 This requires an allow policy bound at each team's allocated folder.
 
-```
+```json
 {
   "bindings": [
     {

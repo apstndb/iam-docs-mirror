@@ -285,12 +285,12 @@ For more details about service-specific attributes, see [Conditions in UAPs](htt
 
 In addition to adding conditions to the allow policies of some service-specific resources, it's possible to add conditional role bindings to resources at the organization, folder, or project level. When added at the container resource level, the conditional role bindings are inherited by other resources through the [resource hierarchy](https://docs.cloud.google.com/iam/docs/overview#policy_hierarchy) . Inherited conditions are useful when a resource doesn't allow [conditions in their allow policies](https://docs.cloud.google.com/iam/docs/resource-types-with-conditional-roles) or doesn't have an allow policy.
 
-When you use attributes at the organization, folder, or project level, keep in mind that most attributes are available only for specific resource types. If part of a condition uses an attribute that isn't available for a resource, then that part of the condition is never interpreted as granting access. For example, the condition `resource.name.endsWith == devResource` never grants access to any IAM resource because IAM resources don't provide the resource name.
+When you use attributes at the organization, folder, or project level, keep in mind that most attributes are available only for specific resource types. If part of a condition uses an attribute that isn't available for a resource, then that part of the condition is never interpreted as granting access. For example, the condition `resource.name.endsWith('devResource')` never grants access to any IAM resource because IAM resources don't provide the resource name.
 
 To prevent this issue, use the [resource type](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#resource-type) and [resource service](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#resource-service) attributes to limit the scope of the condition. For example, the following condition evaluates to `true` for all resource types other than Compute Engine instances; in contrast, for Compute Engine instances, the condition checks resource name:
 
 ```
-resource.type != 'compute.googleapis.com/Disk' ||
+resource.type != 'compute.googleapis.com/Instance' ||
     resource.name.endsWith('devResource')
 ```
 

@@ -299,7 +299,7 @@ To create a Kubernetes ServiceAccount and grant it a role, do the following:
 
     In the following example, the command grants the [Kubernetes Engine Cluster Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/container#container.clusterViewer) ( `roles/container.clusterViewer` ) role to the ServiceAccount that you created. The command uses the subject that you mapped earlier in this document.
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding projects/PROJECT_ID \
         --role=roles/container.clusterViewer \
         --member=principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/subject/MAPPED_SUBJECT \
@@ -348,7 +348,7 @@ To configure your Kubernetes ServiceAccount to use IAM service account impersona
 
 3.  [Grant your IAM service account access](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) to the specific Google Cloud resources that you want the Kubernetes workload to access.
 
-    ```
+    ```bash
     gcloud projects add-iam-policy-binding IAM_SA_PROJECT_ID \
         --member="serviceAccount:IAM_SA_NAME@IAM_SA_PROJECT_ID.iam.gserviceaccount.com" \
         --role="ROLE"
@@ -362,7 +362,7 @@ To configure your Kubernetes ServiceAccount to use IAM service account impersona
 
 4.  Grant the Kubernetes ServiceAccount access to impersonate the IAM service account:
 
-    ```
+    ```bash
     gcloud iam service-accounts add-iam-policy-binding \
       IAM_SA_NAME@IAM_SA_PROJECT_ID.iam.gserviceaccount.com \
         --member="principal://iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/subject/MAPPED_SUBJECT" \
@@ -387,7 +387,7 @@ To deploy a Kubernetes workload that can access Google Cloud resources, do the f
 
 1.  Create a credential configuration file:
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools create-cred-config \
         projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/providers/WORKLOAD_PROVIDER_ID \
         --service-account=SERVICE_ACCOUNT_EMAIL \
@@ -484,7 +484,7 @@ To deploy a Kubernetes workload that can access Google Cloud resources, do the f
 
     To check which version of this module your client library uses, run the following commands:
 
-    ```
+    ```bash
     cd $GOPATH/src/cloud.google.com/go
     go list -m golang.org/x/oauth2
     ```
@@ -495,7 +495,7 @@ To deploy a Kubernetes workload that can access Google Cloud resources, do the f
 
     To check which version of this artifact your client library uses, run the following Maven command in your application directory:
 
-    ```
+    ```bash
     mvn dependency:list -DincludeArtifactIds=google-auth-library-oauth2-http
     ```
 
@@ -505,7 +505,7 @@ To deploy a Kubernetes workload that can access Google Cloud resources, do the f
 
     To check which version of this package your client library uses, run the following command in your application directory:
 
-    ```
+    ```bash
     npm list google-auth-library
     ```
 
@@ -517,7 +517,7 @@ To deploy a Kubernetes workload that can access Google Cloud resources, do the f
 
     To check which version of this package your client library uses, run the following command in the environment where the package is installed:
 
-    ```
+    ```bash
     pip show google-auth
     ```
 

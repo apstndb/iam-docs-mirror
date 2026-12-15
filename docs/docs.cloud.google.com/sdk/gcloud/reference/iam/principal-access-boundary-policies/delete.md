@@ -22,7 +22,7 @@ EXAMPLES
 
 To delete `my-policy` instance in organization `123` , run:
 
-```
+```bash
 gcloud iam principal-access-boundary-policies delete my-policy --organization=123 --location=global
 ```
 
@@ -84,6 +84,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam principal-access-boundary-policies delete
 ```

@@ -462,7 +462,7 @@ Alternatively, the IAM Owner ( `roles/owner` ) basic role also includes permissi
 
     Google Cloud uses the private key to decrypt the SAML assertions that your IdP issues. To create an asymmetric key pair for use with SAML encryption, run the following command. To learn more, see [Supported SAML encryption algorithms](https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-active-directory#supported-saml-encryption-algorithms) .
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools providers keys create KEY_ID \
         --workload-identity-pool WORKLOAD_POOL_ID \
         --provider WORKLOAD_PROVIDER_ID \
@@ -480,7 +480,7 @@ Alternatively, the IAM Owner ( `roles/owner` ) basic role also includes permissi
 
     After the key pair is created, to download the public key into a certificate file, execute the following command. Only workload identity federation has access to the private key.
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools providers keys describe KEY_ID \
         --workload-identity-pool WORKLOAD_POOL_ID \
         --provider WORKLOAD_PROVIDER_ID \
@@ -526,7 +526,7 @@ Alternatively, the IAM Owner ( `roles/owner` ) basic role also includes permissi
 
     To delete SAML encryption keys run the following command:
 
-    ```
+    ```bash
     gcloud iam workload-identity-pools providers keys delete KEY_ID \
           --workload-identity-pool WORKLOAD_POOL_ID \
           --provider WORKLOAD_PROVIDER_ID \
@@ -1016,7 +1016,7 @@ To let tools and client libraries use your credential configuration, do the foll
 
     To check which version of this module your client library uses, run the following commands:
 
-    ```
+    ```bash
     cd $GOPATH/src/cloud.google.com/go
     go list -m golang.org/x/oauth2
     ```
@@ -1027,7 +1027,7 @@ To let tools and client libraries use your credential configuration, do the foll
 
     To check which version of this artifact your client library uses, run the following Maven command in your application directory:
 
-    ```
+    ```bash
     mvn dependency:list -DincludeArtifactIds=google-auth-library-oauth2-http
     ```
 
@@ -1037,7 +1037,7 @@ To let tools and client libraries use your credential configuration, do the foll
 
     To check which version of this package your client library uses, run the following command in your application directory:
 
-    ```
+    ```bash
     npm list google-auth-library
     ```
 
@@ -1049,7 +1049,7 @@ To let tools and client libraries use your credential configuration, do the foll
 
     To check which version of this package your client library uses, run the following command in the environment where the package is installed:
 
-    ```
+    ```bash
     pip show google-auth
     ```
 

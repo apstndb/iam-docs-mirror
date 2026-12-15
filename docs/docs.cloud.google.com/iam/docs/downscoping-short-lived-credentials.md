@@ -113,7 +113,7 @@ The following sections show examples of Credential Access Boundaries for common 
 
 The following example shows a simple Credential Access Boundary. It applies to the Cloud Storage bucket `example-bucket` , and it sets the upper bound to the permissions included in the Storage Object Viewer role ( `roles/storage.objectViewer` ):
 
-```
+```json
 {
   "accessBoundary": {
     "accessBoundaryRules": [
@@ -135,7 +135,7 @@ The following example shows a Credential Access Boundary that includes rules for
 - The Cloud Storage bucket `example-bucket-1` : For this bucket, only the permissions in the Storage Object Viewer role ( `roles/storage.objectViewer` ) are available.
 - The Cloud Storage bucket `example-bucket-2` : For this bucket, only the permissions in the Storage Object Creator role ( `roles/storage.objectCreator` ) are available.
 
-```
+```json
 {
   "accessBoundary": {
     "accessBoundaryRules": [
@@ -160,7 +160,7 @@ The following example shows a Credential Access Boundary that includes rules for
 
 You can also use [IAM Conditions](https://docs.cloud.google.com/iam/docs/conditions-overview) to specify which Cloud Storage objects a principal can access. For example, you can add a condition that makes permissions available for objects whose name starts with `customer-a` :
 
-```
+```json
 {
   "accessBoundary": {
     "accessBoundaryRules": [
@@ -184,7 +184,7 @@ When you [list the objects in a Cloud Storage bucket](https://docs.cloud.google.
 
 This naming convention can lead to unexpected behavior when you list objects. For example, suppose you want a Credential Access Boundary that allows view access to objects in `example-bucket` with the prefix `customer-a/invoices/` . You might try to use the following condition in the Credential Access Boundary:
 
-Incomplete: Condition that checks only the resource name
+✗ Incomplete: Condition that checks only the resource name
 
 ```
 resource.name.startsWith('projects/_/buckets/example-bucket/objects/customer-a/invoices/')
@@ -201,7 +201,7 @@ To prevent this issue, in addition to using `resource.name.startsWith()` , your 
 
 The following example shows how to use the API attribute in a condition. It allows reading *and* listing objects in `example-bucket` with the prefix `customer-a/invoices/` :
 
-Complete: Condition that checks the resource name and the prefix
+✓ Complete: Condition that checks the resource name and the prefix
 
 ```
 resource.name.startsWith('projects/_/buckets/example-bucket/objects/customer-a/invoices/')  ||
@@ -211,7 +211,7 @@ resource.name.startsWith('projects/_/buckets/example-bucket/objects/customer-a/i
 
 You can now use this condition in a Credential Access Boundary:
 
-```
+```json
 {
   "accessBoundary": {
     "accessBoundaryRules": [
@@ -236,7 +236,7 @@ If a bucket has hierarchical namespace enabled, you can use IAM Conditions to sp
 
 The following example makes the permissions in the Storage Object User role ( `roles/storage.objectUser` ) available for a folder and the objects within it.
 
-```
+```json
 {
   "accessBoundary": {
     "accessBoundaryRules": [

@@ -72,7 +72,7 @@ If you already have an existing workload identity pool, you can adhere to the fo
 
     To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-    ```
+    ```bash
     gcloud services enable iam.googleapis.com privateca.googleapis.com compute.googleapis.com certificatemanager.googleapis.com  networksecurity.googleapis.com
     ```
 
@@ -379,7 +379,7 @@ To create an inline trust config, do the following:
 
     - `CERTIFICATE_MATERIAL` : the PEM-encoded CA certificate trusted to issue certificates in the trust domain. To format a PEM-encoded certificate file into a one-line string, run the following command:
 
-      ```
+      ```bash
       cat trust-anchor.pem | sed 's/^[ ]*//g' | sed -z '$ s/\n$//' | tr '\n' $ | sed 's/\$/\\n/g'
       ```
 

@@ -32,7 +32,7 @@ Run the following command to create a login configuration file:
 
 ### Linux and macOS
 
-```
+```bash
 gcloud iam workforce-pools create-login-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --output-file=LOGIN_CONFIG_PATH
@@ -40,7 +40,7 @@ gcloud iam workforce-pools create-login-config \
 
 ### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workforce-pools create-login-config `
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID `
     --output-file=LOGIN_CONFIG_PATH
@@ -58,7 +58,7 @@ The login configuration file contains the endpoints used by the gcloud CLI to en
 
 The login configuration file content looks similar to the following:
 
-```
+```json
 {
   "universe_domain": "googleapis.com",
   "universe_cloud_web_domain": "cloud.google",
@@ -82,12 +82,12 @@ You can save credential configuration file contents that were provided to you to
 
 To sign in to the gcloud CLI with a login configuration file, run the following command:
 
-```
+```bash
 gcloud auth login --login-config="LOGIN_CONFIG_FILE_PATH"
 ```
 
 Replace `LOGIN_CONFIG_FILE_PATH` with the path to the login configuration file, if you haven't activated this file before. However, if you have previously activated this file using the `--activate` flag, then you don't need to specify the file again. Instead, run the following command:
 
-```
+```bash
 gcloud auth login
 ```

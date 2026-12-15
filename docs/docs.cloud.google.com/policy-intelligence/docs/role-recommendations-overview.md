@@ -348,7 +348,7 @@ Therefore, the IAM recommender generates a role recommendation suggesting that y
 
 ### gcloud
 
-```
+```json
 {
   "associatedInsights": [
     {
@@ -401,7 +401,7 @@ Therefore, the IAM recommender generates a role recommendation suggesting that y
 
 ### REST
 
-```
+```json
 {
   "name": "projects/123456789012/locations/global/recommenders/google.iam.policy.Recommender/recommendations/fe512038-5455-49g1-8f9c-752e31c8c154",
   "description": "This role has not been used during the observation window.",
@@ -466,7 +466,7 @@ Therefore, the IAM recommender generates a role recommendation suggesting that y
 
 ### gcloud
 
-```
+```json
 {
   "associatedInsights": [
     {
@@ -546,7 +546,7 @@ Therefore, the IAM recommender generates a role recommendation suggesting that y
 
 ### REST
 
-```
+```json
 {
   "name": "projects/123456789012/locations/global/recommenders/google.iam.policy.Recommender/recommendations/4637db3d-dba5-45eb-95ac-b4ee4b4cd14e",
   "description": "Replace the current role with smaller predefined roles to cover the permissions needed.",
@@ -640,7 +640,7 @@ Therefore, the IAM recommender generates a role recommendation suggesting that y
 
 The `REPLACE_ROLE_CUSTOMIZABLE` subtype indicates that the IAM recommender recommends creating a custom role with the used permissions. To see the used permissions, [get the associated policy insight](https://docs.cloud.google.com/policy-intelligence/docs/policy-insights) .
 
-```
+```json
 {
   "associatedInsights": [
     {
@@ -710,7 +710,7 @@ The `REPLACE_ROLE_CUSTOMIZABLE` subtype indicates that the IAM recommender recom
 
 The `REPLACE_ROLE_CUSTOMIZABLE` subtype indicates that the IAM recommender recommends creating a custom role with the used permissions. To see the used permissions, [get the associated policy insight](https://docs.cloud.google.com/policy-intelligence/docs/policy-insights) .
 
-```
+```json
 {
   "name": "projects/123456789012/locations/global/recommenders/google.iam.policy.Recommender/recommendations/ba1fc977-fddd-3856-a829-f69649ae8075",
   "description": "Replace the current role with a smaller role to cover the permissions needed.",
@@ -792,7 +792,7 @@ The IAM recommender uses a **Machine learning** ![](https://docs.cloud.google.co
 
 Permissions that were added based on the IAM recommender's machine learning rather than on permission usage aren't listed in the recommendation itself. Instead, they're listed in the policy insights associated with the recommendation. All ML-based permissions are listed in the `inferredPermissions` field of the insight. In this example, the `resourcemanager.projects.get` permission was recommended based on machine learning:
 
-```
+```yaml
 associatedRecommendations:
 - recommendation: projects/123456789012/locations/global/recommenders/google.iam.policy.Recommender/recommendations/0573b702-96a5-4622-a916-c762e7b0731f
 category: SECURITY
@@ -835,7 +835,7 @@ To learn how to get a policy insight, see one of the following:
 
 Permissions that were added based on the IAM recommender's machine learning rather than on permission usage aren't listed in the recommendation itself. Instead, they're listed in the policy insights associated with the recommendation. All ML-based permissions are listed in the `inferredPermissions` field of the insight. In this example, the `resourcemanager.projects.get` permission was recommended based on machine learning:
 
-```
+```json
 {
   "name": "projects/123456789012/locations/global/insightTypes/google.iam.policy.Insight/insights/07841f74-02ce-4de8-bbe6-fc4eabb68568",
   "description": "4 of the permissions in this role binding were used in the past 90 days.",

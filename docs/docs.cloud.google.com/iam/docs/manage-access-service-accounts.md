@@ -75,7 +75,7 @@ To see who has access to your service account, get the allow policy for the serv
 
 To get the allow policy for the service account, run the [`get-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/get-iam-policy) command for the service account:
 
-```
+```bash
 gcloud iam service-accounts get-iam-policy SA_ID --format=FORMAT > PATH
 ```
 
@@ -91,7 +91,7 @@ Provide the following values:
 
 For example, the following command gets the policy for the service account `my-service-account` and saves it to your home directory in JSON format:
 
-```
+```bash
 gcloud iam service-accounts get-iam-policy my-service-account --format json > ~/policy.json
 ```
 
@@ -235,7 +235,7 @@ To grant a single role to a principal, do the following:
 
 To quickly grant a role to a principal, run the [`add-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/add-iam-policy-binding) command:
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding SA_ID \
     --member=PRINCIPAL --role=ROLE_NAME \
     --condition=CONDITION
@@ -263,7 +263,7 @@ Provide the following values:
 
 For example, to grant the Service Account User role to the user my-user@example.com for the service account `my-service-account@my-project.iam.gserviceaccount.com` :
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding my-service-account@my-project.iam.gserviceaccount.com \
     --member=user:my-user@example.com --role=roles/iam.serviceAccountUser
 ```
@@ -294,7 +294,7 @@ To revoke a single role from a principal, do the following:
 
 To quickly revoke a role from a user, run the [`remove-iam-policy-binding`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/remove-iam-policy-binding) command:
 
-```
+```bash
 gcloud iam service-accounts remove-iam-policy-binding SA_ID \
     --member=PRINCIPAL --role=ROLE_NAME
 ```
@@ -319,7 +319,7 @@ Provide the following values:
 
 For example, to revoke the Service Account User role from the user my-user@example.com for the service account `my-service-account@my-project.iam.gserviceaccount.com` :
 
-```
+```bash
 gcloud iam service-accounts remove-iam-policy-binding my-service-account@my-project.iam.gserviceaccount.com \
     --member=user:my-user@example.com --role=roles/iam.serviceAccountUser
 ```
@@ -379,7 +379,7 @@ In general, policy changes take effect within 2 minutes. However, in some cases,
 
 To get the allow policy for the service account, run the [`get-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/get-iam-policy) command for the service account:
 
-```
+```bash
 gcloud iam service-accounts get-iam-policy SA_ID --format=FORMAT > PATH
 ```
 
@@ -395,7 +395,7 @@ Provide the following values:
 
 For example, the following command gets the allow policy for the service account `my-service-account` and saves it to your home directory in JSON format:
 
-```
+```bash
 gcloud iam service-accounts get-iam-policy my-service-account --format json > ~/policy.json
 ```
 
@@ -567,7 +567,7 @@ To ensure that you don't overwrite other changes, don't edit or remove the allow
 
 To edit the roles that an allow policy grants, you need to edit the role bindings in the allow policy. Role bindings have the following format:
 
-```
+```json
 {
   "role": "ROLE_NAME",
   "members": [
@@ -614,7 +614,7 @@ Edit the allow policy by adding the principal to an existing role binding. Note 
 
 For example, imagine the allow policy contains the following role binding, which grants the Service Account User role ( `roles/iam.serviceAccountUser` ) to Kai:
 
-```
+```json
 {
   "role": "roles/iam.serviceAccountUser",
   "members": [
@@ -625,7 +625,7 @@ For example, imagine the allow policy contains the following role binding, which
 
 To grant that same role to Raha, add Raha to the existing role binding:
 
-```
+```json
 {
   "role": "roles/iam.serviceAccountUser",
   "members": [
@@ -641,7 +641,7 @@ Edit the allow policy by adding the principal to an existing role binding. Note 
 
 For example, imagine the allow policy contains the following role binding, which grants the Service Account User role ( `roles/iam.serviceAccountUser` ) to Kai:
 
-```
+```json
 {
   "role": "roles/iam.serviceAccountUser",
   "members": [
@@ -652,7 +652,7 @@ For example, imagine the allow policy contains the following role binding, which
 
 To grant that same role to Raha, add Raha to the existing role binding:
 
-```
+```json
 {
   "role": "roles/iam.serviceAccountUser",
   "members": [
@@ -670,7 +670,7 @@ Edit the allow policy by adding a new role binding that grants the role to the p
 
 For example, to grant the Service Account Token Creator role ( `roles/iam.serviceAccountTokenCreator` ) to Raha, add the following role binding to the `bindings` array for the allow policy:
 
-```
+```json
 {
   "role": "roles/iam.serviceAccountTokenCreator",
   "members": [
@@ -685,7 +685,7 @@ Edit the allow policy by adding a new role binding that grants the role to the p
 
 For example, to grant the Service Account Token Creator role ( `roles/iam.serviceAccountTokenCreator` ) to Raha, add the following role binding to the `bindings` array for the allow policy:
 
-```
+```json
 {
   "role": "roles/iam.serviceAccountTokenCreator",
   "members": [
@@ -706,7 +706,7 @@ Edit the allow policy by removing the principal or the entire role binding. This
 
 For example, imagine the allow policy contains the following role binding, which grants Kai and Raha the Service Account User role ( `roles/iam.serviceAccountUser` ):
 
-```
+```json
 {
   "role": "roles/iam.serviceAccountUser",
   "members": [
@@ -718,7 +718,7 @@ For example, imagine the allow policy contains the following role binding, which
 
 To revoke the role from Kai, remove Kai's principal identifier from the role binding:
 
-```
+```json
 {
   "role": "roles/iam.serviceAccountUser",
   "members": [
@@ -735,7 +735,7 @@ Edit the allow policy by removing the principal or the entire role binding. This
 
 For example, imagine the allow policy contains the following role binding, which grants Kai and Raha the Service Account User role ( `roles/iam.serviceAccountUser` ):
 
-```
+```json
 {
   "role": "roles/iam.serviceAccountUser",
   "members": [
@@ -747,7 +747,7 @@ For example, imagine the allow policy contains the following role binding, which
 
 To revoke the role from Kai, remove Kai's principal identifier from the role binding:
 
-```
+```json
 {
   "role": "roles/iam.serviceAccountUser",
   "members": [
@@ -768,7 +768,7 @@ After you modify the allow policy to grant and revoke roles, call `setIamPolicy(
 
 To set the allow policy for the resource, run the [`set-iam-policy`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/service-accounts/get-iam-policy) command for the service account:
 
-```
+```bash
 gcloud iam service-accounts set-iam-policy SA_ID PATH
 ```
 
@@ -784,7 +784,7 @@ The response contains the updated allow policy.
 
 For example, the following command sets the allow policy stored in `policy.json` as the allow policy for the service account `my-service-account@my-project.iam.gserviceaccount.com` :
 
-```
+```bash
 gcloud iam service-accounts set-iam-policy my-service-account@my-project.iam.gserviceaccount.com \
     ~/policy.json
 ```
@@ -807,7 +807,7 @@ Before using any of the request data, make the following replacements:
 
   For example, to set the allow policy shown in the previous step, replace `policy` with the following:
 
-  ```
+  ```json
   {
     "version": 1,
     "etag": "BwUqLaVeua8=",

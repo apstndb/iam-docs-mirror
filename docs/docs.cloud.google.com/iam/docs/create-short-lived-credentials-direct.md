@@ -18,7 +18,7 @@ If your system architecture requires you to use a series of token generation cal
 
   To enable APIs, you need the `serviceusage.services.enable` permission. If you created the project, then you likely already have this permission through the Owner role ( `roles/owner` ). Otherwise, you can get this permission through the Service Usage Admin role ( `roles/serviceusage.serviceUsageAdmin` ). [Learn how to grant roles](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
-  ```
+  ```bash
   gcloud services enable iam.googleapis.com iamcredentials.googleapis.com
   ```
 
@@ -46,7 +46,7 @@ If your system architecture requires you to use a series of token generation cal
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -66,7 +66,7 @@ If your system architecture requires you to use a series of token generation cal
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -86,7 +86,7 @@ If your system architecture requires you to use a series of token generation cal
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -106,7 +106,7 @@ If your system architecture requires you to use a series of token generation cal
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -205,21 +205,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA \
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA `
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA ^
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
@@ -331,7 +331,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
     For example, to modify the sample response from the previous step, add the following:
 
-    ```
+    ```json
     {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -368,7 +368,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
       For example, to set the allow policy shown in the previous step, replace `POLICY` with the following, where `CALLER_SA` is the service account creating the short-lived token:
 
-      ```
+      ```json
       {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -492,21 +492,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA \
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA `
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA ^
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
@@ -618,7 +618,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
     For example, to modify the sample response from the previous step, add the following:
 
-    ```
+    ```json
     {
       "version": 1,
       "etag": "BwWKmjvelug=",
@@ -655,7 +655,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
       For example, to set the allow policy shown in the previous step, replace `POLICY` with the following, where `CALLER_ACCOUNT` is the user account creating the short-lived token:
 
-      ```
+      ```json
       {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -752,19 +752,19 @@ Generate an OAuth 2.0 access token for a service account:
 
     #### Linux, macOS, or Cloud Shell
 
-    ```
+    ```bash
     gcloud auth print-access-token --impersonate-service-account=PRIV_SA
     ```
 
     #### Windows (PowerShell)
 
-    ```
+    ```bash
     gcloud auth print-access-token --impersonate-service-account=PRIV_SA
     ```
 
     #### Windows (cmd.exe)
 
-    ```
+    ```bash
     gcloud auth print-access-token --impersonate-service-account=PRIV_SA
     ```
 
@@ -1145,21 +1145,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA \
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountOpenIdTokenCreator --format=json
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA `
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountOpenIdTokenCreator --format=json
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA ^
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountOpenIdTokenCreator --format=json
 ```
@@ -1271,7 +1271,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
     For example, to modify the sample response from the previous step, add the following:
 
-    ```
+    ```json
     {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -1308,7 +1308,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
       For example, to set the allow policy shown in the previous step, replace `POLICY` with the following, where `CALLER_SA` is the service account creating the short-lived token:
 
-      ```
+      ```json
       {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -1432,21 +1432,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA \
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountOpenIdTokenCreator --format=json
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA `
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountOpenIdTokenCreator --format=json
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA ^
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountOpenIdTokenCreator --format=json
 ```
@@ -1558,7 +1558,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
     For example, to modify the sample response from the previous step, add the following:
 
-    ```
+    ```json
     {
       "version": 1,
       "etag": "BwWKmjvelug=",
@@ -1595,7 +1595,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
       For example, to set the allow policy shown in the previous step, replace `POLICY` with the following, where `CALLER_ACCOUNT` is the user account creating the short-lived token:
 
-      ```
+      ```json
       {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -1819,21 +1819,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA \
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA `
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA ^
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
@@ -1945,7 +1945,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
     For example, to modify the sample response from the previous step, add the following:
 
-    ```
+    ```json
     {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -1982,7 +1982,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
       For example, to set the allow policy shown in the previous step, replace `POLICY` with the following, where `CALLER_SA` is the service account creating the short-lived token:
 
-      ```
+      ```json
       {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -2106,21 +2106,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA \
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA `
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA ^
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
@@ -2232,7 +2232,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
     For example, to modify the sample response from the previous step, add the following:
 
-    ```
+    ```json
     {
       "version": 1,
       "etag": "BwWKmjvelug=",
@@ -2269,7 +2269,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
       For example, to set the allow policy shown in the previous step, replace `POLICY` with the following, where `CALLER_ACCOUNT` is the user account creating the short-lived token:
 
-      ```
+      ```json
       {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -2360,7 +2360,7 @@ Before using any of the request data, make the following replacements:
 
   The following example payload contains claims to call a Google API, where `EXP` is an integer timestamp representing the expiration time:
 
-  ```
+  ```json
   { \"iss\": \"PRIV_SA\", \"sub\": \"PRIV_SA\", \"aud\": \"https://firestore.googleapis.com/\", \"iat\": 1529350000, \"exp\": EXP }
   ```
 
@@ -2491,21 +2491,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA \
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA `
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA ^
     --member=serviceAccount:CALLER_SA --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
@@ -2617,7 +2617,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
     For example, to modify the sample response from the previous step, add the following:
 
-    ```
+    ```json
     {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -2654,7 +2654,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
       For example, to set the allow policy shown in the previous step, replace `POLICY` with the following, where `CALLER_SA` is the service account creating the short-lived token:
 
-      ```
+      ```json
       {
         "version": 1,
         "etag": "BwWKmjvelug=",
@@ -2778,21 +2778,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA \
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA `
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam service-accounts add-iam-policy-binding PRIV_SA ^
     --member=user:CALLER_ACCOUNT --role=roles/iam.serviceAccountTokenCreator --format=json
 ```
@@ -2904,7 +2904,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
     For example, to modify the sample response from the previous step, add the following:
 
-    ```
+    ```json
     {
       "version": 1,
       "etag": "BwWKmjvelug=",
@@ -2941,7 +2941,7 @@ Updated IAM policy for serviceAccount [PRIV_SA].
 
       For example, to set the allow policy shown in the previous step, replace `POLICY` with the following, where `CALLER_ACCOUNT` is the user account creating the short-lived token:
 
-      ```
+      ```json
       {
         "version": 1,
         "etag": "BwWKmjvelug=",

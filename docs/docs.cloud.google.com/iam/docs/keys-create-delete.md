@@ -6,7 +6,7 @@ description: How to create and delete service account keys.
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to create and delete service account keys using the Google Cloud console, the [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud) , the [Identity and Access Management API](https://docs.cloud.google.com/iam/docs/reference/rest) , or one of the [Google Cloud Client Libraries](https://docs.cloud.google.com/apis/docs/cloud-client-libraries) .
+Service account keys are commonly used to authenticate to Google Cloud resources, though they are less preferred than [more secure alternatives](https://docs.cloud.google.com/docs/authentication#auth-decision-tree) . If you decide to use service account keys, then you can create keys for new workloads and delete keys after you no longer need them—for example, after you [rotate your keys](https://docs.cloud.google.com/iam/docs/key-rotation) . You can create and delete keys by using the Google Cloud console, the [Google Cloud CLI](https://docs.cloud.google.com/sdk/gcloud) , the [Identity and Access Management API](https://docs.cloud.google.com/iam/docs/reference/rest) , or [Google Cloud Client Libraries](https://docs.cloud.google.com/apis/docs/cloud-client-libraries) .
 
 > **Note:** If you need to access resources from a workload that runs outside of Google Cloud, such as on Amazon Web Services (AWS) or Microsoft Azure, consider using [Workload Identity Federation](https://docs.cloud.google.com/iam/docs/workload-identity-federation) instead of service account keys. Federation lets your workloads access resources directly, using a short-lived access token, and eliminates the maintenance and security burden associated with service account keys.
 
@@ -42,7 +42,7 @@ This page explains how to create and delete service account keys using the Googl
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -62,7 +62,7 @@ This page explains how to create and delete service account keys using the Googl
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -82,7 +82,7 @@ This page explains how to create and delete service account keys using the Googl
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -102,7 +102,7 @@ This page explains how to create and delete service account keys using the Googl
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -122,7 +122,7 @@ This page explains how to create and delete service account keys using the Googl
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -260,7 +260,7 @@ Clicking **Create** downloads a service account key file. After you download the
 
 The downloaded key has the following format, where `PRIVATE_KEY` is the private portion of the public/private key pair:
 
-```
+```json
 {
   "type": "service_account",
   "project_id": "PROJECT_ID",
@@ -308,7 +308,7 @@ The service account key file is now downloaded to your machine. After you downlo
 
 The downloaded key has the following format, where `PRIVATE_KEY` is the private portion of the public/private key pair:
 
-```
+```json
 {
   "type": "service_account",
   "project_id": "PROJECT_ID",
@@ -597,7 +597,7 @@ To create a key file that you can use to authenticate as the service account, de
 
 Run the following command:
 
-```
+```bash
 echo 'ENCODED_PRIVATE_KEY' | base64 --decode > PATH
 ```
 
@@ -607,7 +607,7 @@ Replace `PATH` with the path of the file that you want to save the key to. Use t
 
 Run the following command:
 
-```
+```bash
 echo 'ENCODED_PRIVATE_KEY' | base64 --decode > PATH
 ```
 
@@ -619,7 +619,7 @@ Replace `PATH` with the path of the file that you want to save the key to. Use t
 
 2.  Use `certutil` to decode the file:
 
-    ```
+    ```bash
     certutil -decode ENCODED_FILE DECODED_FILE
     ```
 

@@ -6,7 +6,7 @@ description: How list and edit a service account.
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to list and edit service accounts using the Identity and Access Management (IAM) API, the Google Cloud console, and the `gcloud` command- line tool.
+To audit service accounts and keep project resources organized, you can list user-managed Identity and Access Management (IAM) service accounts and update metadata such as display names and descriptions. This document shows you how to list and edit service accounts by using the Google Cloud console, the gcloud CLI, or the Identity and Access Management API.
 
 ## Before you begin
 
@@ -40,7 +40,7 @@ This page explains how to list and edit service accounts using the Identity and 
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -60,7 +60,7 @@ This page explains how to list and edit service accounts using the Identity and 
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -80,7 +80,7 @@ This page explains how to list and edit service accounts using the Identity and 
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -100,7 +100,7 @@ This page explains how to list and edit service accounts using the Identity and 
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -120,7 +120,7 @@ This page explains how to list and edit service accounts using the Identity and 
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -181,19 +181,19 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam service-accounts list --project=PROJECT_ID
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam service-accounts list --project=PROJECT_ID
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam service-accounts list --project=PROJECT_ID
 ```
 
@@ -494,7 +494,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam service-accounts update \
     SA_NAME@PROJECT_ID.iam.gserviceaccount.com \
     --project=PROJECT_ID
@@ -504,7 +504,7 @@ gcloud iam service-accounts update \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam service-accounts update `
     SA_NAME@PROJECT_ID.iam.gserviceaccount.com `
     --project=PROJECT_ID
@@ -514,7 +514,7 @@ gcloud iam service-accounts update `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam service-accounts update ^
     SA_NAME@PROJECT_ID.iam.gserviceaccount.com ^
     --project=PROJECT_ID

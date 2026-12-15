@@ -27,7 +27,7 @@ EXAMPLES
 
 The following command lists the workforce pools for an organization with the ID `12345` , including soft-deleted pools:
 
-```
+```bash
 gcloud iam workforce-pools list --organization=12345 --location=global --show-deleted
 ```
 
@@ -68,10 +68,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools list
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools list
 ```

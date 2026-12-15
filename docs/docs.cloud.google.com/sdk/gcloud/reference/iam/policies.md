@@ -47,10 +47,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam policies
 ```
 
-```
+```bash
 gcloud beta iam policies
 ```

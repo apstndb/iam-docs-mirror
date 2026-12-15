@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command sets attestation rules on a workload identity pool `my-pool` using a policy file.
 
-```
+```bash
 gcloud iam workload-identity-pools set-attestation-rules my-pool --location="global" --policy-file="policy.json"
 ```
 

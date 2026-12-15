@@ -22,7 +22,7 @@ EXAMPLES
 
 To create an installed app with ID `my-installed-app` in the workforce pool `my-workforce-pool` with OAuth Client ID `my-client-id` , run:
 
-```
+```bash
 gcloud iam workforce-pools installed-apps create my-installed-app --workforce-pool="my-workforce-pool" --location="global" --client-id="my-client-id" --all-scopes-granted --display-name="My Installed App" --description="My Installed App description"
 ```
 
@@ -85,6 +85,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools installed-apps create
 ```

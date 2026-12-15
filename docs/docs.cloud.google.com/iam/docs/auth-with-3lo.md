@@ -116,7 +116,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
 2.  Create the auth provider using your client credentials:
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors create AUTH_PROVIDER_NAME \
         --project="PROJECT_ID" \
         --location="LOCATION" \
@@ -128,7 +128,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
 3.  Verify that your auth provider appears in the list and its state is `ENABLED` :
 
-    ```
+    ```bash
     gcloud alpha agent-identity connectors list \
        --project="PROJECT_ID" \
        --location="LOCATION"
@@ -138,7 +138,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
     1.  Grant access to your deployed agent's SPIFFE ID (Agent Identity):
 
-        ```
+        ```bash
         gcloud alpha agent-identity connectors add-iam-policy-binding AUTH_PROVIDER_NAME \
             --project="PROJECT_ID" \
             --location="LOCATION" \
@@ -148,7 +148,7 @@ The newly created auth provider appears in the **Auth Providers** list.
 
     2.  Grant access to your personal user account for local development and testing ( `adk web` ):
 
-        ```
+        ```bash
         gcloud alpha agent-identity connectors add-iam-policy-binding AUTH_PROVIDER_NAME \
             --project="PROJECT_ID" \
             --location="LOCATION" \
@@ -220,7 +220,7 @@ To authenticate your agent, you can use the ADK or call the Agent Identity API d
 
 Reference the auth provider in your agent's code using the MCP toolset in the ADK.
 
-```
+```python
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
 from google.adk.integrations.agent_identity import GcpAuthProvider, GcpAuthProviderScheme
@@ -260,7 +260,7 @@ agent = LlmAgent(
 
 The following example shows an `agent.py` configuration that connects an agent to the BigQuery MCP server using 3-legged OAuth:
 
-```
+```python
 import os
 from google.adk.agents import Agent
 from google.adk.apps import App
@@ -323,7 +323,7 @@ app = App(
 
 Reference the auth provider in your agent's code using an authenticated function tool in the ADK.
 
-```
+```python
 import httpx
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
@@ -390,7 +390,7 @@ vertex_app = agent_engines.AdkApp(app_name=app)
 
 Reference the auth provider in your agent's code using the Agent Registry MCP toolset in the ADK.
 
-```
+```python
 from google.adk.agents.llm_agent import LlmAgent
 from google.adk.auth.credential_manager import CredentialManager
 from google.adk.integrations.agent_identity import GcpAuthProvider
@@ -461,13 +461,13 @@ To set up and run the sample UI server, do the following:
 
 1.  Clone the `adk-python` GitHub repository:
 
-    ```
+    ```bash
     git clone https://github.com/google/adk-python.git
     ```
 
 2.  Navigate to the repository and activate a Python virtual environment:
 
-    ```
+    ```bash
     cd adk-python
     python3 -m venv .venv
     source .venv/bin/activate
@@ -475,13 +475,13 @@ To set up and run the sample UI server, do the following:
 
 3.  Navigate to the sample UI client directory:
 
-    ```
+    ```bash
     cd contributing/samples/integrations/gcp_auth/client
     ```
 
 4.  Install the client dependencies:
 
-    ```
+    ```bash
     pip install -r requirements.txt
     ```
 
@@ -489,7 +489,7 @@ To set up and run the sample UI server, do the following:
 
     Launch the sample UI server using `uvicorn` . Ensure that the port matches the redirect URI configured in your OAuth client:
 
-    ```
+    ```bash
     export AGENT_PROJECT_DIR="/path/to/your/agent_project"
     uvicorn main:app --port 8501 --reload
     ```
@@ -510,7 +510,7 @@ When an agent needs user consent, it returns an `adk_request_credential` functio
 
 Manage the session context by recording the `consent_nonce` provided by the auth provider. This nonce is required to verify the user during the validation step. Save the `auth_config` and `auth_request_function_call_id` values within the session to facilitate resuming the flow after the user grants consent.
 
-```
+```python
 if (fc := get_auth_request_function_call(event_data)):
     print("--> Authentication required by agent.")
     try:
@@ -558,7 +558,7 @@ Implement a validation endpoint on your web server (the same URI provided as `co
 
 The following example shows a complete FastAPI validation endpoint that handles the OAuth callback and finalizes user credentials:
 
-```
+```python
 @app.api_route("/validateUserId", methods=["GET"])
 async def validate_user(request: Request):
     auth_provider_name = request.query_params.get("auth_provider_name")
@@ -597,7 +597,7 @@ async def validate_user(request: Request):
 
 After the user grants consent and the authorization window closes, retrieve the `auth_config` and `auth_request_function_call_id` values from your session data. To continue the conversation, include these details in a new request to the agent as a `function_response` .
 
-```
+```python
 if (request.is_auth_resume and session.auth_request_function_call_id
     and session.auth_config):
     auth_content = types.Content(
@@ -627,7 +627,7 @@ When you deploy your agent to Google Cloud, ensure that Agent Identity is enable
 
 If you're deploying to Agent Runtime on Gemini Enterprise Agent Platform , use the `identity_type=AGENT_IDENTITY` flag:
 
-```
+```python
 import vertexai
 from vertexai import types
 from vertexai.agent_engines import AdkApp

@@ -24,7 +24,7 @@ EXAMPLES
 
 To sign a blob file with a system-managed service account key, run:
 
-```
+```bash
 gcloud iam service-accounts sign-blob --iam-account=my-iam-account@my-project.iam.gserviceaccount.com input.bin output.bin
 ```
 
@@ -55,10 +55,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts sign-blob
 ```
 
-```
+```bash
 gcloud beta iam service-accounts sign-blob
 ```

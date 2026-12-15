@@ -22,7 +22,7 @@ EXAMPLES
 
 To update display name of `my-policy` in organization `123` , run:
 
-```
+```bash
 gcloud iam principal-access-boundary-policies update my-policy --organization=123 --location=global --display-name=new-display-name
 ```
 
@@ -89,19 +89,19 @@ Sets `VALUE` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --annotations=string=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --annotations='{"string": "string"}'
 ```
 
 `File Example:`
 
-```
+```bash
 --annotations=path_to_file.(yaml|json)
 ```
 
@@ -119,19 +119,19 @@ Sets `VALUE` value.
 
 `Shorthand Example:`
 
-```
+```bash
 --update-annotations=string=string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --update-annotations='{"string": "string"}'
 ```
 
 `File Example:`
 
-```
+```bash
 --update-annotations=path_to_file.(yaml|json)
 ```
 
@@ -143,19 +143,19 @@ Clear annotations value and set to empty map.
 `--remove-annotations` = `REMOVE_ANNOTATIONS`  
 Remove existing value from map annotations. Sets `remove_annotations` value. `Shorthand Example:`
 
-```
+```bash
 --remove-annotations=string,string
 ```
 
 `JSON Example:`
 
-```
+```bash
 --remove-annotations=["string"]
 ```
 
 `File Example:`
 
-```
+```bash
 --remove-annotations=path_to_file.(yaml|json)
 ```
 
@@ -194,19 +194,19 @@ The following resource types are supported:
 
 `Shorthand Example:`
 
-```
+```bash
 --details-rules=description=string,effect=string,resources=[string] --details-rules=description=string,effect=string,resources=[string]
 ```
 
 `JSON Example:`
 
-```
+```bash
 --details-rules='[{"description": "string", "effect": "string", "resources": ["string"]}]'
 ```
 
 `File Example:`
 
-```
+```bash
 --details-rules=path_to_file.(yaml|json)
 ```
 
@@ -233,19 +233,19 @@ The following resource types are supported:
 
 `Shorthand Example:`
 
-```
+```bash
 --add-details-rules=description=string,effect=string,resources=[string] --add-details-rules=description=string,effect=string,resources=[string]
 ```
 
 `JSON Example:`
 
-```
+```bash
 --add-details-rules='[{"description": "string", "effect": "string", "resources": ["string"]}]'
 ```
 
 `File Example:`
 
-```
+```bash
 --add-details-rules=path_to_file.(yaml|json)
 ```
 
@@ -274,19 +274,19 @@ The following resource types are supported:
 
 `Shorthand Example:`
 
-```
+```bash
 --remove-details-rules=description=string,effect=string,resources=[string] --remove-details-rules=description=string,effect=string,resources=[string]
 ```
 
 `JSON Example:`
 
-```
+```bash
 --remove-details-rules='[{"description": "string", "effect": "string", "resources": ["string"]}]'
 ```
 
 `File Example:`
 
-```
+```bash
 --remove-details-rules=path_to_file.(yaml|json)
 ```
 
@@ -304,6 +304,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam principal-access-boundary-policies update
 ```

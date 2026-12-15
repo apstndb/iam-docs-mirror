@@ -121,7 +121,7 @@ The **Simulation history** page appears, with a list of simulations performed by
 
     A YAML file that defines a custom constraint looks similar to the following:
 
-    ```
+    ```yaml
     name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
     resourceTypes:
     - RESOURCE_NAME
@@ -160,7 +160,7 @@ The **Simulation history** page appears, with a list of simulations performed by
 
     - To test enforcing a new or updated custom constraint, create a JSON or YAML file that defines the organization policy you want to test:
 
-      ```
+      ```yaml
       name: organizations/ORGANIZATION_ID/policies/CONSTRAINT_NAME
       spec:
         rules:
@@ -175,7 +175,7 @@ The **Simulation history** page appears, with a list of simulations performed by
 
     - To test enforcing a custom constraint conditionally based on the existence of a particular tag, create a JSON or YAML file that defines the organization policy:
 
-      ```
+      ```yaml
       name: organizations/ORGANIZATION_ID/policies/CONSTRAINT_NAME
       spec:
         rules:
@@ -197,7 +197,7 @@ The **Simulation history** page appears, with a list of simulations performed by
 
     - To test deleting an organization policy that enforces a custom constraint, create a JSON or YAML file that defines the organization policy with no rules set except for inheriting the policy from its parent resource:
 
-      ```
+      ```yaml
       name: organizations/ORGANIZATION_ID/policies/CONSTRAINT_NAME
       spec:
         inheritFromParent: true
@@ -211,7 +211,7 @@ The **Simulation history** page appears, with a list of simulations performed by
 
 3.  To simulate the change to a custom constraint, organization policy, or both, run the [`policy-intelligence simulate orgpolicy`](https://docs.cloud.google.com/sdk/gcloud/reference/policy-intelligence/simulate/orgpolicy) command:
 
-    ```
+    ```bash
     gcloud policy-intelligence simulate orgpolicy \
       --organization=ORGANIZATION_ID \
       --custom-constraints=CONSTRAINT_PATH \
@@ -232,7 +232,7 @@ Results are also viewable on the [**Simulation history**](https://console.cloud.
 
 The following is a sample response for an organization policy simulation. This simulation involves a custom constraint that restricts the creation of Google Kubernetes Engine cluster resources where Binary Authorization is not enabled. In this case, if the proposed change were applied, two cluster resources would violate the policy: `orgpolicy-test-cluster` under the project `simulator-test-project` , and `autopilot-cluster-1` under the project `orgpolicy-test-0` .
 
-```
+```bash
 Waiting for operation [organizations/012345678901/locations/global/orgPolic
 yViolationsPreviews/85be9a2d-8c49-470d-a65a-d0cb9ffa8f83/operations/1883a83
 c-c448-42e5-a7c5-10a850928f06] to complete...done.
@@ -301,7 +301,7 @@ The **Simulation history** page appears, with a list of simulations performed by
 
     - To test creating or updating an organization policy that enforces a managed constraint, create a JSON or YAML file that defines the organization policy.
 
-      ```
+      ```yaml
       name: RESOURCE_TYPE/RESOURCE_ID/policies/CONSTRAINT_NAME
       spec:
         rules:
@@ -324,7 +324,7 @@ The **Simulation history** page appears, with a list of simulations performed by
 
     - To test the deletion of an organization policy that enforces a managed constraint, create a JSON or YAML file that defines the organization policy with no rules set except for inheriting the policy from its parent resource:
 
-      ```
+      ```yaml
       name: organizations/ORGANIZATION_ID/policies/CONSTRAINT_NAME
       spec:
         inheritFromParent: true
@@ -338,7 +338,7 @@ The **Simulation history** page appears, with a list of simulations performed by
 
 2.  Run the [`policy-intelligence simulate orgpolicy`](https://docs.cloud.google.com/sdk/gcloud/reference/policy-intelligence/simulate/orgpolicy) command:
 
-    ```
+    ```bash
     gcloud policy-intelligence simulate orgpolicy \
       --organization=ORGANIZATION_ID \
       --policies=POLICY_PATH
@@ -394,7 +394,7 @@ After you have tested your custom constraint, organization policy, or both, you 
 
 1.  To enforce a custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [gcloud org-policies set-custom-constraint](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-    ```
+    ```bash
     gcloud org-policies set-custom-constraint CONSTRAINT_PATH
     ```
 
@@ -404,7 +404,7 @@ After you have tested your custom constraint, organization policy, or both, you 
 
 2.  To set the organization policy, use the [gcloud org-policies set-policy](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-policy) command:
 
-    ```
+    ```bash
     gcloud org-policies set-policy POLICY_PATH
     ```
 
@@ -430,7 +430,7 @@ If you are using the gcloud CLI, you can save Policy Simulator results as JSON o
 
 By default, test results in the Google Cloud CLI are output in YAML format. To save a test result as a YAML file, redirect the output of the `simulate orgpolicy` command when running the simulation:
 
-```
+```bash
 > FILENAME
 ```
 
@@ -438,7 +438,7 @@ Replace `FILENAME` with a name for the output file.
 
 To save a test result as a JSON file, add the following flag to the `simulate orgpolicy` command when running the simulation:
 
-```
+```bash
 --format=json > FILENAME
 ```
 

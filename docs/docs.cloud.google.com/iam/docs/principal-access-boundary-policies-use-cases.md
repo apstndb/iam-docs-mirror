@@ -26,7 +26,7 @@ However, with Principal Access Boundary policies, `example.com` administrators c
 
 To do this, the administrators can create a Principal Access Boundary policy saying that `example.com` principals are only eligible to access resources in `example.com` :
 
-```
+```json
 {
   "name": "organizations/0123456789012/locations/global/principalAccessBoundaryPolicies/example-org-only",
   "displayName": "Boundary for principals in example.org",
@@ -47,7 +47,7 @@ To do this, the administrators can create a Principal Access Boundary policy say
 
 Then, they can create a policy binding to attach this policy to all principals in the organization `example.com` :
 
-```
+```json
 {
   "name": "organizations/0123456789012/locations/global/policyBindings/example-org-only-binding",
   "displayName": "Bind policy to all principals in example.com",
@@ -73,7 +73,7 @@ For example, imagine that you have a project, `example-dev` , with the project n
 
 To do this, you first [create a new Principal Access Boundary policy](https://docs.cloud.google.com/iam/docs/principal-access-boundary-policies-create) that makes principals eligible to access resources in `dev-project` :
 
-```
+```json
 {
   "name": "organizations/0123456789012/locations/global/principalAccessBoundaryPolicies/example-dev-only",
   "displayName": "Boundary for principals in example-dev",
@@ -96,7 +96,7 @@ This Principal Access Boundary policy uses the enforcement version `4` , meaning
 
 After you create the Principal Access Boundary policy, you create a policy binding to bind the new policy to all principals in `example-dev` , and add a [condition](https://docs.cloud.google.com/iam/docs/principal-access-boundary-policies#conditions) so that the policy binding only applies for service accounts:
 
-```
+```json
 {
   "name": "organizations/0123456789012/locations/global/policyBindings/example-dev-only-binding",
   "displayName": "Bind policy to all service accounts in example-dev",

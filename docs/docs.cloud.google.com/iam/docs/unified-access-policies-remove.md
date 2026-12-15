@@ -113,21 +113,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policy-bindings delete BINDING_ID \
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID --location=global
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policy-bindings delete BINDING_ID `
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID --location=global
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policy-bindings delete BINDING_ID ^
     --BINDING_PARENT_RESOURCE_TYPE=BINDING_PARENT_RESOURCE_ID --location=global
 ```
@@ -244,7 +244,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam access-policies delete UAP_ID \
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID --location=global \
     FORCE_FLAG
@@ -252,7 +252,7 @@ gcloud iam access-policies delete UAP_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam access-policies delete UAP_ID `
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID --location=global `
     FORCE_FLAG
@@ -260,7 +260,7 @@ gcloud iam access-policies delete UAP_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam access-policies delete UAP_ID ^
     --UAP_PARENT_RESOURCE_TYPE=UAP_PARENT_RESOURCE_ID --location=global ^
     FORCE_FLAG

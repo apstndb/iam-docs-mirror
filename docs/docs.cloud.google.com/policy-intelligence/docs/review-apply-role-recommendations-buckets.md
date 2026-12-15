@@ -131,7 +131,7 @@ You can review and apply bucket-level role recommendations with the Google Cloud
 
 To list your bucket-level recommendations, run the [`gcloud recommender recommendations list`](https://docs.cloud.google.com/sdk/gcloud/reference/recommender/recommendations/list) command, filtering for only Cloud Storage bucket recommendations:
 
-```
+```bash
 gcloud recommender recommendations list \
     --location=LOCATION \
     --recommender=google.iam.policy.Recommender \
@@ -147,7 +147,7 @@ Replace the following values:
 
 The response is similar to the following example. In this example, all authenticated users ( `allAuthenticatedUsers` ) have the Storage Legacy Object Reader role ( `roles/storage.legacyObjectReader` ) on the bucket `mybucket` . However, this role hasn't been used in the past 90 days. As a result, the role recommendation suggests that you revoke the role:
 
-```
+```json
 [
   {
     "associatedInsights": [
@@ -204,7 +204,7 @@ Review each recommendation carefully and consider when it was last refreshed and
 
 1.  Use the [`gcloud recommender recommendations mark-claimed` command](https://docs.cloud.google.com/sdk/gcloud/reference/recommender/recommendations/mark-claimed) to change the recommendation's state to `CLAIMED,` which prevents the recommendation from changing while you apply it:
 
-    ```
+    ```bash
     gcloud recommender recommendations mark-claimed \
         RECOMMENDATION_ID \
         --location=LOCATION \
@@ -226,7 +226,7 @@ Review each recommendation carefully and consider when it was last refreshed and
 
     If the command succeeds, the response shows the recommendation in a `CLAIMED` state, as shown in the following example. For clarity, the example omits most fields:
 
-    ```
+    ```json
     ...
     "priority": "P1",
     "recommenderSubtype": "REMOVE_ROLE_STORAGE_BUCKET",
@@ -240,7 +240,7 @@ Review each recommendation carefully and consider when it was last refreshed and
 
 3.  Update the recommendation's state to `SUCCEEDED` , if you were able to apply the recommendation, or `FAILED` , if you could not apply the recommendation:
 
-    ```
+    ```bash
     gcloud recommender recommendations COMMAND \
         RECOMMENDATION_ID \
         --location=LOCATION \
@@ -263,7 +263,7 @@ Review each recommendation carefully and consider when it was last refreshed and
 
     For example, if you marked the recommendation as having succeeded, the response shows the recommendation in a `SUCCEEDED` state. For clarity, this example omits most fields:
 
-    ```
+    ```json
     ...
     "priority": "P1",
     "recommenderSubtype": "REMOVE_ROLE_STORAGE_BUCKET",

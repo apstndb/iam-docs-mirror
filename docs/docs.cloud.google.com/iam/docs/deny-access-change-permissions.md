@@ -123,7 +123,7 @@ Before using any of the command data, make the following replacements:
 
 - `POLICY_FILE` : A file that contains the deny policy that you want to set. Use the following format for the deny policy:
 
-  ```
+  ```json
   {
     "displayName": "POLICY_NAME",
     "rules": [
@@ -163,7 +163,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policies create POLICY_ID \
     --attachment-point=cloudresourcemanager.googleapis.com/organizations/ORG_ID \
     --kind=denypolicies \
@@ -172,7 +172,7 @@ gcloud iam policies create POLICY_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policies create POLICY_ID `
     --attachment-point=cloudresourcemanager.googleapis.com/organizations/ORG_ID `
     --kind=denypolicies `
@@ -181,7 +181,7 @@ gcloud iam policies create POLICY_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policies create POLICY_ID ^
     --attachment-point=cloudresourcemanager.googleapis.com/organizations/ORG_ID ^
     --kind=denypolicies ^

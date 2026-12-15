@@ -30,7 +30,7 @@ In the Google Cloud console, a dialog appears with the heading **Service account
 
 ### gcloud
 
-```
+```yaml
 ERROR: (gcloud.iam.service-accounts.keys.create) FAILED_PRECONDITION: Key
 creation is not allowed on this service account.
 - '@type': type.googleapis.com/google.rpc.PreconditionFailure
@@ -42,7 +42,7 @@ creation is not allowed on this service account.
 
 ### REST
 
-```
+```json
 {
   "error": {
     "code": 400,
@@ -136,7 +136,7 @@ In the Google Cloud console, a dialog appears with the heading **Service account
 
 ### gcloud
 
-```
+```yaml
 ERROR: (gcloud.iam.service-accounts.create) FAILED_PRECONDITION: Service account
 creation is not allowed on this project.
 - '@type': type.googleapis.com/google.rpc.PreconditionFailure
@@ -148,7 +148,7 @@ creation is not allowed on this project.
 
 ### REST
 
-```
+```json
 {
   "error": {
     "code": 400,
@@ -252,7 +252,7 @@ In the Google Cloud console, a dialog appears with the heading **IAM policy upda
 
 ### gcloud
 
-```
+```yaml
 ERROR: (gcloud.projects.set-iam-policy) FAILED_PRECONDITION: Operation denied by
 org policy on resource 'RESOURCE_ID':
 ["constraints/iam.managed.preventPrivilegedBasicRolesForDefaultServiceAccounts":
@@ -270,7 +270,7 @@ https://cloud.google.com/iam/help/service-accounts/troubleshoot-roles-default."]
 
 ### REST
 
-```
+```json
 {
   "error": {
     "code": 400,

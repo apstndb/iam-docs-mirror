@@ -22,13 +22,13 @@ EXAMPLES
 
 The following command creates a workforce pool with ID `my-workforce-pool` in the organization `12345` :
 
-```
+```bash
 gcloud iam workforce-pools create my-workforce-pool --organization=12345
 ```
 
 The following command creates a workforce pool with ID `my-workforce-pool` with explicit values for all required and optional parameters:
 
-```
+```bash
 gcloud iam workforce-pools create my-workforce-pool --organization=12345 --location=global --display-name="My Workforce Pool" --description="My workforce pool
 description." --session-duration="7200s" --disabled
 ```
@@ -94,10 +94,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools create
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools create
 ```

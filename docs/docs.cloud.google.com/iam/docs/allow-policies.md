@@ -72,7 +72,7 @@ To help prevent this issue, Identity and Access Management (IAM) supports concur
 
 The `etag` field contains a value such as `BwUjMhCsNvY=` . When you update the allow policy, be sure to include the `etag` field in the updated allow policy. If the allow policy has been modified since you retrieved it, the `etag` value will not match, and the update will fail. For the REST API, you receive the HTTP status code `409 Conflict` , and the response body is similar to the following:
 
-```
+```json
 {
   "error": {
     "code": 409,
@@ -88,7 +88,7 @@ If you receive this error, retry the entire series of operations: read the allow
 
 Consider the following allow policy that binds a principal to a role:
 
-```
+```json
 {
   "bindings": [
     {
@@ -111,7 +111,7 @@ In the preceding example, Jie is granted the [Owner basic role](https://docs.clo
 
 Consider the following allow policy that contains more than one role binding. Each role binding grants a different role:
 
-```
+```json
 {
   "bindings": [
     {
@@ -139,7 +139,7 @@ In the preceding example, Jie is granted the [Organization Admin](https://docs.c
 
 Consider the following allow policy, which binds principals to a predefined role and uses a condition expression to constrain the role binding:
 
-```
+```json
 {
   "bindings": [
     {
@@ -169,7 +169,7 @@ For details about the features that each allow policy version supports, see [Pol
 
 Consider the following allow policy, which contains both conditional and unconditional role bindings for the same role:
 
-```
+```json
 {
   "bindings": [
     {
@@ -207,7 +207,7 @@ In contrast, the `prod-dev` group is included only in the conditional role bindi
 
 Consider the following allow policy. This allow policy binds a role to a service account, `serviceAccount:my-service-account@my-project.iam.gserviceaccount.com` , which was deleted. As a result, the service account's identifier now has a `deleted:` prefix:
 
-```
+```json
 {
   "bindings": [
     {
@@ -257,7 +257,7 @@ To understand allow policy inheritance, consider a scenario where you grant a us
 
 To grant Raha a role at the **organization level** , you [set the following allow policy](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#setting-policy) on your organization:
 
-```
+```json
 {
   "bindings": [
     {
@@ -276,7 +276,7 @@ This allow policy grants Raha the Storage Object Viewer role ( `roles/storage.ob
 
 To grant Raha a role at the **project level** , you [set the following allow policy](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#setting-policy) on the project `myproject-123` :
 
-```
+```json
 {
   "bindings": [
     {
@@ -312,7 +312,7 @@ If you are integrating with IAM for the first time, we recommend using the most 
 
 Every existing allow policy specifies a `version` field as part of the allow policy's metadata. Consider the highlighted portion of the following sample:
 
-```
+```json
 {
   "bindings": [
     {
@@ -361,13 +361,13 @@ When you get an allow policy, IAM checks the allow policy version in the request
 
 Suppose you call the following REST API method to get the allow policy for a project:
 
-```
+```bash
 POST https://cloudresourcemanager.googleapis.com/v1/projects/project-id:getIamPolicy
 ```
 
 The request body contains the following text:
 
-```
+```json
 {
   "options": {
     "requestedPolicyVersion": 3
@@ -377,7 +377,7 @@ The request body contains the following text:
 
 The response contains the project's allow policy. If the allow policy contains at least one conditional role binding, its `version` field is set to `3` :
 
-```
+```json
 {
   "bindings": [
     {
@@ -399,7 +399,7 @@ The response contains the project's allow policy. If the allow policy contains a
 
 If the allow policy does not contain conditional role bindings, its `version` field is set to `1` , even though the request specified version `3` :
 
-```
+```json
 {
   "bindings": [
     {
@@ -418,7 +418,7 @@ If the allow policy does not contain conditional role bindings, its `version` fi
 
 Suppose you call the following REST API method to get the allow policy for a project:
 
-```
+```bash
 POST https://cloudresourcemanager.googleapis.com/v1/projects/project-id:getIamPolicy
 ```
 
@@ -426,7 +426,7 @@ The request body is empty; it does not specify a version number. As a result, IA
 
 The allow policy contains a conditional role binding. Because the allow policy version is `1` , the condition does not appear in the response. To indicate that the role binding uses a condition, IAM appends the string `_withcond_` to the role name, followed by a hash value:
 
-```
+```json
 {
   "bindings": [
     {
@@ -455,7 +455,7 @@ If the request does not specify an allow policy version, IAM accepts only the fi
 
 Suppose you use the REST API to get an allow policy, and you specify version `3` in the request. The response contains the following allow policy, which uses version `3` :
 
-```
+```json
 {
   "bindings": [
     {
@@ -477,7 +477,7 @@ Suppose you use the REST API to get an allow policy, and you specify version `3`
 
 You decide that Raha should have the Storage Admin role ( `roles/storage.admin` ) throughout the week, not just on weekdays. You remove the condition from the role binding and send a REST API request to set the allow policy; once again, you specify version `3` in the request:
 
-```
+```json
 {
   "bindings": [
     {
@@ -494,7 +494,7 @@ You decide that Raha should have the Storage Admin role ( `roles/storage.admin` 
 
 The response contains the updated allow policy:
 
-```
+```json
 {
   "bindings": [
     {
@@ -517,7 +517,7 @@ If a role binding in an allow policy includes a deleted principal, and you add a
 
 For example, consider this allow policy that includes a role binding for a deleted service account, `my-service-account@project-id.iam.gserviceaccount.com` . As a result, the identifier for each the service account has a `deleted:` prefix:
 
-```
+```json
 {
   "bindings": [
     {
@@ -534,7 +534,7 @@ For example, consider this allow policy that includes a role binding for a delet
 
 Suppose you create a new service account that is also named `my-service-account@project-id.iam.gserviceaccount.com` , and you want to grant it the Project Creator role ( `roles/resourcemanager.projectCreator` ). To grant the role to the new service account, update the allow policy as shown in this example:
 
-```
+```json
 {
   "bindings": [
     {
@@ -557,7 +557,7 @@ Suppose you create a new service account that is also named `my-service-account@
 
 To make it easier to audit your IAM allow policies, you can also remove the deleted user from the role binding to the Owner role:
 
-```
+```json
 {
   "bindings": [
     {

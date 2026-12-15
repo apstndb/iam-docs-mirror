@@ -22,7 +22,7 @@ EXAMPLES
 
 To get the details of a single policy `my-policy` in organization `123` , run:
 
-```
+```bash
 gcloud iam access-policies describe my-policy --organization=123 --location=global
 ```
 
@@ -87,6 +87,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam access-policies describe
 ```

@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command deletes the workload identity pool provider with the ID `my-workload-identity-pool-provider` :
 
-```
+```bash
 gcloud iam workload-identity-pools providers delete my-workload-identity-pool-provider --workload-identity-pool="my-workload-identity-pool" --location="global"
 ```
 
@@ -75,10 +75,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools providers delete
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools providers delete
 ```

@@ -22,7 +22,7 @@ EXAMPLES
 
 To create a disabled OAuth client credential with ID `my-oauth-client-credential` in the default project, run:
 
-```
+```bash
 gcloud iam oauth-clients credentials create my-oauth-client-credential --location="global" --oauth-client="my-oauth-client" --display-name="My OAuth client credential" --disabled
 ```
 
@@ -83,6 +83,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam oauth-clients credentials create
 ```

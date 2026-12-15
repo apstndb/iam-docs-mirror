@@ -26,7 +26,7 @@ EXAMPLES
 
 The following command will read an IAM policy from 'policy.json' and set it for a service account with 'my-iam-account@my-project.iam.gserviceaccount.com' as the identifier:
 
-```
+```bash
 gcloud iam service-accounts set-iam-policy my-iam-account@my-project.iam.gserviceaccount.com policy.json
 ```
 
@@ -50,10 +50,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts set-iam-policy
 ```
 
-```
+```bash
 gcloud beta iam service-accounts set-iam-policy
 ```

@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists all OAuth clients in the default project, including the soft-deleted ones:
 
-```
+```bash
 gcloud iam oauth-clients list --location="global" --show-deleted
 ```
 
@@ -78,6 +78,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud alpha iam oauth-clients list
 ```

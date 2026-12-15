@@ -22,7 +22,7 @@ EXAMPLES
 
 To describe the long-running workforce pool provider operation with the ID `my-operation` , run:
 
-```
+```bash
 gcloud iam workforce-pools providers operations describe my-operation --workforce-pool="my-workforce-pool" --provider="my-provider" --location="global"
 ```
 
@@ -75,10 +75,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers operations describe
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers operations describe
 ```

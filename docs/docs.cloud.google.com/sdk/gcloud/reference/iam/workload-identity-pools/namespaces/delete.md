@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command deletes a workload identity pool namespace in the default project with the ID `my-namespace` .
 
-```
+```bash
 gcloud iam workload-identity-pools namespaces delete my-namespace --location="global" --workload-identity-pool="my-workload-identity-pool"
 ```
 

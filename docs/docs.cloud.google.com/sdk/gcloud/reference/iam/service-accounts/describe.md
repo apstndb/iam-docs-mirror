@@ -27,7 +27,7 @@ EXAMPLES
 
 To print metadata for a service account from your project, run:
 
-```
+```bash
 gcloud iam service-accounts describe my-iam-account@my-project.iam.gserviceaccount.com
 ```
 
@@ -46,10 +46,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts describe
 ```
 
-```
+```bash
 gcloud beta iam service-accounts describe
 ```

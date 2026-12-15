@@ -39,7 +39,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud alpha pam grants withdraw \
      GRANT_ID \
     --entitlement=ENTITLEMENT_ID \
@@ -49,7 +49,7 @@ gcloud alpha pam grants withdraw \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud alpha pam grants withdraw `
      GRANT_ID `
     --entitlement=ENTITLEMENT_ID `
@@ -59,7 +59,7 @@ gcloud alpha pam grants withdraw `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud alpha pam grants withdraw ^
      GRANT_ID ^
     --entitlement=ENTITLEMENT_ID ^

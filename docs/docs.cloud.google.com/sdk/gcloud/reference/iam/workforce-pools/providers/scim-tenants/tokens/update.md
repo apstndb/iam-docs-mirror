@@ -22,7 +22,7 @@ EXAMPLES
 
 To update the display name of a SCIM token with ID `my-token` under tenant `my-tenant` provider `my-provider` in pool `my-pool` located in `global` :
 
-```
+```bash
 gcloud iam workforce-pools providers scim-tenants tokens update my-token --location=global --workforce-pool=my-pool --provider=my-provider --scim-tenant=my-tenant --display-name="New display name"
 ```
 
@@ -86,10 +86,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers scim-tenants tokens update
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers scim-tenants tokens update
 ```

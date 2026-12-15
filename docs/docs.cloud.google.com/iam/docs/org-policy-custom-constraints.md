@@ -96,7 +96,7 @@ IAM supports the `AllowPolicy` resource. This resource has the attribute `resour
 
 The `resource.bindings` attribute has the following structure, where `BINDINGS` is an array of role bindings that were modified during a change to an allow policy:
 
-```
+```json
 {
   "bindings": {
     BINDINGS
@@ -106,7 +106,7 @@ The `resource.bindings` attribute has the following structure, where `BINDINGS` 
 
 Each binding in `resource.bindings` has the following structure, where `ROLE` is the name of the role in the role binding and `MEMBERS` is a list of identifiers for all principals that were added to or removed from the role binding:
 
-```
+```json
 {
   "role": "ROLE"
   "members": {
@@ -392,7 +392,7 @@ For example, imagine that you want to prevent roles from being granted to member
 
 To accomplish this goal, you write the following condition:
 
-Not recommended — misconfigured condition
+👎 Not recommended — misconfigured condition
 
 ```
 "resource.bindings.all(
@@ -407,7 +407,7 @@ This condition appears to prevent roles from being granted to members outside of
 
 For example, the condition evaluates to `true` for the following set of bindings, even though one of the members isn't in the `example.com` organization:
 
-```
+```json
 "bindings": [
     {
       "members": [
@@ -421,7 +421,7 @@ For example, the condition evaluates to `true` for the following set of bindings
 
 Instead, you should write a condition like the following:
 
-Recommended — correctly configured condition
+👍 Recommended — correctly configured condition
 
 ```
 "resource.bindings.all(
@@ -608,7 +608,7 @@ When you have entered a value into each field, the equivalent YAML configuration
 
 1.  To create a custom constraint, create a YAML file using the following format:
 
-```
+```yaml
 name: organizations/ORGANIZATION_ID/customConstraints/CONSTRAINT_NAME
 resourceTypes: RESOURCE_NAME
 methodTypes:
@@ -644,7 +644,7 @@ The deny action means that if the condition evaluates to true, the operation to 
 
 1.  After you have created the YAML file for a new custom constraint, you must set it up to make it available for organization policies in your organization. To set up a custom constraint, use the [`gcloud org-policies set-custom-constraint`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/set-custom-constraint) command:
 
-```
+```bash
 gcloud org-policies set-custom-constraint CONSTRAINT_PATH
 ```
 
@@ -654,7 +654,7 @@ After this operation is complete, your custom constraints are available as organ
 
 1.  To verify that the custom constraint exists, use the [`gcloud org-policies list-custom-constraints`](https://docs.cloud.google.com/sdk/gcloud/reference/org-policies/list-custom-constraints) command:
 
-```
+```bash
 gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
 ```
 
@@ -683,7 +683,7 @@ You can enforce a constraint by creating an organization policy that references 
 
 1.  To create an organization policy with boolean rules, create a policy YAML file that references the constraint:
 
-```
+```yaml
 name: projects/PROJECT_ID/policies/CONSTRAINT_NAME
 spec:
   rules:
@@ -701,7 +701,7 @@ Replace the following:
 
 1.  To enforce the organization policy in [dry-run mode](https://docs.cloud.google.com/organization-policy/test-policies) , run the following command with the `dryRunSpec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=dryRunSpec
 ```
 
@@ -709,7 +709,7 @@ Replace `POLICY_PATH` with the full path to your organization policy YAML file. 
 
 1.  After you verify that the organization policy in dry-run mode works as intended, set the live policy with the `org-policies set-policy` command and the `spec` flag:
 
-```
+```bash
 gcloud org-policies set-policy POLICY_PATH --update-mask=spec
 ```
 
@@ -723,7 +723,7 @@ Optionally, you can test the organization policy by setting the policy and then 
 
 1.  Save the following file as `constraint-deny-project-iam-admin` .
 
-    ```
+    ```yaml
     name: organizations/ORG_ID/customConstraints/custom.denyProjectIAMAdmin
     resourceTypes: iam.googleapis.com/AllowPolicy
     methodTypes:
@@ -748,13 +748,13 @@ Optionally, you can test the organization policy by setting the policy and then 
 
 2.  Apply the constraint:
 
-    ```
+    ```bash
     gcloud org-policies set-custom-constraint ~/constraint-deny-project-iam-admin.yaml
     ```
 
 3.  Verify that the constraint exists:
 
-    ```
+    ```bash
     gcloud org-policies list-custom-constraints --organization=ORGANIZATION_ID
     ```
 
@@ -762,7 +762,7 @@ Optionally, you can test the organization policy by setting the policy and then 
 
 1.  Save the following file as `policy-deny-project-iam-admin.yaml` :
 
-    ```
+    ```yaml
     name: projects/PROJECT_ID/policies/custom.denyProjectIamAdmin
     spec:
       rules:
@@ -773,13 +773,13 @@ Optionally, you can test the organization policy by setting the policy and then 
 
 2.  Apply the policy:
 
-    ```
+    ```bash
     gcloud org-policies set-policy ~/policy-deny-project-iam-admin.yaml
     ```
 
 3.  Verify that the policy exists:
 
-    ```
+    ```bash
     gcloud org-policies list --project=PROJECT_ID
     ```
 
@@ -792,7 +792,7 @@ Try to grant the Project IAM Admin role ( `roles/resourcemanager.projectIamAdmin
 - `PROJECT_ID` : The ID of the Google Cloud project where you enforced the constraint
 - `EMAIL_ADDRESS` : The email address of the principal that you specified when you created the organization policy constraint.
 
-```
+```bash
 gcloud projects add-iam-policy-binding PROJECT_ID \
     --member=user:EMAIL_ADDRESS --role=roles/resourcemanager.projectIamAdmin
 ```
@@ -823,7 +823,7 @@ The following examples use the CEL macros `all` and `exists` . For more informat
 <tbody>
 <tr class="odd">
 <td>Block the ability to grant a specific role.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.denyRole
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.denyRole
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - CREATE
@@ -838,7 +838,7 @@ displayName: Do not allow the ROLE role to be granted</code></pre></td>
 </tr>
 <tr class="even">
 <td>Only allow specific roles to be granted.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.specificRolesOnly
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.specificRolesOnly
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - CREATE
@@ -853,7 +853,7 @@ displayName: Only allow the ROLE_1 role and ROLE_2 role to be granted</code></pr
 </tr>
 <tr class="odd">
 <td>Prevent any roles that start with <code>roles/storage.</code> from being granted.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.dontgrantStorageRoles
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.dontgrantStorageRoles
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - CREATE
@@ -868,7 +868,7 @@ displayName: Prevent roles that start with &quot;roles/storage.&quot; from being
 </tr>
 <tr class="even">
 <td>Prevent any roles with <code>admin</code> in the name from being revoked.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.dontRevokeAdminRoles
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.dontRevokeAdminRoles
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - REMOVE_GRANT
@@ -882,7 +882,7 @@ displayName: Prevent roles with &quot;admin&quot; in their names from being revo
 </tr>
 <tr class="odd">
 <td>Only allow specific principals to be granted roles.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.allowSpecificPrincipals
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.allowSpecificPrincipals
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - CREATE
@@ -899,7 +899,7 @@ displayName: Only allow roles to be granted to USER and SERVICE_ACCOUNT</code></
 </tr>
 <tr class="even">
 <td>Prevent any roles from being revoked from specific principals.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.denyRemovalOfSpecificPrincipals
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.denyRemovalOfSpecificPrincipals
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - REMOVE_GRANT
@@ -915,7 +915,7 @@ displayName: Do not allow roles to be revoked from USER_1 or USER_2</code></pre>
 </tr>
 <tr class="odd">
 <td>Prevent principals with email addresses ending in <code>@gmail.com</code> from being granted roles.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.dontGrantToGmail
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.dontGrantToGmail
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - CREATE
@@ -932,7 +932,7 @@ displayName: Do not allow members whose email addresses end with &quot;@gmail.co
 </tr>
 <tr class="even">
 <td>Only allow specific roles to be granted, and only to specific principals.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.allowSpecificRolesAndPrincipals
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.allowSpecificRolesAndPrincipals
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - CREATE
@@ -950,7 +950,7 @@ displayName: Only allow ROLE_1 and ROLE_2 to be granted to SERVICE_ACCOUNT and G
 </tr>
 <tr class="odd">
 <td>Prevent Cloud Storage roles from being granted to <code>allUsers</code> and <code>allAuthenticatedUsers</code> .</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.denyStorageRolesForPrincipalAllUsers
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.denyStorageRolesForPrincipalAllUsers
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - CREATE
@@ -968,7 +968,7 @@ displayName: Do not allow storage roles to be granted to allUsers or allAuthenti
 </tr>
 <tr class="even">
 <td>Prevent any identities outside of your organization from being granted roles.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.allowInternaldentitiesOnly
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.allowInternaldentitiesOnly
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - CREATE
@@ -985,7 +985,7 @@ displayName: Only allow organization members to be granted roles</code></pre></t
 </tr>
 <tr class="odd">
 <td>Only allow service accounts to be granted roles.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.allowServiceAccountsOnly
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.allowServiceAccountsOnly
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
   - CREATE
@@ -1002,7 +1002,7 @@ displayName: Only allow service accounts to be granted roles</code></pre></td>
 </tr>
 <tr class="even">
 <td>Prevent removal of Google-managed service agents from role bindings.</td>
-<td><pre data-fenced=""><code>name: organizations/ORG_ID/customConstraints/custom.denyRemovalOfGoogleManagedServiceAgents
+<td><pre class="yaml"><code>name: organizations/ORG_ID/customConstraints/custom.denyRemovalOfGoogleManagedServiceAgents
 resource_types: iam.googleapis.com/AllowPolicy
 method_types:
   - REMOVE_GRANT
@@ -1024,7 +1024,7 @@ description: Restricts the removal of Google-managed service agents from role bi
 
 You can make a custom organization policy conditional using [tags](https://docs.cloud.google.com/resource-manager/docs/organization-policy/tags-organization-policy#setting_an_organization_policy_with_tags) . For example, imagine that you wrote the following custom constraint to prevent any roles that start with `roles/storage.` from being granted:
 
-```
+```yaml
 name: organizations/ORG_ID/customConstraints/custom.dontgrantStorageRoles
 resourceTypes: iam.googleapis.com/AllowPolicy
 methodTypes:
@@ -1041,7 +1041,7 @@ displayName: Prevent roles that start with "roles/storage." from being granted
 
 To enforce the constraint conditionally, you could create an organization policy like the following:
 
-```
+```yaml
 name: organizations/ORG_ID/policies/custom.dontgrantStorageRoles
 spec:
   rules:

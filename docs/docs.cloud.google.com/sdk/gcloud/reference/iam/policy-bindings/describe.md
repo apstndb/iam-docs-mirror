@@ -22,7 +22,7 @@ EXAMPLES
 
 To get the details of a single policy binding `my-binding` in organization `123` run:
 
-```
+```bash
 gcloud iam policy-bindings describe my-binding --organization=123 --location=global
 ```
 
@@ -92,6 +92,6 @@ NOTES
 
 This variant is also available:
 
-```
+```bash
 gcloud beta iam policy-bindings describe
 ```

@@ -133,21 +133,21 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam principal-access-boundary-policies list --organization=ORG_ID \
     --location=global  --format=FORMAT
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam principal-access-boundary-policies list --organization=ORG_ID `
     --location=global  --format=FORMAT
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam principal-access-boundary-policies list --organization=ORG_ID ^
     --location=global  --format=FORMAT
 ```
@@ -324,7 +324,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam principal-access-boundary-policies describe PAB_POLICY_ID \
     --organization=ORG_ID --location=global \
     --format=FORMAT
@@ -332,7 +332,7 @@ gcloud iam principal-access-boundary-policies describe PAB_POLICY_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam principal-access-boundary-policies describe PAB_POLICY_ID `
     --organization=ORG_ID --location=global `
     --format=FORMAT
@@ -340,7 +340,7 @@ gcloud iam principal-access-boundary-policies describe PAB_POLICY_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam principal-access-boundary-policies describe PAB_POLICY_ID ^
     --organization=ORG_ID --location=global ^
     --format=FORMAT
@@ -481,7 +481,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam principal-access-boundary-policies search-policy-bindings PAB_POLICY_ID \
     --organization=ORG_ID --location=global \
     --format=FORMAT
@@ -489,7 +489,7 @@ gcloud iam principal-access-boundary-policies search-policy-bindings PAB_POLICY_
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam principal-access-boundary-policies search-policy-bindings PAB_POLICY_ID `
     --organization=ORG_ID --location=global `
     --format=FORMAT
@@ -497,7 +497,7 @@ gcloud iam principal-access-boundary-policies search-policy-bindings PAB_POLICY_
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam principal-access-boundary-policies search-policy-bindings PAB_POLICY_ID ^
     --organization=ORG_ID --location=global ^
     --format=FORMAT
@@ -650,7 +650,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policy-bindings search-target-policy-bindings \
     --RESOURCE_TYPE=RESOURCE_ID \
     --target=PRINCIPAL_SET \
@@ -659,7 +659,7 @@ gcloud iam policy-bindings search-target-policy-bindings \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policy-bindings search-target-policy-bindings `
     --RESOURCE_TYPE=RESOURCE_ID `
     --target=PRINCIPAL_SET `
@@ -668,7 +668,7 @@ gcloud iam policy-bindings search-target-policy-bindings `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policy-bindings search-target-policy-bindings ^
     --RESOURCE_TYPE=RESOURCE_ID ^
     --target=PRINCIPAL_SET ^
@@ -825,7 +825,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policy-bindings list --RESOURCE_TYPE=RESOURCE_ID \
     --location=global \
     --filter=policyKind:PRINCIPAL_ACCESS_BOUNDARY \
@@ -834,7 +834,7 @@ gcloud iam policy-bindings list --RESOURCE_TYPE=RESOURCE_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policy-bindings list --RESOURCE_TYPE=RESOURCE_ID `
     --location=global `
     --filter=policyKind:PRINCIPAL_ACCESS_BOUNDARY `
@@ -843,7 +843,7 @@ gcloud iam policy-bindings list --RESOURCE_TYPE=RESOURCE_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policy-bindings list --RESOURCE_TYPE=RESOURCE_ID ^
     --location=global ^
     --filter=policyKind:PRINCIPAL_ACCESS_BOUNDARY ^
@@ -998,7 +998,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam policy-bindings describe BINDING_ID \
     --RESOURCE_TYPE=RESOURCE_ID --location=global \
     --format=FORMAT
@@ -1006,7 +1006,7 @@ gcloud iam policy-bindings describe BINDING_ID \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam policy-bindings describe BINDING_ID `
     --RESOURCE_TYPE=RESOURCE_ID --location=global `
     --format=FORMAT
@@ -1014,7 +1014,7 @@ gcloud iam policy-bindings describe BINDING_ID `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam policy-bindings describe BINDING_ID ^
     --RESOURCE_TYPE=RESOURCE_ID --location=global ^
     --format=FORMAT

@@ -22,13 +22,13 @@ EXAMPLES
 
 To create a copy of an existing role `spanner.databaseAdmin` into an organization with `1234567` , run:
 
-```
+```bash
 gcloud iam roles copy --source="roles/spanner.databaseAdmin" --destination=CustomViewer --dest-organization=1234567
 ```
 
 To create a copy of an existing role `spanner.databaseAdmin` into a project with `PROJECT_ID` , run:
 
-```
+```bash
 gcloud iam roles copy --source="roles/spanner.databaseAdmin" --destination=CustomSpannerDbAdmin --dest-project=PROJECT_ID
 ```
 
@@ -64,10 +64,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam roles copy
 ```
 
-```
+```bash
 gcloud beta iam roles copy
 ```

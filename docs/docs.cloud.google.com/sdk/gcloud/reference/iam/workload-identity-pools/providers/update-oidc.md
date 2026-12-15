@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command updates the OIDC workload identity pool provider with the ID `my-workload-identity-pool-provider` . Explicit values for all required and optional parameters are provided:
 
-```
+```bash
 gcloud iam workload-identity-pools providers update-oidc my-workload-identity-pool-provider --location="global" --workload-identity-pool="my-workload-identity-pool" --display-name="My workload pool provider" --description="My workload pool provider description" --disabled --attribute-mapping="google.subject=assertion.sub" --attribute-condition="true" --issuer-uri="https://test-idp.com" --discovery-uri=https://test-idp.com/.well-known/custom-openid-configuration --allowed-audiences="https://test-audience-1.com","https://test-audience-2.com" --jwk-json-path="path/to/jwk.json" --actor-providers=projects/123/locations/global/workloadIdentityPools/my-workload-identity-pool/providers/actor-provider-1,projects/123/locations/global/workloadIdentityPools/my-workload-identity-pool/providers/actor-provider-2
 ```
 
@@ -68,7 +68,7 @@ List of the resource names of workload identity pool providers in the same pool 
 
 For example:
 
-```
+```bash
 projects/<project-number>/locations/global/workloadIdentityPools/<pool-id>/providers/<actor-provider-id-1>,projects/<project-number>/locations/global/workloadIdentityPools/<pool-id>/providers/<actor-provider-id-2>
 ```
 
@@ -77,7 +77,7 @@ Acceptable values for the `aud` field (audience) in the OIDC token. Token exchan
 
 If this list is empty, the OIDC token audience must be equal to the full canonical resource name of the workload identity pool provider, with or without the HTTPS prefix. For example:
 
-```
+```bash
 //iam.googleapis.com/projects/<project-number>/locations/<location>/workloadIdentityPools/<pool-id>/providers/<provider-id>
 https://iam.googleapis.com/projects/<project-number>/locations/<location>/workloadIdentityPools/<pool-id>/providers/<provider-id>
 ```
@@ -97,7 +97,7 @@ The maximum length of the attribute condition expression is 4096 characters. If 
 
 The following example shows how to only allow credentials with a mapped `google.groups` value of `admins` :
 
-```
+```bash
 "'admins' in google.groups"
 ```
 
@@ -132,7 +132,7 @@ For AWS providers, the following rules apply:
 
 - If no attribute mapping is defined, the following default mapping applies:
 
-```
+```json
 {
   "google.subject":"assertion.arn",
   "attribute.aws_role":
@@ -150,7 +150,7 @@ For OIDC providers, the following rules apply:
 
 - Custom attribute mappings must be defined, and must include a mapping to the `google.subject` attribute. For example, the following maps the `sub` claim of the incoming credential to the `subject` attribute on a Google token.
 
-```
+```json
 {"google.subject": "assertion.sub"}
 ```
 
@@ -181,7 +181,7 @@ The OIDC issuer URL.
 `--jwk-json-path` = `PATH_TO_FILE`  
 Optional file containing jwk public keys. The file format must follow [jwk specifications](https://www.rfc-editor.org/rfc/rfc7517#section-4) . Example file format:
 
-```
+```json
 {
   "keys": [
      {
@@ -215,10 +215,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workload-identity-pools providers update-oidc
 ```
 
-```
+```bash
 gcloud beta iam workload-identity-pools providers update-oidc
 ```

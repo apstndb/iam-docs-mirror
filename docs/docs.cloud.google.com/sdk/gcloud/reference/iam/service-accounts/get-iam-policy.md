@@ -26,7 +26,7 @@ EXAMPLES
 
 To print the IAM policy for a given service account, run:
 
-```
+```bash
 gcloud iam service-accounts get-iam-policy my-iam-account@my-project.iam.gserviceaccount.com
 ```
 
@@ -59,10 +59,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts get-iam-policy
 ```
 
-```
+```bash
 gcloud beta iam service-accounts get-iam-policy
 ```

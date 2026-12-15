@@ -88,7 +88,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud logging read \
     'logName:RESOURCE_TYPE/RESOURCE_ID/logs/cloudaudit.googleapis.com%2Factivity
     AND protoPayload.methodName=SetIamPolicy' \
@@ -98,7 +98,7 @@ gcloud logging read \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud logging read `
     'logName:RESOURCE_TYPE/RESOURCE_ID/logs/cloudaudit.googleapis.com%2Factivity
     AND protoPayload.methodName=SetIamPolicy' `
@@ -110,7 +110,7 @@ gcloud logging read `
 
 > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-```
+```bash
 gcloud logging read ^
     'logName:RESOURCE_TYPE/RESOURCE_ID/logs/cloudaudit.googleapis.com%2Factivity
     AND protoPayload.methodName=SetIamPolicy' ^
@@ -140,7 +140,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud logging read organizations/ORGANIZATION_ID/logs/cloudaudit.googleapis.com
 insertId="INSERT_ID"'
 --organization=ORGANIZATION_ID
@@ -150,7 +150,7 @@ insertId="INSERT_ID"'
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud logging read organizations/ORGANIZATION_ID/logs/cloudaudit.googleapis.com
 insertId="INSERT_ID"'
 --organization=ORGANIZATION_ID
@@ -162,7 +162,7 @@ insertId="INSERT_ID"'
 
 > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-```
+```bash
 gcloud logging read organizations/ORGANIZATION_ID/logs/cloudaudit.googleapis.com
 insertId="INSERT_ID"'
 --organization=ORGANIZATION_ID
@@ -185,7 +185,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud logging read \
 'protoPayload.methodName="SetIamPolicy" AND insertId="INSERT_ID"' \
 --freshness=TIME_PERIOD \
@@ -194,7 +194,7 @@ gcloud logging read \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud logging read `
 'protoPayload.methodName="SetIamPolicy" AND insertId="INSERT_ID"' `
 --freshness=TIME_PERIOD `
@@ -205,7 +205,7 @@ gcloud logging read `
 
 > **Note:** If this command uses `'` for quoting content, replace these single quotes with double quotes. If quoting is nested, use `\"` to escape the inner quotes.
 
-```
+```bash
 gcloud logging read ^
 'protoPayload.methodName="SetIamPolicy" AND insertId="INSERT_ID"' ^
 --freshness=TIME_PERIOD ^
@@ -218,7 +218,7 @@ Modify the output file in the following ways and override the current allow poli
 
 1.  Programmatically or using a text editor, modify the output file by deleting the following lines:
 
-    ```
+    ```yaml
      ---
      protoPayload:
         request:
@@ -247,25 +247,25 @@ Modify the output file in the following ways and override the current allow poli
 
     #### Linux, macOS, or Cloud Shell
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE get-iam-policy RESOURCE_ID --format=FORMAT > PATH
     ```
 
     #### Windows (PowerShell)
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE get-iam-policy RESOURCE_ID --format=FORMAT > PATH
     ```
 
     #### Windows (cmd.exe)
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE get-iam-policy RESOURCE_ID --format=FORMAT > PATH
     ```
 
     For example, the following command gets the allow policy for the project `my-project` and saves it to your home directory in JSON format:
 
-    ```
+    ```bash
     gcloud projects get-iam-policy my-project --format json > ~/policy.json
     ```
 
@@ -476,19 +476,19 @@ Modify the output file in the following ways and override the current allow poli
 
     #### Linux, macOS, or Cloud Shell
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE set-iam-policy RESOURCE_ID PATH
     ```
 
     #### Windows (PowerShell)
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE set-iam-policy RESOURCE_ID PATH
     ```
 
     #### Windows (cmd.exe)
 
-    ```
+    ```bash
     gcloud RESOURCE_TYPE set-iam-policy RESOURCE_ID PATH
     ```
 
@@ -496,7 +496,7 @@ Modify the output file in the following ways and override the current allow poli
 
     For example, the following command sets the allow policy stored in `policy.json` as the allow policy for the project `my-project` :
 
-    ```
+    ```bash
     gcloud projects set-iam-policy my-project ~/policy.json
     ```
 
@@ -748,7 +748,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud asset get-history \
     --RESOURCE_TYPE=RESOURCE_ID \
     --asset-names=ASSET_NAME_1,ASSET_NAME_2,... \
@@ -759,7 +759,7 @@ gcloud asset get-history \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud asset get-history `
     --RESOURCE_TYPE=RESOURCE_ID `
     --asset-names=ASSET_NAME_1,ASSET_NAME_2,... `
@@ -770,7 +770,7 @@ gcloud asset get-history `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud asset get-history ^
     --RESOURCE_TYPE=RESOURCE_ID ^
     --asset-names=ASSET_NAME_1,ASSET_NAME_2,... ^
@@ -789,7 +789,7 @@ After you've reviewed the allow policy history and identified the allow policy y
 
 2.  Paste the allow policy you copied into a new file and use curly braces ( `{}` ) to enclose the policy. For example, the allow policy might look like the following:
 
-    ```
+    ```json
      {
       "bindings": [
         {
@@ -839,19 +839,19 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud RESOURCE_TYPE set-iam-policy RESOURCE_ID PATH
 ```
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud RESOURCE_TYPE set-iam-policy RESOURCE_ID PATH
 ```
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud RESOURCE_TYPE set-iam-policy RESOURCE_ID PATH
 ```
 
@@ -859,7 +859,7 @@ The response contains the updated allow policy.
 
 For example, the following command sets the allow policy stored in `policy.json` as the allow policy for the project `my-project` :
 
-```
+```bash
 gcloud projects set-iam-policy my-project ~/policy.json
 ```
 

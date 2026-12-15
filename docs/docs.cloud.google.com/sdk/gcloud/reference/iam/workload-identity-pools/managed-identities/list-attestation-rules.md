@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists the attestation rules on a workload identity pool managed identity `my-managed-identity` with a container id filter.
 
-```
+```bash
 gcloud iam workload-identity-pools managed-identities list-attestation-rules my-managed-identity --namespace="my-namespace" --workload-identity-pool="my-workload-identity-pool" --location="global" --container-id-filter="projects/123,projects/456"
 ```
 

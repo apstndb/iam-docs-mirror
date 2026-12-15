@@ -6,7 +6,7 @@ description: How delete and undelete a service account.
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to delete and undelete service accounts using the Identity and Access Management (IAM) API, the Google Cloud console, and the `gcloud` command- line tool.
+You can delete Identity and Access Management (IAM) service accounts that are no longer needed, or undelete an account within 30 days to restore its identity and access. You can delete service accounts by using the Google Cloud console, the gcloud CLI, or the Identity and Access Management API. To restore service accounts, you must use the gcloud CLI or the Identity and Access Management API.
 
 ## Before you begin
 
@@ -40,7 +40,7 @@ This page explains how to delete and undelete service accounts using the Identit
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -60,7 +60,7 @@ This page explains how to delete and undelete service accounts using the Identit
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -80,7 +80,7 @@ This page explains how to delete and undelete service accounts using the Identit
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -100,7 +100,7 @@ This page explains how to delete and undelete service accounts using the Identit
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -120,7 +120,7 @@ This page explains how to delete and undelete service accounts using the Identit
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -419,7 +419,7 @@ When you undelete a service account, you must provide its numeric ID. The numeri
 
 If you know that a binding in an allow policy includes the deleted service account, you can [get the allow policy](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access#getting-policy) , then find the numeric ID in the allow policy. The numeric ID is appended to the name of the deleted service account. For example, in this allow policy, the numeric ID for the deleted service account is `123456789012345678901` :
 
-```
+```json
 {
   "version": 1,
   "etag": "BwUjMhCsNvY=",
@@ -486,13 +486,13 @@ After you find the numeric ID for the deleted service account, you can try to un
 
     Command:
 
-    ```
+    ```bash
     gcloud beta iam service-accounts undelete ACCOUNT_ID
     ```
 
     Output:
 
-    ```
+    ```yaml
     restoredAccount:
         email: SA_NAME@PROJECT_ID.iam.gserviceaccount.com
         etag: BwWWE7zpApg=

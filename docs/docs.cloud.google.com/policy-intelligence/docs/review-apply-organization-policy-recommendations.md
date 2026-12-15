@@ -107,7 +107,7 @@ You can review and apply organization policy recommendations with the Google Clo
 
 To list your recommendations, run the [`gcloud recommender recommendations list`](https://docs.cloud.google.com/sdk/gcloud/reference/recommender/recommendations/list) command:
 
-```
+```bash
 gcloud recommender recommendations list \
     --location=global \
     --recommender=google.orgpolicy.policy.Recommender \
@@ -131,7 +131,7 @@ Replace the following values:
 
 The response is similar to the following example. In this example, two resources are analyzed for external service account keys, and no violations are detected. As a result, the recommendation suggests setting the `iam.managed.disableServiceAccountKeyCreation` to prevent future violations.
 
-```
+```json
 [
   {
     "associatedInsights": [
@@ -212,7 +212,7 @@ To learn more about the components of a recommendation, see [Understanding recom
 
 1.  Use the [`gcloud recommender recommendations mark-claimed`](https://docs.cloud.google.com/sdk/gcloud/reference/recommender/recommendations/mark-claimed) command to change the recommendation's state to `CLAIMED` , which prevents the recommendation from changing while you apply it:
 
-    ```
+    ```bash
     gcloud recommender recommendations mark-claimed \
         RECOMMENDATION_ID \
         --location=global \
@@ -234,7 +234,7 @@ To learn more about the components of a recommendation, see [Understanding recom
 
     If the command succeeds, the response shows the recommendation in a `CLAIMED` state, as shown in the following example. For clarity, the example omits most fields:
 
-    ```
+    ```json
       {
         "description": "After analyzing 3 resources and finding 0 violations, Organization Policy Recommender recommends that you disable the creation of service account external keys on your project by enforcing constraints/iam.managed.disableServiceAccountKeyCreation.",
         "etag": "\"826e992a0f9793ff\"",
@@ -262,7 +262,7 @@ To learn more about the components of a recommendation, see [Understanding recom
 
 3.  Update the recommendation's state to `SUCCEEDED` if you were able to apply the recommendation, or `FAILED` if you couldn't apply the recommendation:
 
-    ```
+    ```bash
     gcloud recommender recommendations COMMAND \
         RECOMMENDATION_ID \
         --location=global \
@@ -285,7 +285,7 @@ To learn more about the components of a recommendation, see [Understanding recom
 
     For example, if you marked the recommendation as having succeeded, the response shows the recommendation in a `SUCCEEDED` state. For clarity, this example omits most fields:
 
-    ```
+    ```json
       {
         "description": "After analyzing 3 resources and finding 0 violations, Organization Policy Recommender recommends that you disable the creation of service account external keys on your project by enforcing constraints/iam.managed.disableServiceAccountKeyCreation.",
         "etag": "\"826e992a0f9793ff\"",

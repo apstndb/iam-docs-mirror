@@ -16,7 +16,7 @@ Workforce Identity Federation lets you use the Microsoft Entra ID identity provi
 
 2.  [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-    ```
+    ```bash
     gcloud init
     ```
 
@@ -116,7 +116,7 @@ To create a Microsoft Entra ID application registration that uses the SAML proto
 
         1.  In the **Identifier (Entity ID)** field, enter the following value:
 
-            ```
+            ```html
             https://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID
             ```
 
@@ -141,7 +141,7 @@ To create a Microsoft Entra ID application registration that uses the SAML proto
 
         3.  To enable IdP-initiated sign-on, set the **Relay State** field to the following value:
 
-            ```
+            ```html
             https://console.cloud.google/
             ```
 
@@ -169,7 +169,7 @@ Recommended: As a [security best practice](https://docs.cloud.google.com/iam/doc
 
 To create the workforce identity pool, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools create WORKFORCE_POOL_ID \
     --organization=ORGANIZATION_ID \
     --display-name="DISPLAY_NAME" \
@@ -602,7 +602,7 @@ To create a workforce identity pool provider for your Microsoft Entra ID applica
 
 2.  Set the audience for SAML assertions. It is usually the `SP Entity ID` field in your IdP configuration. You must set it to the following URL:
 
-    ```
+    ```html
     https://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID
     ```
 
@@ -610,7 +610,7 @@ To create a workforce identity pool provider for your Microsoft Entra ID applica
 
     - To set up browser-based sign-in through the Google Cloud console or another browser-based sign-in method, enter following URL:
 
-      ```
+      ```html
       https://auth.cloud.google/signin-callback/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID
       ```
 
@@ -622,7 +622,7 @@ To create a workforce identity pool provider for your Microsoft Entra ID applica
 
     - To set up programmatic sign-in through your IdP, enter the following URL:
 
-      ```
+      ```html
       localhost
       ```
 
@@ -645,7 +645,7 @@ To save the SAML metadata for your Microsoft Entra ID application and create the
 
 To create the SAML workforce identity pool provider, run the following command:
 
-```
+```bash
 gcloud iam workforce-pools providers create-saml WORKFORCE_PROVIDER_ID \
     --workforce-pool="WORKFORCE_POOL_ID" \
     --display-name="DISPLAY_NAME" \
@@ -710,7 +710,7 @@ This section guides you through creating an asymmetric key pair that enables wor
 
 Google Cloud uses the private key to decrypt the SAML assertions that your IdP issues. To create an asymmetric key pair for use with SAML encryption, run the following command. To learn more, see [Supported SAML encryption algorithms](https://docs.cloud.google.com/iam/docs/workforce-sign-in-microsoft-entra-id#supported-saml-encryption-algorithms) .
 
-```
+```bash
 gcloud iam workforce-pools providers keys create KEY_ID \
     --workforce-pool WORKFORCE_POOL_ID \
     --provider WORKFORCE_PROVIDER_ID \
@@ -728,7 +728,7 @@ Replace the following:
 
 After the key pair is created, to download the public key into a certificate file, execute the following command. Only workforce identity federation has access to the private key.
 
-```
+```bash
 gcloud iam workforce-pools providers keys describe KEY_ID \
     --workforce-pool WORKFORCE_POOL_ID \
     --provider WORKFORCE_PROVIDER_ID \
@@ -756,7 +756,7 @@ To configure Microsoft Entra ID to encrypt SAML tokens, see \<a href="https://le
 >
 > To delete SAML encryption keys run the following command:
 >
-> ```
+> ```bash
 > gcloud iam workforce-pools providers keys delete KEY_ID \
 >       --workforce-pool WORKFORCE_POOL_ID \
 >       --provider WORKFORCE_PROVIDER_ID \
@@ -916,7 +916,7 @@ You can manage IAM roles for single identities, a group of identities, or an ent
 
 To grant the Storage Admin role ( `roles/storage.admin` ) to all identities within the group `GROUP_ID` for project `TEST_PROJECT_ID` , run the following command:
 
-```
+```bash
 gcloud projects add-iam-policy-binding TEST_PROJECT_ID \
     --role="roles/storage.admin" \
     --member="principalSet://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/group/GROUP_ID"
@@ -932,7 +932,7 @@ Replace the following:
 
 To grant the Storage Admin ( `roles/storage.admin` ) role to a single identity for project `TEST_PROJECT_ID` , run the following command:
 
-```
+```bash
 gcloud projects add-iam-policy-binding TEST_PROJECT_ID \
     --role="roles/storage.admin" \
     --member="principal://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/subject/SUBJECT_VALUE"
@@ -948,7 +948,7 @@ Replace the following:
 
 To grant the Storage Admin role ( `roles/storage.admin` ) to all identities within a specific department for project `TEST_PROJECT_ID` , run the following command:
 
-```
+```bash
 gcloud projects add-iam-policy-binding TEST_PROJECT_ID \
     --role="roles/storage.admin" \
     --member="principalSet://iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/attribute.department/DEPARTMENT_VALUE"
@@ -994,7 +994,7 @@ Run the following command to create a login configuration file:
 
 ### Linux and macOS
 
-```
+```bash
 gcloud iam workforce-pools create-login-config \
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
     --output-file=LOGIN_CONFIG_PATH
@@ -1002,7 +1002,7 @@ gcloud iam workforce-pools create-login-config \
 
 ### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workforce-pools create-login-config `
     locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID `
     --output-file=LOGIN_CONFIG_PATH
@@ -1020,7 +1020,7 @@ The login configuration file contains the endpoints used by the gcloud CLI to en
 
 The login configuration file content looks similar to the following:
 
-```
+```json
 {
   "universe_domain": "googleapis.com",
   "universe_cloud_web_domain": "cloud.google",
@@ -1046,7 +1046,7 @@ To use the login configuration file with an environment variable, complete the f
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud auth login
     ```
 
@@ -1060,13 +1060,13 @@ To use the login configuration file with a gcloud CLI configuration property, co
 
 1.  Set the active gcloud CLI configuration's `auth/login_config_file` property to the login configuration file's path with the following command:
 
-    ```
+    ```bash
     gcloud config set auth/login_config_file LOGIN_CONFIG_PATH
     ```
 
 2.  Run the following command:
 
-    ```
+    ```bash
     gcloud auth login
     ```
 
@@ -1074,7 +1074,7 @@ To use the login configuration file with a gcloud CLI configuration property, co
 
 To stop using the login configuration file for `gcloud auth login` commands, unset the property with the following command:
 
-```
+```bash
 gcloud config unset auth/login_config_file
 ```
 
@@ -1084,7 +1084,7 @@ To use the login configuration file directly with the `gcloud auth login` comman
 
 - If you used the `--activate` flag when you created the login configuration file, run the following command:
 
-  ```
+  ```bash
   gcloud auth login
   ```
 
@@ -1092,14 +1092,14 @@ To use the login configuration file directly with the `gcloud auth login` comman
 
   ### Linux and macOS
 
-  ```
+  ```bash
   gcloud auth login \
       --login-config=LOGIN_CONFIG_PATH
   ```
 
   ### Windows (PowerShell)
 
-  ```
+  ```bash
   gcloud auth login `
       --login-config=LOGIN_CONFIG_PATH
   ```
@@ -1124,7 +1124,7 @@ To sign in to Microsoft Entra ID with the gcloud CLI, do the following:
 
 3.  Generate a configuration file similar to the example later in this step by running the following command:
 
-    ```
+    ```bash
     gcloud iam workforce-pools create-cred-config \
         locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
         --subject-token-type=urn:ietf:params:oauth:token-type:id_token \
@@ -1142,7 +1142,7 @@ To sign in to Microsoft Entra ID with the gcloud CLI, do the following:
 
     When the command completes, the following config file is created by Microsoft Entra ID:
 
-    ```
+    ```json
     {
       "type": "external_account",
       "audience": "//iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID",
@@ -1157,7 +1157,7 @@ To sign in to Microsoft Entra ID with the gcloud CLI, do the following:
 
 4.  Open the gcloud CLI and run the following command:
 
-    ```
+    ```bash
     gcloud auth login --cred-file=PATH_TO_OIDC_CREDENTIALS
     ```
 
@@ -1173,13 +1173,13 @@ To sign in to Microsoft Entra ID with the gcloud CLI, do the following:
 
 2.  Save the SAML response returned by Microsoft Entra ID in a secure location on your local machine, then store the path as follows:
 
-    ```
+    ```bash
     SAML_ASSERTION_PATH=SAML_ASSERTION_PATH
     ```
 
 3.  To generate a credential configuration file, run the following command:
 
-    ```
+    ```bash
     gcloud iam workforce-pools create-cred-config \
         locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID \
         --subject-token-type=urn:ietf:params:oauth:token-type:saml2 \
@@ -1197,7 +1197,7 @@ To sign in to Microsoft Entra ID with the gcloud CLI, do the following:
 
     The configuration file that is generated looks similar to the following:
 
-    ```
+    ```json
     {
        "type": "external_account",
        "audience": "//iam.googleapis.com/locations/global/workforcePools/WORKFORCE_POOL_ID/providers/WORKFORCE_PROVIDER_ID",
@@ -1212,7 +1212,7 @@ To sign in to Microsoft Entra ID with the gcloud CLI, do the following:
 
 4.  To login to the gcloud CLI using Workforce Identity Federation token exchange, run the following command:
 
-    ```
+    ```bash
     gcloud auth login --cred-file=config.json
     ```
 
@@ -1227,7 +1227,7 @@ To sign in to Microsoft Entra ID with the gcloud CLI, do the following:
 
 5.  To list the credentialed accounts and your active account, run the following command:
 
-    ```
+    ```bash
     gcloud auth list
     ```
 
@@ -1249,7 +1249,7 @@ To test that you have access using the console (federated), do the following:
 
 To test that you have access using the gcloud CLI, you can list Cloud Storage buckets and objects for the project that you have access to. To do this, run the following command. The principal must have the `serviceusage.services.use` permission on the specified project.
 
-```
+```bash
 gcloud storage ls --project="TEST_PROJECT_ID"
 ```
 

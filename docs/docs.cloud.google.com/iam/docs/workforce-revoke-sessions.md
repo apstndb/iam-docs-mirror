@@ -20,7 +20,7 @@ Revoking sessions is useful in scenarios such as the following:
 
 [Install](https://docs.cloud.google.com/sdk/docs/install) the Google Cloud CLI. After installation, [initialize](https://docs.cloud.google.com/sdk/docs/initializing) the Google Cloud CLI by running the following command:
 
-```
+```bash
 gcloud init
 ```
 
@@ -55,7 +55,7 @@ Execute the following command:
 
 #### Linux, macOS, or Cloud Shell
 
-```
+```bash
 gcloud iam workforce-pools subjects revoke-sessions \
     SUBJECT_ID \
     --workforce-pool=WORKFORCE_POOL_ID \
@@ -64,7 +64,7 @@ gcloud iam workforce-pools subjects revoke-sessions \
 
 #### Windows (PowerShell)
 
-```
+```bash
 gcloud iam workforce-pools subjects revoke-sessions `
     SUBJECT_ID `
     --workforce-pool=WORKFORCE_POOL_ID `
@@ -73,7 +73,7 @@ gcloud iam workforce-pools subjects revoke-sessions `
 
 #### Windows (cmd.exe)
 
-```
+```bash
 gcloud iam workforce-pools subjects revoke-sessions ^
     SUBJECT_ID ^
     --workforce-pool=WORKFORCE_POOL_ID ^

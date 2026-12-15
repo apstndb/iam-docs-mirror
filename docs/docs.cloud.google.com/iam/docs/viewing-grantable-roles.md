@@ -40,7 +40,7 @@ Before you grant an Identity and Access Management (IAM) role to a user for a re
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -60,7 +60,7 @@ Before you grant an Identity and Access Management (IAM) role to a user for a re
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -80,7 +80,7 @@ Before you grant an Identity and Access Management (IAM) role to a user for a re
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -100,7 +100,7 @@ Before you grant an Identity and Access Management (IAM) role to a user for a re
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -120,7 +120,7 @@ Before you grant an Identity and Access Management (IAM) role to a user for a re
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -202,7 +202,7 @@ Depending on the desired resource, a large number of roles may be returned. To l
 
 The output will look something like:
 
-```
+```yaml
 description: Full control of all Compute Engine resources.
 name: roles/compute.admin
 title: Compute Admin

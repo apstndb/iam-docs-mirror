@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command lists the keys in the workforce pool provider with ID `my-provider` , including soft-deleted keys:
 
-```
+```bash
 gcloud iam workforce-pools providers keys list --workforce-pool="my-workforce-pool" --provider="my-provider" --location="global" --show-deleted
 ```
 
@@ -88,10 +88,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers keys list
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers keys list
 ```

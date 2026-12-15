@@ -22,7 +22,7 @@ EXAMPLES
 
 The following command deletes a workforce pool provider key with the ID `my-key` .
 
-```
+```bash
 gcloud iam workforce-pools providers keys delete my-key --location="global" --workforce-pool="my-workforce-pool" --provider="my-provider"
 ```
 
@@ -80,10 +80,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam workforce-pools providers keys delete
 ```
 
-```
+```bash
 gcloud beta iam workforce-pools providers keys delete
 ```

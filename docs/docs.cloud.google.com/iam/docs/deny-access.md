@@ -46,7 +46,7 @@ You can manage deny policies with the Google Cloud console, Google Cloud CLI, or
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -66,7 +66,7 @@ You can manage deny policies with the Google Cloud console, Google Cloud CLI, or
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -86,7 +86,7 @@ You can manage deny policies with the Google Cloud console, Google Cloud CLI, or
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -106,7 +106,7 @@ You can manage deny policies with the Google Cloud console, Google Cloud CLI, or
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -126,7 +126,7 @@ You can manage deny policies with the Google Cloud console, Google Cloud CLI, or
 
   3.  If you're using a local shell, then create local authentication credentials for your user account:
 
-      ```
+      ```bash
       gcloud auth application-default login
       ```
 
@@ -258,7 +258,7 @@ Deny policies override allow policies. If a principal is granted a role that con
 
 To create a deny policy for a resource, start by creating a JSON file that contains the policy. A deny policy uses the following format:
 
-```
+```json
 {
   "displayName": "POLICY_NAME",
   "rules": [
@@ -303,7 +303,7 @@ Provide the following values:
 
 For example, the following deny policy contains one deny rule, which denies one permission to Lucian:
 
-```
+```json
 {
   "displayName": "My deny policy.",
   "rules": [
@@ -323,7 +323,7 @@ For example, the following deny policy contains one deny rule, which denies one 
 
 Next, run the [`gcloud iam policies create`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policies/create) command:
 
-```
+```bash
 gcloud iam policies create POLICY_ID \
     --attachment-point=ATTACHMENT_POINT \
     --kind=denypolicies \
@@ -342,7 +342,7 @@ If successful, this command returns no output. To print a detailed response, use
 
 For example, the following command creates a deny policy named `my-deny-policy` for the project `my-project` , using a file named `policy.json` :
 
-```
+```bash
 gcloud iam policies create my-deny-policy \
     --attachment-point=cloudresourcemanager.googleapis.com/projects/my-project \
     --kind=denypolicies \
@@ -1001,7 +1001,7 @@ A resource can have multiple deny policies. You can list all of the deny policie
 
 To list the deny policies for a resource, run the [`gcloud iam policies list`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policies/list) command:
 
-```
+```bash
 gcloud iam policies list \
     --attachment-point=ATTACHMENT_POINT \
     --kind=denypolicies \
@@ -1014,7 +1014,7 @@ Provide the following value:
 
 For example, the following command lists deny policies attached to an organization whose numeric ID is `123456789012` :
 
-```
+```bash
 gcloud iam policies list \
     --attachment-point=cloudresourcemanager.googleapis.com/organizations/123456789012 \
     --kind=denypolicies \
@@ -1340,7 +1340,7 @@ You can view a deny policy to see the deny rules that it contains, including the
 
 To get the deny policy for a resource, run the [`gcloud iam policies get`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policies/get) command:
 
-```
+```bash
 gcloud iam policies get POLICY_ID \
     --attachment-point=ATTACHMENT_POINT \
     --kind=denypolicies \
@@ -1355,7 +1355,7 @@ Provide the following values:
 
 For example, the following command gets the deny policy named `my-deny-policy` for the project `my-project` and saves it in a file named `policy.json` :
 
-```
+```bash
 gcloud iam policies get my-deny-policy \
     --attachment-point=cloudresourcemanager.googleapis.com/projects/my-project \
     --kind=denypolicies \
@@ -1699,7 +1699,7 @@ To update a deny policy using the gcloud CLI, the REST API, or the IAM client li
 
 To get the deny policy for a resource, run the [`gcloud iam policies get`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policies/get) command:
 
-```
+```bash
 gcloud iam policies get POLICY_ID \
     --attachment-point=ATTACHMENT_POINT \
     --kind=denypolicies \
@@ -1714,7 +1714,7 @@ Provide the following values:
 
 For example, the following command gets the deny policy named `my-deny-policy` for the project `my-project` and saves it in a file named `policy.json` :
 
-```
+```bash
 gcloud iam policies get my-deny-policy \
     --attachment-point=cloudresourcemanager.googleapis.com/projects/my-project \
     --kind=denypolicies \
@@ -2021,7 +2021,7 @@ To modify the deny policy, you make changes to the copy of the policy that you p
 
 For example, you could add a permission to an existing deny rule:
 
-```
+```json
 {
   "name": "policies/cloudresourcemanager.googleapis.com%2Fprojects%2F1234567890123/denypolicies/my-policy",
   "uid": "6665c437-a3b2-a018-6934-54dd16d3426e",
@@ -2056,7 +2056,7 @@ Each deny policy contains an `etag` field that identifies the policy version. Th
 
 To update the deny policy for a resource, run the [`gcloud iam policies update`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policies/update) command:
 
-```
+```bash
 gcloud iam policies update POLICY_ID \
     --attachment-point=ATTACHMENT_POINT \
     --kind=denypolicies \
@@ -2075,7 +2075,7 @@ If successful, this command returns no output. To print a detailed response, use
 
 For example, the following command updates a deny policy named `my-deny-policy` for the project `my-project` , using a file named `policy.json` :
 
-```
+```bash
 gcloud iam policies update my-deny-policy \
     --attachment-point=cloudresourcemanager.googleapis.com/projects/my-project \
     --kind=denypolicies \
@@ -2560,7 +2560,7 @@ Before using any of the request data, make the following replacements:
 
   For example, to add a permission to the policy shown in the previous step, replace `POLICY` with the following:
 
-  ```
+  ```json
   {
     "name": "policies/cloudresourcemanager.googleapis.com%2Fprojects%2F1234567890123/denypolicies/my-policy",
     "uid": "6665c437-a3b2-a018-6934-54dd16d3426e",
@@ -2698,7 +2698,7 @@ If you omit the `etag` from the request, IAM deletes the policy unconditionally.
 
 To delete a deny policy from a resource, run the [`gcloud iam policies delete`](https://docs.cloud.google.com/sdk/gcloud/reference/iam/policies/delete) command:
 
-```
+```bash
 gcloud iam policies delete POLICY_ID \
     --attachment-point=ATTACHMENT_POINT \
     --kind=denypolicies
@@ -2716,7 +2716,7 @@ If successful, this command returns no output. To print a detailed response, use
 
 For example, the following command deletes a deny policy named `my-deny-policy` from the project `my-project` :
 
-```
+```bash
 gcloud iam policies delete my-deny-policy \
     --attachment-point=cloudresourcemanager.googleapis.com/projects/my-project \
     --kind=denypolicies

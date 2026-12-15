@@ -16,7 +16,7 @@ To learn more about how Google Cloud deletes data, see [Data deletion on Google 
 
 To delete workforce users and data, you must initiate a delete request with a user resource ID that is formatted as follows:
 
-```
+```html
 principal://iam.googleapis.com/locations/LOCATION/workforcePools/WORKFORCE_POOL_ID/subject/SUBJECT_ID
 ```
 
@@ -45,7 +45,7 @@ To delete users and data, do the following:
 
 Execute the following command:
 
-```
+```bash
 gcloud iam workforce-pools subjects delete \
     SUBJECT_ID \
     --workforce-pool=WORKFORCE_POOL_ID \
@@ -67,7 +67,7 @@ To undelete a user, do the following:
 
 To undo a user deletion, execute the following command:
 
-```
+```bash
 gcloud iam workforce-pools subjects undelete SUBJECT_ID \
     --workforce-pool=WORKFORCE_POOL_ID \
     --location=global

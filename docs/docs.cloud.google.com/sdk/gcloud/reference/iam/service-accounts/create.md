@@ -22,7 +22,7 @@ EXAMPLES
 
 To create a service account for your project, run:
 
-```
+```bash
 gcloud iam service-accounts create some-account-name --display-name="My Service Account"
 ```
 
@@ -51,10 +51,10 @@ NOTES
 
 These variants are also available:
 
-```
+```bash
 gcloud alpha iam service-accounts create
 ```
 
-```
+```bash
 gcloud beta iam service-accounts create
 ```

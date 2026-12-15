@@ -24,7 +24,7 @@ The following sample demonstrate how to use `curl` to invoke the `troubleshoot_a
 
 **Curl Request**
 
-```
+```bash
 curl --location 'https://policytroubleshooter.googleapis.com/mcp' \
 --header 'content-type: application/json' \
 --header 'accept: application/json, text/event-stream' \

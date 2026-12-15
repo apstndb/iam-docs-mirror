@@ -75,14 +75,14 @@ To send Agent Identity API requests to a regional or multi-regional endpoint by 
 
 - Set the `api_endpoint_overrides/agentidentity` property to the regional or multi-regional endpoint:
 
-  ```
+  ```bash
   gcloud config set api_endpoint_overrides/agentidentity \
       https://agentidentity.LOCATION.rep.googleapis.com/
   ```
 
 - Set the `CLOUDSDK_API_ENDPOINT_OVERRIDES_AGENTIDENTITY` environment variable:
 
-  ```
+  ```bash
   export CLOUDSDK_API_ENDPOINT_OVERRIDES_AGENTIDENTITY="https://agentidentity.LOCATION.rep.googleapis.com/"
   ```
 
@@ -92,7 +92,7 @@ Replace `LOCATION` with a supported region or multi-region (for example, `us-cen
 
 To configure an agent built with the ADK to retrieve credentials from a regional or multi-regional endpoint, set the `AGENT_IDENTITY_CREDENTIALS_TARGET_HOST` environment variable in your agent environment:
 
-```
+```bash
 export AGENT_IDENTITY_CREDENTIALS_TARGET_HOST="agentidentitycredentials.LOCATION.rep.googleapis.com"
 ```
 
