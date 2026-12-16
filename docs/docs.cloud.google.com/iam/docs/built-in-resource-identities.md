@@ -6,7 +6,7 @@ description: An overview of built-in resource identities
 data_source: docs.cloud.google.com
 ---
 
-This page describes built-in identities for resources, which let you grant roles to resources in your IAM allow policies.
+If a resource has a built-in identity, then you can include that resource as a principal in your Identity and Access Management (IAM) allow policies. Including a resource as a principal lets you grant the resource access to other resources without using service agents.
 
 ## Built-in identities
 

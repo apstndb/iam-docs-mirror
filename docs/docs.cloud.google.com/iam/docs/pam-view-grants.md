@@ -6,7 +6,7 @@ description: Use Privileged Access Manager (PAM) to manage just-in-time temporar
 data_source: docs.cloud.google.com
 ---
 
-You can view a grant's status and history, or revoke a grant for other principals if it's active. Grant history is available for 30 days after a grant has ended.
+You can view a grant's status and history. Grant history is available for 30 days after a grant has ended.
 
 ## Before you begin
 
@@ -20,7 +20,13 @@ To view a grant, complete the following instructions:
 
 2.  Select the organization, folder, or project you want to view grants in.
 
-3.  Click the **Grants** tab, followed by the **Grants for all users** tab. This tab contains all grants, the requesters for those grants, and the grant status. Grants can have the following statuses:
+3.  Click the **Grants** tab, and then click one of the following tabs:
+
+    - **My grants** : This tab displays your own grants, including inherited grants, and the grant status.
+
+    - **Grants for all users** : This tab displays grants for all requesters, the requesters for those grants, and the grant status. With the [required permissions](https://docs.cloud.google.com/iam/docs/pam-permissions-and-setup) , you can also view [inherited grants](https://docs.cloud.google.com/iam/docs/pam-overview#inheritance-support) .
+
+    Grants can have the following statuses:
 
     | Status               | Description                                                                                                                  |
     |----------------------|------------------------------------------------------------------------------------------------------------------------------|
@@ -51,11 +57,7 @@ To view a grant, complete the following instructions:
 
     > **Note:** Each binding created by Privileged Access Manager has a time-based condition that expires with the grant duration. As long as the time condition is not altered, the requester's privileged access will end when the grant expires.
 
-4.  In the table, click **More options** in the same row as an entitlement you want to inspect.
-
-    - To view the grant details including its history, click **View details** . You can also revoke a grant from this panel.
-
-    - To revoke an active grant, click **Revoke grant** .
+4.  To view a grant's details and history, click **More options** in the same row as the grant, and then click **View grant details** .
 
 You can also view temporarily granted roles on the [IAM page](https://console.cloud.google.com/iam-admin) in the Google Cloud console. On the **View by principals** tab, temporarily granted roles have a condition of **Created by: PAM** .
 
@@ -627,3 +629,8 @@ You should receive a JSON response similar to the following:
   ]
 }
 ```
+
+## What's next
+
+- [Revoke grants in Privileged Access Manager](https://docs.cloud.google.com/iam/docs/pam-revoke-grants)
+- [Withdraw grants](https://docs.cloud.google.com/iam/docs/pam-withdraw-grants) ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) )

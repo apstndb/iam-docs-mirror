@@ -6,7 +6,7 @@ description: Learn how to identify and resolve permission errors based on the po
 data_source: docs.cloud.google.com
 ---
 
-This document describes the different methods administrators can use to identify and resolve permission errors for users in their organization.
+As an administrator, you can troubleshoot and resolve permission errors to give users the access that they need. This document shows you how to respond to access requests and diagnose which policies are blocking access. You can then resolve access errors by adding users to groups or updating your policies.
 
 ## Resolve permission errors from access requests
 

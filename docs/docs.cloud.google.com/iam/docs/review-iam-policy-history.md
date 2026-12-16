@@ -6,11 +6,9 @@ description: Review the history of changes to your IAM allow policies.
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to review the history of changes to your IAM allow policies.
+You can audit security compliance and investigate unauthorized role grants by reviewing the change history of your Identity and Access Management (IAM) allow policies. To inspect these modifications, search your audit logs for entries containing the `SetIamPolicy` method.
 
-You can review changes to your resource's allow policies by searching your audit logs for entries containing the `SetIamPolicy` method.
-
-You can also review allow policy changes with Cloud Asset Inventory.
+You can also view allow policy changes across resources over time by using Cloud Asset Inventory.
 
 ## View allow policy changes with `SetIamPolicy`
 

@@ -6,7 +6,7 @@ description: Learn why you encounter permission error messages and what the erro
 data_source: docs.cloud.google.com
 ---
 
-This document describes the error messages that you might encounter if you don't have the required access permissions for a resource.
+If you don't have the required permissions for an action in Google Cloud, then you might encounter a permission error message. Error message details help you understand what caused the error and how to resolve it.
 
 ## Issues that cause permission error messages
 

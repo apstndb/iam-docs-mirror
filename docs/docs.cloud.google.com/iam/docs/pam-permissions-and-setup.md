@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 Before you can start creating, modifying, or managing Privileged Access Manager entitlements and grants, your principals must have the appropriate permissions. The service must also be set up at the organization, folder, or project level.
 
-Principals [requesting grants](https://docs.cloud.google.com/iam/docs/pam-request-temporary-elevated-access) and [approving or denying the grants](https://docs.cloud.google.com/iam/docs/pam-approve-deny-grants) don't require any Privileged Access Manager-specific permissions.
+Principals [requesting grants](https://docs.cloud.google.com/iam/docs/pam-request-temporary-elevated-access) , viewing their own grants on the **My grants** tab, and [approving or denying the grants](https://docs.cloud.google.com/iam/docs/pam-approve-deny-grants) don't require any Privileged Access Manager-specific permissions.
 
 ## Before you begin
 
@@ -20,6 +20,7 @@ To get the permissions that you need to work with entitlements and grants, ask y
 - To create, update, and delete entitlements for a folder: [Privileged Access Manager Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/privilegedaccessmanager#privilegedaccessmanager.admin) and [Folder IAM Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager#resourcemanager.folderAdmin) ( `roles/resourcemanager.folderAdmin` )
 - To create, update, and delete entitlements for a project: [Privileged Access Manager Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/privilegedaccessmanager#privilegedaccessmanager.admin) and [Project IAM Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/resourcemanager#resourcemanager.projectIamAdmin) ( `roles/resourcemanager.projectIamAdmin` )
 - To view entitlements and grants: [Privileged Access Manager Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/privilegedaccessmanager#privilegedaccessmanager.viewer) ( `roles/privilegedaccessmanager.viewer` )
+- To view inherited grants on the **Grants for all users** tab from a descendant resource, grant this role on the ancestor organization or folder where the entitlement is defined: [Privileged Access Manager Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/privilegedaccessmanager#privilegedaccessmanager.viewer) ( `roles/privilegedaccessmanager.viewer` )
 - To view audit logs: [Logs Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/logging#logging.viewer) ( `roles/logs.viewer` )
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
@@ -114,6 +115,10 @@ The following permissions are required to work with entitlements and grants:
   - `privilegedaccessmanager.grants.list`
   - `privilegedaccessmanager.operations.get`
   - `privilegedaccessmanager.operations.list`
+- To view inherited grants and entitlement details on the **Grants for all users** tab from a descendant resource, you must have these permissions on the ancestor organization or folder where the entitlement is defined:
+  - `privilegedaccessmanager.grants.list`
+  - `privilegedaccessmanager.grants.get`
+  - `privilegedaccessmanager.entitlements.get`
 - To view audit logs: `logging.logEntries.list`
 
 You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .

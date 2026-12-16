@@ -8,7 +8,7 @@ data_source: docs.cloud.google.com
 
 [Video](https://www.youtube.com/watch?v=xXk1YlkKW_k)
 
-This page explains what service accounts are and describes important considerations for managing your service accounts at each stage of their lifecycle.
+Service accounts can act as identities for workloads, which lets you grant the workloads access to Google Cloud resources. However, because service accounts provide access to resources, it's critical to manage service accounts securely.
 
 ## What are service accounts?
 

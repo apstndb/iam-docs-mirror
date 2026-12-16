@@ -88,6 +88,8 @@ You might also be able to get these permissions with [custom roles](https://docs
 
 ## View, update, and delete entitlements using the Google Cloud console
 
+To view, update, or delete an entitlement in the Google Cloud console, complete the following steps:
+
 1.  Go to the **Privileged Access Manager** page.
 
 2.  Select the organization, folder, or project you want to manage entitlements in.
@@ -120,6 +122,14 @@ You might also be able to get these permissions with [custom roles](https://docs
       This feature is available in [preview](https://docs.cloud.google.com/products#product-launch-stages) .
 
     - You can change the list of approvers in any approval level, even if there are grants awaiting approval.
+
+### Inheritance restrictions
+
+When you view an [inherited entitlement](https://docs.cloud.google.com/iam/docs/pam-overview#inheritance-support) from a descendant folder or project, the following restrictions apply:
+
+- **Edit entitlement** , **Delete entitlement** , and **Revoke all grants** are disabled. To perform these actions, select the ancestor organization or folder where the entitlement is defined and follow the preceding steps.
+
+- To view grants by clicking **View associated grants** , you must have the `privilegedaccessmanager.grants.list` permission on the ancestor organization or folder where the entitlement is defined.
 
 ## View entitlements programmatically
 

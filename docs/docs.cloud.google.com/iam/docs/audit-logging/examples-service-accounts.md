@@ -6,11 +6,9 @@ description: Fine-grained access control and visibility for centrally managing c
 data_source: docs.cloud.google.com
 ---
 
-This page shows examples of the audit logs that are generated when you manage or use a service account.
+When you interact with service accounts, your actions are recorded in audit log entries. The following examples show only the most relevant fields for common activities, such as creating service accounts and creating or authenticating with keys.
 
-> **Note:** Each example shows only the most relevant fields in the log entries.
-
-For more information about enabling and viewing audit logs, see [IAM audit logging](https://docs.cloud.google.com/iam/docs/audit-logging) .
+To learn how to enable and view audit logs, see [IAM audit logging](https://docs.cloud.google.com/iam/docs/audit-logging) .
 
 ## Logs for creating service accounts
 

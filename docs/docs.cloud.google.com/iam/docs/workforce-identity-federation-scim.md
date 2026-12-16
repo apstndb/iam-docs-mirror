@@ -6,7 +6,7 @@ description: Learn about SCIM support for Workforce Identity Federation; provisi
 data_source: docs.cloud.google.com
 ---
 
-If your identity provider (IdP) supports [System for Cross-domain Identity Management (SCIM)](https://en.wikipedia.org/wiki/System_for_Cross-domain_Identity_Management) , you can configure it to provision and manage users and groups in Google Cloud.
+If your identity provider (IdP) supports System for Cross-domain Identity Management (SCIM), you can configure your IdP with Workforce Identity Federation to provision and synchronize users and groups for Gemini Enterprise and Looker. When you enable SCIM usage on a workforce provider, Identity and Access Management (IAM) uses the synced SCIM data for claim mapping and policy evaluation in supported workflows.
 
 > **Important:** SCIM provisioning applies only to Gemini Enterprise and Looker.
 

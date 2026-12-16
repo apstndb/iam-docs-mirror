@@ -6,11 +6,9 @@ description: Restore an IAM allow policy.
 data_source: docs.cloud.google.com
 ---
 
-This page explains how to restore a previous version of an IAM allow policy after making any inadvertent changes or accidental deletion.
+If you accidentally change or delete an Identity and Access Management (IAM) allow policy, you can revert the change by restoring a previous version of the policy. To restore a previous policy, search your audit logs for the last successful `setIamPolicy` call before the change or deletion, then set the policy found in that audit log.
 
-To restore a previous IAM policy, find the last successful `setIamPolicy` prior to the change or deletion and use it to restore the policy.
-
-You can also use Cloud Asset Inventory to find the IAM change history and use it to restore the policy.
+You can also use Cloud Asset Inventory to find the IAM change history and restore the policy.
 
 ## Required roles
 

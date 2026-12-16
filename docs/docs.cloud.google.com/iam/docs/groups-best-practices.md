@@ -6,7 +6,7 @@ description: Fine-grained access control and visibility for centrally managing c
 data_source: docs.cloud.google.com
 ---
 
-This document describes some best practices for using Google groups to manage access to Google Cloud resources with Identity and Access Management (IAM).
+You can use Google groups with Identity and Access Management (IAM) to manage access to Google Cloud resources at scale. Standardized practices, such as categorizing groups by function, applying naming conventions, and following nesting rules, help you reduce excess permissions and simplify auditing.
 
 ## Types of groups
 

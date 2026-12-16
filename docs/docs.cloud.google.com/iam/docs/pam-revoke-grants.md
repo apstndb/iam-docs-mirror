@@ -36,6 +36,16 @@ To revoke all active grants made against an entitlement, complete the following 
 
 4.  Click **Revoke all grants** .
 
+### Inheritance restrictions
+
+When you view [inherited grants](https://docs.cloud.google.com/iam/docs/pam-overview#inheritance-support) or inherited entitlements from a descendant folder or project, the following restrictions apply:
+
+- **Revoke grant** is available for an inherited grant only if the grant targets the selected resource. If the grant targets an ancestor organization or folder, **Revoke grant** is disabled. To revoke the grant, switch to that ancestor resource.
+
+  In addition, to revoke an inherited grant, you must have the `privilegedaccessmanager.grants.revoke` permission on the ancestor organization or folder where the entitlement is defined. You need this permission even when the grant targets the selected resource and **Revoke grant** is enabled.
+
+- **Revoke all grants** is disabled for an inherited entitlement. To revoke all grants for an inherited entitlement, select the ancestor organization or folder where the entitlement is defined and follow the preceding steps.
+
 ## Revoke grants programmatically
 
 ### gcloud

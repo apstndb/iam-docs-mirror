@@ -6,7 +6,7 @@ description: Identify resource types that accept allow policies. See which servi
 data_source: docs.cloud.google.com
 ---
 
-This page lists the resource types on which you can set [allow policies](https://docs.cloud.google.com/iam/docs/allow-policies) .
+You can set Identity and Access Management (IAM) [allow policies](https://docs.cloud.google.com/iam/docs/allow-policies) on the Google Cloud resource types listed in this document. Setting allow policies on a resource lets you grant principals access to that resource.
 
 > **Note:** Allow policies set on a parent resource (a project, folder, or organization) are inherited by the resource's children, regardless of the policy set on the child resource itself. For example, if the allow policy for a project grants a user the ability to administer Compute Engine virtual machine (VM) instances, then the user can administer any Compute Engine VM in that project, regardless of the allow policy you set on each VM.
 

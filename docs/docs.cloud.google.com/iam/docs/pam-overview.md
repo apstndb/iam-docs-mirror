@@ -112,7 +112,21 @@ Privileged Access Manager administrators can enable service accounts and agent i
 >
 > This feature is subject to the "Pre-GA Offerings Terms" in the General Service Terms section of the [Service Specific Terms](https://docs.cloud.google.com/terms/service-terms#1) . Pre-GA features are available "as is" and might have limited support. For more information, see the [launch stage descriptions](https://cloud.google.com/products/#product-launch-stages) .
 
-Entitlements and grants that are set up at the organization- or folder-level are visible from their descendent folders and projects in the Google Cloud console. Requesters can request access to the child resources based on those entitlements directly within those child resources. For more information, see [Request temporary elevated access with Privileged Access Manager](https://docs.cloud.google.com/iam/docs/pam-request-temporary-elevated-access) .
+Descendant folders and projects inherit entitlements created at the organization or folder level. In the Google Cloud console, you can view inherited entitlements and request access directly from a descendant folder or project.
+
+When a requester requests a grant against an inherited entitlement, Privileged Access Manager stores the grant in the ancestor organization or folder where the entitlement is defined. This storage location applies even when the grant targets a descendant resource. Visibility of inherited grants at descendant folders and projects in the Google Cloud console depends on the tab you view:
+
+- **My grants.** Requesters can always view their own inherited grants at descendant folders and projects without any Privileged Access Manager permissions.
+
+- **Grants for all users.** To inspect inherited grants, administrators and auditors must have the `privilegedaccessmanager.grants.list` permission on the ancestor organization or folder where the entitlement is defined. To view entitlement details on the **Grants** page, they also need the `privilegedaccessmanager.entitlements.get` permission on that ancestor resource.
+
+> **Note:** Project-level administrator permissions alone aren't sufficient to audit inherited grants from ancestor folders or organizations. Without the `privilegedaccessmanager.grants.list` permission on the ancestor resource where the entitlement is defined, inherited grants don't appear on the **Grants for all users** tab.
+
+For more information, see the following guides:
+
+- [Privileged Access Manager permissions and setup](https://docs.cloud.google.com/iam/docs/pam-permissions-and-setup)
+- [Request temporary elevated access with Privileged Access Manager](https://docs.cloud.google.com/iam/docs/pam-request-temporary-elevated-access)
+- [View grants in Privileged Access Manager](https://docs.cloud.google.com/iam/docs/pam-view-grants)
 
 ### Notification preferences customization
 
