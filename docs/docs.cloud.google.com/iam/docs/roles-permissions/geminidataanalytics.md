@@ -39,6 +39,8 @@ This page lists the IAM roles and permissions for Gemini Data Analytics. To sear
 <li><code>geminidataanalytics. locations. chat</code></li>
 <li><code>geminidataanalytics. locations. get</code></li>
 <li><code>geminidataanalytics. locations. list</code></li>
+<li><code>geminidataanalytics. locations. queryData</code></li>
+<li><code>geminidataanalytics. locations. suggestContext</code></li>
 <li><code>geminidataanalytics. locations. useDataEngineeringAgent</code></li>
 <li><code>geminidataanalytics. operations. cancel</code></li>
 <li><code>geminidataanalytics. operations. delete</code></li>
@@ -61,6 +63,8 @@ This page lists the IAM roles and permissions for Gemini Data Analytics. To sear
 <li><code>geminidataanalytics. locations. chat</code></li>
 <li><code>geminidataanalytics. locations. get</code></li>
 <li><code>geminidataanalytics. locations. list</code></li>
+<li><code>geminidataanalytics. locations. queryData</code></li>
+<li><code>geminidataanalytics. locations. suggestContext</code></li>
 <li><code>geminidataanalytics. locations. useDataEngineeringAgent</code></li>
 </ul>
 <p><code>geminidataanalytics. operations. get</code></p>
@@ -74,6 +78,8 @@ This page lists the IAM roles and permissions for Gemini Data Analytics. To sear
 <p>Create access to Gemini Data Analytics resources.</p></td>
 <td><p><code>geminidataanalytics. dataAgents. create</code></p>
 <p><code>geminidataanalytics. locations. chat</code></p>
+<p><code>geminidataanalytics. locations. queryData</code></p>
+<p><code>geminidataanalytics. locations. suggestContext</code></p>
 <p><code>geminidataanalytics. operations. get</code></p></td>
 </tr>
 <tr class="even">
@@ -84,6 +90,8 @@ This page lists the IAM roles and permissions for Gemini Data Analytics. To sear
 <p><code>geminidataanalytics. dataAgents. get</code></p>
 <p><code>geminidataanalytics. dataAgents. list</code></p>
 <p><code>geminidataanalytics. dataAgents. update</code></p>
+<p><code>geminidataanalytics. locations. queryData</code></p>
+<p><code>geminidataanalytics. locations. suggestContext</code></p>
 <p><code>geminidataanalytics. operations. get</code></p></td>
 </tr>
 <tr class="odd">
@@ -99,6 +107,8 @@ This page lists the IAM roles and permissions for Gemini Data Analytics. To sear
 <p><code>geminidataanalytics. dataAgents. update</code></p>
 <p><code>geminidataanalytics. locations. get</code></p>
 <p><code>geminidataanalytics. locations. list</code></p>
+<p><code>geminidataanalytics. locations. queryData</code></p>
+<p><code>geminidataanalytics. locations. suggestContext</code></p>
 <p><code>geminidataanalytics. operations.*</code></p>
 <ul>
 <li><code>geminidataanalytics. operations. cancel</code></li>
@@ -112,6 +122,8 @@ This page lists the IAM roles and permissions for Gemini Data Analytics. To sear
 <p>( <code>roles/ geminidataanalytics.dataAgentStatelessUser</code> )</p>
 <p>Stateless access to Gemini Data Analytics chat.</p></td>
 <td><p><code>geminidataanalytics. locations. chat</code></p>
+<p><code>geminidataanalytics. locations. queryData</code></p>
+<p><code>geminidataanalytics. locations. suggestContext</code></p>
 <p><code>geminidataanalytics. locations. useDataEngineeringAgent</code></p></td>
 </tr>
 <tr class="odd">
@@ -120,7 +132,9 @@ This page lists the IAM roles and permissions for Gemini Data Analytics. To sear
 <p>Chat and View access to Gemini Data Analytics resources.</p></td>
 <td><p><code>geminidataanalytics. dataAgents. chat</code></p>
 <p><code>geminidataanalytics. dataAgents. get</code></p>
-<p><code>geminidataanalytics. dataAgents. list</code></p></td>
+<p><code>geminidataanalytics. dataAgents. list</code></p>
+<p><code>geminidataanalytics. locations. queryData</code></p>
+<p><code>geminidataanalytics. locations. suggestContext</code></p></td>
 </tr>
 <tr class="even">
 <td>Gemini Data Analytics Data Agent Viewer
@@ -133,7 +147,7 @@ This page lists the IAM roles and permissions for Gemini Data Analytics. To sear
 <td>Gemini Data Analytics Query Data User <sup>Beta</sup>
 <p>( <code>roles/ geminidataanalytics.queryDataUser</code> )</p>
 <p>Access to use Gemini Data Analytics query data.</p></td>
-<td></td>
+<td><p><code>geminidataanalytics. locations. queryData</code></p></td>
 </tr>
 </tbody>
 </table>
@@ -328,6 +342,47 @@ This page lists the IAM roles and permissions for Gemini Data Analytics. To sear
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.securityReviewer">Security Reviewer</a> ( <code>roles/ iam.securityReviewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentOwner">Gemini Data Analytics Data Agent Owner</a> ( <code>roles/ geminidataanalytics.dataAgentOwner</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.securityAuditor">Security Auditor</a> ( <code>roles/ iam.securityAuditor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
+</tr>
+<tr class="even">
+<td><code>geminidataanalytics. locations. queryData</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Reader</a> ( <code>roles/ reader</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Viewer (Legacy)</a> ( <code>roles/ viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.studioAdmin">BigQuery Studio Admin</a> ( <code>roles/ bigquery.studioAdmin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.studioUser">BigQuery Studio User</a> ( <code>roles/ bigquery.studioUser</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.admin">Gemini Data Analytics Admin</a> ( <code>roles/ geminidataanalytics.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.viewer">Gemini Data Analytics Viewer</a> ( <code>roles/ geminidataanalytics.viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentCreator">Gemini Data Analytics Data Agent Creator</a> ( <code>roles/ geminidataanalytics.dataAgentCreator</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentEditor">Gemini Data Analytics Data Agent Editor</a> ( <code>roles/ geminidataanalytics.dataAgentEditor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentOwner">Gemini Data Analytics Data Agent Owner</a> ( <code>roles/ geminidataanalytics.dataAgentOwner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentStatelessUser">Gemini Data Analytics Stateless Chat User</a> ( <code>roles/ geminidataanalytics.dataAgentStatelessUser</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentUser">Gemini Data Analytics Data Agent User</a> ( <code>roles/ geminidataanalytics.dataAgentUser</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.queryDataUser">Gemini Data Analytics Query Data User</a> ( <code>roles/ geminidataanalytics.queryDataUser</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.dataScientist">Data Scientist</a> ( <code>roles/ iam.dataScientist</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
+</tr>
+<tr class="odd">
+<td><code>geminidataanalytics. locations. suggestContext</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Reader</a> ( <code>roles/ reader</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Viewer (Legacy)</a> ( <code>roles/ viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.studioAdmin">BigQuery Studio Admin</a> ( <code>roles/ bigquery.studioAdmin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/bigquery#bigquery.studioUser">BigQuery Studio User</a> ( <code>roles/ bigquery.studioUser</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.admin">Gemini Data Analytics Admin</a> ( <code>roles/ geminidataanalytics.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.viewer">Gemini Data Analytics Viewer</a> ( <code>roles/ geminidataanalytics.viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentCreator">Gemini Data Analytics Data Agent Creator</a> ( <code>roles/ geminidataanalytics.dataAgentCreator</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentEditor">Gemini Data Analytics Data Agent Editor</a> ( <code>roles/ geminidataanalytics.dataAgentEditor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentOwner">Gemini Data Analytics Data Agent Owner</a> ( <code>roles/ geminidataanalytics.dataAgentOwner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentStatelessUser">Gemini Data Analytics Stateless Chat User</a> ( <code>roles/ geminidataanalytics.dataAgentStatelessUser</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminidataanalytics#geminidataanalytics.dataAgentUser">Gemini Data Analytics Data Agent User</a> ( <code>roles/ geminidataanalytics.dataAgentUser</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.dataScientist">Data Scientist</a> ( <code>roles/ iam.dataScientist</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
 </tr>
 <tr class="even">

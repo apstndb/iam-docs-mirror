@@ -422,10 +422,6 @@ This page lists the IAM roles and permissions for App Hub. To search through all
 <p><code>cloudasset. assets. exportFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. exportGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. exportGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. exportGameservicesRealms</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. exportGkeBackupRestorePlans</code></p>
@@ -696,10 +692,6 @@ This page lists the IAM roles and permissions for App Hub. To search through all
 <p><code>cloudasset. assets. listFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. listGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. listGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. listGameservicesRealms</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. listGkeBackupRestorePlans</code></p>
@@ -1285,6 +1277,8 @@ This page lists the IAM roles and permissions for App Hub. To search through all
 <li><code>servicehealth.artifacts.list</code></li>
 <li><code>servicehealth.events.get</code></li>
 <li><code>servicehealth.events.list</code></li>
+<li><code>servicehealth.impacts.get</code></li>
+<li><code>servicehealth.impacts.list</code></li>
 <li><code>servicehealth.locations.get</code></li>
 <li><code>servicehealth.locations.list</code></li>
 <li><code>servicehealth. organizationEvents. get</code></li>

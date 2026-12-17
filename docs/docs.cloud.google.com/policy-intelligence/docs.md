@@ -6,6 +6,8 @@ description: A suite of tools to help you understand and manage your policies to
 data_source: docs.cloud.google.com
 ---
 
+![](https://docs.cloud.google.com/_static/clouddocs/images/icons/categories/security-and-identity-color.svg) Security
+
 # Policy Intelligence documentation
 
 Large organizations often have an extensive set of Google Cloud policies to control resources and manage access. Policy Intelligence tools help you understand and manage your policies to proactively improve your security configuration.

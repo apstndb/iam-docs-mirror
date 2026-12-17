@@ -756,6 +756,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>compute. networkEndpointGroups. listTagBindings</code></li>
 <li><code>compute. networkEndpointGroups. use</code></li>
 </ul>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -1632,6 +1637,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>networkservices. endpointPolicies. get</code></li>
 <li><code>networkservices. endpointPolicies. list</code></li>
 <li><code>networkservices. endpointPolicies. update</code></li>
+<li><code>networkservices. extensionBindings. create</code></li>
+<li><code>networkservices. extensionBindings. delete</code></li>
+<li><code>networkservices. extensionBindings. get</code></li>
+<li><code>networkservices. extensionBindings. list</code></li>
+<li><code>networkservices. extensionBindings. update</code></li>
 <li><code>networkservices. gateways. create</code></li>
 <li><code>networkservices. gateways. createTagBinding</code></li>
 <li><code>networkservices. gateways. delete</code></li>
@@ -1710,6 +1720,10 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>networkservices. operations. delete</code></li>
 <li><code>networkservices.operations.get</code></li>
 <li><code>networkservices. operations. list</code></li>
+<li><code>networkservices. producerExtensions. create</code></li>
+<li><code>networkservices. producerExtensions. delete</code></li>
+<li><code>networkservices. producerExtensions. get</code></li>
+<li><code>networkservices. producerExtensions. list</code></li>
 <li><code>networkservices. route_views. get</code></li>
 <li><code>networkservices. route_views. list</code></li>
 <li><code>networkservices. serviceBindings. create</code></li>

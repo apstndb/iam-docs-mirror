@@ -162,7 +162,15 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>designcenter.spaces.get</code></p>
 <p><code>designcenter. spaces. getIamPolicy</code></p>
 <p><code>designcenter.spaces.list</code></p>
-<p><code>geminicloudassist. agents. invoke</code></p>
+<p><code>geminicloudassist.agents.*</code></p>
+<ul>
+<li><code>geminicloudassist. agents. create</code></li>
+<li><code>geminicloudassist. agents. delete</code></li>
+<li><code>geminicloudassist.agents.get</code></li>
+<li><code>geminicloudassist. agents. invoke</code></li>
+<li><code>geminicloudassist.agents.list</code></li>
+<li><code>geminicloudassist. agents. update</code></li>
+</ul>
 <p><code>geminicloudassist. investigationRevisions. delete</code></p>
 <p><code>geminicloudassist. investigationRevisions. get</code></p>
 <p><code>geminicloudassist. investigationRevisions. list</code></p>
@@ -328,7 +336,15 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>designcenter.spaces.get</code></p>
 <p><code>designcenter. spaces. getIamPolicy</code></p>
 <p><code>designcenter.spaces.list</code></p>
-<p><code>geminicloudassist. agents. invoke</code></p>
+<p><code>geminicloudassist.agents.*</code></p>
+<ul>
+<li><code>geminicloudassist. agents. create</code></li>
+<li><code>geminicloudassist. agents. delete</code></li>
+<li><code>geminicloudassist.agents.get</code></li>
+<li><code>geminicloudassist. agents. invoke</code></li>
+<li><code>geminicloudassist.agents.list</code></li>
+<li><code>geminicloudassist. agents. update</code></li>
+</ul>
 <p><code>geminicloudassist. investigationRevisions. delete</code></p>
 <p><code>geminicloudassist. investigationRevisions. get</code></p>
 <p><code>geminicloudassist. investigationRevisions. list</code></p>
@@ -553,10 +569,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. exportFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. exportGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. exportGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. exportGameservicesRealms</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. exportGkeBackupRestorePlans</code></p>
@@ -827,10 +839,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. listFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. listGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. listGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. listGameservicesRealms</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. listGkeBackupRestorePlans</code></p>
@@ -1104,7 +1112,15 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>designcenter.spaces.get</code></p>
 <p><code>designcenter. spaces. getIamPolicy</code></p>
 <p><code>designcenter.spaces.list</code></p>
-<p><code>geminicloudassist. agents. invoke</code></p>
+<p><code>geminicloudassist.agents.*</code></p>
+<ul>
+<li><code>geminicloudassist. agents. create</code></li>
+<li><code>geminicloudassist. agents. delete</code></li>
+<li><code>geminicloudassist.agents.get</code></li>
+<li><code>geminicloudassist. agents. invoke</code></li>
+<li><code>geminicloudassist.agents.list</code></li>
+<li><code>geminicloudassist. agents. update</code></li>
+</ul>
 <p><code>geminicloudassist. instances. explain</code></p>
 <p><code>geminicloudassist. investigations. create</code></p>
 <p><code>geminicloudassist. investigations. list</code></p>
@@ -1210,6 +1226,8 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>designcenter.spaces.get</code></p>
 <p><code>designcenter. spaces. getIamPolicy</code></p>
 <p><code>designcenter.spaces.list</code></p>
+<p><code>geminicloudassist.agents.get</code></p>
+<p><code>geminicloudassist.agents.list</code></p>
 <p><code>geminicloudassist. investigationRevisions. get</code></p>
 <p><code>geminicloudassist. investigationRevisions. list</code></p>
 <p><code>geminicloudassist. investigations. get</code></p>
@@ -1426,10 +1444,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. exportFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. exportGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. exportGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. exportGameservicesRealms</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. exportGkeBackupRestorePlans</code></p>
@@ -1700,10 +1714,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. listFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. listGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. listGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. listGameservicesRealms</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. listGkeBackupRestorePlans</code></p>
@@ -2042,10 +2052,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. exportFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. exportGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. exportGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. exportGameservicesRealms</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. exportGkeBackupRestorePlans</code></p>
@@ -2316,10 +2322,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. listFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. listGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. listGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. listGameservicesRealms</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. listGkeBackupRestorePlans</code></p>
@@ -2637,10 +2639,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. exportFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. exportGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. exportGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. exportGameservicesRealms</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. exportGkeBackupRestorePlans</code></p>
@@ -2911,10 +2909,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. listFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. listGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. listGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. listGameservicesRealms</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. listGkeBackupRestorePlans</code></p>
@@ -3238,10 +3232,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. exportFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. exportGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. exportGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. exportGameservicesRealms</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. exportGkeBackupRestorePlans</code></p>
@@ -3512,10 +3502,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. listFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. listGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. listGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. listGameservicesRealms</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. listGkeBackupRestorePlans</code></p>
@@ -3832,10 +3818,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. exportFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. exportGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. exportGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. exportGameservicesRealms</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. exportGkeBackupRestorePlans</code></p>
@@ -4106,10 +4088,6 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><code>cloudasset. assets. listFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. listGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. listGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. listGameservicesRealms</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. listGkeBackupRestorePlans</code></p>
@@ -4252,6 +4230,40 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 </thead>
 <tbody>
 <tr class="odd">
+<td><code>geminicloudassist. agents. create</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.admin">Gemini Cloud Assist Admin</a> ( <code>roles/ geminicloudassist.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.editor">Gemini Cloud Assist Editor</a> ( <code>roles/ geminicloudassist.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.user">Gemini Cloud Assist User</a> ( <code>roles/ geminicloudassist.user</code> )</p></td>
+</tr>
+<tr class="even">
+<td><code>geminicloudassist. agents. delete</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.admin">Gemini Cloud Assist Admin</a> ( <code>roles/ geminicloudassist.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.editor">Gemini Cloud Assist Editor</a> ( <code>roles/ geminicloudassist.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.user">Gemini Cloud Assist User</a> ( <code>roles/ geminicloudassist.user</code> )</p></td>
+</tr>
+<tr class="odd">
+<td><code>geminicloudassist.agents.get</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Reader</a> ( <code>roles/ reader</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Viewer (Legacy)</a> ( <code>roles/ viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.admin">Gemini Cloud Assist Admin</a> ( <code>roles/ geminicloudassist.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.editor">Gemini Cloud Assist Editor</a> ( <code>roles/ geminicloudassist.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.user">Gemini Cloud Assist User</a> ( <code>roles/ geminicloudassist.user</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.viewer">Gemini Cloud Assist Viewer</a> ( <code>roles/ geminicloudassist.viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
+</tr>
+<tr class="even">
 <td><code>geminicloudassist. agents. invoke</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4280,7 +4292,34 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/chronicle#chronicle.serviceAgent">Chronicle Service Agent</a> ( <code>roles/ chronicle.serviceAgent</code> )</li>
 </ul></td>
 </tr>
+<tr class="odd">
+<td><code>geminicloudassist.agents.list</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Reader</a> ( <code>roles/ reader</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Viewer (Legacy)</a> ( <code>roles/ viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.admin">Gemini Cloud Assist Admin</a> ( <code>roles/ geminicloudassist.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.editor">Gemini Cloud Assist Editor</a> ( <code>roles/ geminicloudassist.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.user">Gemini Cloud Assist User</a> ( <code>roles/ geminicloudassist.user</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.viewer">Gemini Cloud Assist Viewer</a> ( <code>roles/ geminicloudassist.viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.securityAdmin">Security Admin</a> ( <code>roles/ iam.securityAdmin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.securityReviewer">Security Reviewer</a> ( <code>roles/ iam.securityReviewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.securityAuditor">Security Auditor</a> ( <code>roles/ iam.securityAuditor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
+</tr>
 <tr class="even">
+<td><code>geminicloudassist. agents. update</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.admin">Gemini Cloud Assist Admin</a> ( <code>roles/ geminicloudassist.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.editor">Gemini Cloud Assist Editor</a> ( <code>roles/ geminicloudassist.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.user">Gemini Cloud Assist User</a> ( <code>roles/ geminicloudassist.user</code> )</p></td>
+</tr>
+<tr class="odd">
 <td><code>geminicloudassist. instances. explain</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4291,7 +4330,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.user">Gemini Cloud Assist User</a> ( <code>roles/ geminicloudassist.user</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>geminicloudassist. investigationRevisions. create</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4301,7 +4340,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationAdmin">Gemini Cloud Assist Investigation Admin</a> ( <code>roles/ geminicloudassist.investigationAdmin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationEditor">Gemini Cloud Assist Investigation Editor</a> ( <code>roles/ geminicloudassist.investigationEditor</code> )</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>geminicloudassist. investigationRevisions. delete</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4312,7 +4351,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationOwner">Gemini Cloud Assist Investigation Owner</a> ( <code>roles/ geminicloudassist.investigationOwner</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationAdmin">Gemini Cloud Assist Investigation Admin</a> ( <code>roles/ geminicloudassist.investigationAdmin</code> )</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>geminicloudassist. investigationRevisions. get</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4329,7 +4368,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationViewer">Gemini Cloud Assist Investigation Viewer</a> ( <code>roles/ geminicloudassist.investigationViewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>geminicloudassist. investigationRevisions. list</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4349,7 +4388,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.securityAuditor">Security Auditor</a> ( <code>roles/ iam.securityAuditor</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>geminicloudassist. investigationRevisions. run</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4359,7 +4398,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationAdmin">Gemini Cloud Assist Investigation Admin</a> ( <code>roles/ geminicloudassist.investigationAdmin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationEditor">Gemini Cloud Assist Investigation Editor</a> ( <code>roles/ geminicloudassist.investigationEditor</code> )</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>geminicloudassist. investigations. create</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4372,7 +4411,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationCreator">Gemini Cloud Assist Investigation Creator</a> ( <code>roles/ geminicloudassist.investigationCreator</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>geminicloudassist. investigations. delete</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4383,7 +4422,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationOwner">Gemini Cloud Assist Investigation Owner</a> ( <code>roles/ geminicloudassist.investigationOwner</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationAdmin">Gemini Cloud Assist Investigation Admin</a> ( <code>roles/ geminicloudassist.investigationAdmin</code> )</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>geminicloudassist. investigations. get</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4400,7 +4439,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationViewer">Gemini Cloud Assist Investigation Viewer</a> ( <code>roles/ geminicloudassist.investigationViewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>geminicloudassist. investigations. getIamPolicy</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4420,7 +4459,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.securityAuditor">Security Auditor</a> ( <code>roles/ iam.securityAuditor</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>geminicloudassist. investigations. list</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4443,7 +4482,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.securityAuditor">Security Auditor</a> ( <code>roles/ iam.securityAuditor</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>geminicloudassist. investigations. setIamPolicy</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4452,7 +4491,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.securityAdmin">Security Admin</a> ( <code>roles/ iam.securityAdmin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationAdmin">Gemini Cloud Assist Investigation Admin</a> ( <code>roles/ geminicloudassist.investigationAdmin</code> )</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>geminicloudassist. investigations. update</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4462,7 +4501,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationAdmin">Gemini Cloud Assist Investigation Admin</a> ( <code>roles/ geminicloudassist.investigationAdmin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationEditor">Gemini Cloud Assist Investigation Editor</a> ( <code>roles/ geminicloudassist.investigationEditor</code> )</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>geminicloudassist. locations. get</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4489,7 +4528,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/chronicle#chronicle.serviceAgent">Chronicle Service Agent</a> ( <code>roles/ chronicle.serviceAgent</code> )</li>
 </ul></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>geminicloudassist. locations. list</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4519,7 +4558,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/chronicle#chronicle.serviceAgent">Chronicle Service Agent</a> ( <code>roles/ chronicle.serviceAgent</code> )</li>
 </ul></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>geminicloudassist. operations. cancel</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4527,7 +4566,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationAdmin">Gemini Cloud Assist Investigation Admin</a> ( <code>roles/ geminicloudassist.investigationAdmin</code> )</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>geminicloudassist. operations. delete</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4535,7 +4574,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationAdmin">Gemini Cloud Assist Investigation Admin</a> ( <code>roles/ geminicloudassist.investigationAdmin</code> )</p></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>geminicloudassist. operations. get</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -4552,7 +4591,7 @@ This page lists the IAM roles and permissions for Gemini Cloud Assist. To search
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/geminicloudassist#geminicloudassist.investigationViewer">Gemini Cloud Assist Investigation Viewer</a> ( <code>roles/ geminicloudassist.investigationViewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>geminicloudassist. operations. list</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>

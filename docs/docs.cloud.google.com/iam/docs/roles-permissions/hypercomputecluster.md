@@ -167,6 +167,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>compute.instances.delete</code></p>
 <p><code>compute. instances. deleteTagBinding</code></p>
 <p><code>compute.instances.get</code></p>
+<p><code>compute. instances. getShieldedInstanceIdentity</code></p>
 <p><code>compute.instances.list</code></p>
 <p><code>compute. instances. pscInterfaceCreate</code></p>
 <p><code>compute.instances.setLabels</code></p>
@@ -216,6 +217,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>compute.routers.get</code></p>
 <p><code>compute.routers.list</code></p>
 <p><code>compute.routers.update</code></p>
+<p><code>compute.snapshots.useReadOnly</code></p>
 <p><code>compute.storagePools.get</code></p>
 <p><code>compute.storagePools.list</code></p>
 <p><code>compute.storagePools.use</code></p>
@@ -249,6 +251,8 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>container.deployments.list</code></p>
 <p><code>container.jobs.get</code></p>
 <p><code>container.jobs.list</code></p>
+<p><code>container.nodes.get</code></p>
+<p><code>container.nodes.list</code></p>
 <p><code>container.operations.*</code></p>
 <ul>
 <li><code>container.operations.get</code></li>
@@ -256,6 +260,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 </ul>
 <p><code>container.pods.get</code></p>
 <p><code>container.pods.list</code></p>
+<p><code>container.statefulSets.get</code></p>
 <p><code>container.thirdPartyObjects.*</code></p>
 <ul>
 <li><code>container. thirdPartyObjects. create</code></li>

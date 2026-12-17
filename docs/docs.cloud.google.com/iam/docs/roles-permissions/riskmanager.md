@@ -334,10 +334,6 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>cloudasset. assets. exportFirestoreDatabases</code></li>
 <li><code>cloudasset. assets. exportGKEHubFeatures</code></li>
 <li><code>cloudasset. assets. exportGKEHubMemberships</code></li>
-<li><code>cloudasset. assets. exportGameservicesGameServerClusters</code></li>
-<li><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></li>
-<li><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></li>
-<li><code>cloudasset. assets. exportGameservicesRealms</code></li>
 <li><code>cloudasset. assets. exportGkeBackupBackupPlans</code></li>
 <li><code>cloudasset. assets. exportGkeBackupBackups</code></li>
 <li><code>cloudasset. assets. exportGkeBackupRestorePlans</code></li>
@@ -608,10 +604,6 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>cloudasset. assets. listFirestoreDatabases</code></li>
 <li><code>cloudasset. assets. listGKEHubFeatures</code></li>
 <li><code>cloudasset. assets. listGKEHubMemberships</code></li>
-<li><code>cloudasset. assets. listGameservicesGameServerClusters</code></li>
-<li><code>cloudasset. assets. listGameservicesGameServerConfigs</code></li>
-<li><code>cloudasset. assets. listGameservicesGameServerDeployments</code></li>
-<li><code>cloudasset. assets. listGameservicesRealms</code></li>
 <li><code>cloudasset. assets. listGkeBackupBackupPlans</code></li>
 <li><code>cloudasset. assets. listGkeBackupBackups</code></li>
 <li><code>cloudasset. assets. listGkeBackupRestorePlans</code></li>

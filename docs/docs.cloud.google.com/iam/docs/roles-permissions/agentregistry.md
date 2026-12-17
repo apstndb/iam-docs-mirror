@@ -565,6 +565,7 @@ This page lists the IAM roles and permissions for Agent Registry. To search thro
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.serviceAgent">Vertex AI Service Agent</a> ( <code>roles/ aiplatform.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/discoveryengine#discoveryengine.serviceAgent">Discovery Engine Service Agent</a> ( <code>roles/ discoveryengine.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -589,6 +590,7 @@ This page lists the IAM roles and permissions for Agent Registry. To search thro
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.serviceAgent">Vertex AI Service Agent</a> ( <code>roles/ aiplatform.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/discoveryengine#discoveryengine.serviceAgent">Discovery Engine Service Agent</a> ( <code>roles/ discoveryengine.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -643,6 +645,7 @@ This page lists the IAM roles and permissions for Agent Registry. To search thro
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.serviceAgent">Vertex AI Service Agent</a> ( <code>roles/ aiplatform.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/discoveryengine#discoveryengine.serviceAgent">Discovery Engine Service Agent</a> ( <code>roles/ discoveryengine.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -668,6 +671,7 @@ This page lists the IAM roles and permissions for Agent Registry. To search thro
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.serviceAgent">Vertex AI Service Agent</a> ( <code>roles/ aiplatform.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/discoveryengine#discoveryengine.serviceAgent">Discovery Engine Service Agent</a> ( <code>roles/ discoveryengine.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -745,6 +749,7 @@ This page lists the IAM roles and permissions for Agent Registry. To search thro
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.serviceAgent">Vertex AI Service Agent</a> ( <code>roles/ aiplatform.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/discoveryengine#discoveryengine.serviceAgent">Discovery Engine Service Agent</a> ( <code>roles/ discoveryengine.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -817,6 +822,7 @@ This page lists the IAM roles and permissions for Agent Registry. To search thro
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.serviceAgent">Vertex AI Service Agent</a> ( <code>roles/ aiplatform.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -833,6 +839,7 @@ This page lists the IAM roles and permissions for Agent Registry. To search thro
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.serviceAgent">Vertex AI Service Agent</a> ( <code>roles/ aiplatform.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -854,6 +861,7 @@ This page lists the IAM roles and permissions for Agent Registry. To search thro
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.serviceAgent">Vertex AI Service Agent</a> ( <code>roles/ aiplatform.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -887,6 +895,7 @@ This page lists the IAM roles and permissions for Agent Registry. To search thro
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.serviceAgent">Vertex AI Service Agent</a> ( <code>roles/ aiplatform.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">

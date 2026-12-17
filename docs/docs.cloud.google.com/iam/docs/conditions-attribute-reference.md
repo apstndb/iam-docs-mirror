@@ -1570,7 +1570,6 @@ IAM provides the following API attribute:
 <li>API Gateway</li>
 <li>AutoML</li>
 <li>Certificate Authority Service</li>
-<li>Cloud Run functions</li>
 <li>Cloud Healthcare API</li>
 <li>Cloud Key Management Service</li>
 <li>Cloud Runtime Configuration API</li>

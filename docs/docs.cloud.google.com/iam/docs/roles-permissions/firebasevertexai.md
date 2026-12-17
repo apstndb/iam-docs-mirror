@@ -1,7 +1,7 @@
 ---
 name: documents/docs.cloud.google.com/iam/docs/roles-permissions/firebasevertexai
 uri: https://docs.cloud.google.com/iam/docs/roles-permissions/firebasevertexai
-title: Firebase AI Logic roles and permissions
+title: Firebase AI&nbsp;Logic roles and permissions
 description: Fine-grained access control and visibility for centrally managing cloud resources.
 data_source: docs.cloud.google.com
 ---

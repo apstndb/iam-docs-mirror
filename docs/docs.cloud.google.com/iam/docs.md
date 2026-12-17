@@ -6,6 +6,8 @@ description: Fine-grained access control and visibility for centrally managing c
 data_source: docs.cloud.google.com
 ---
 
+![](https://docs.cloud.google.com/_static/clouddocs/images/icons/categories/security-and-identity-color.svg) Security
+
 # Identity and Access Management documentation
 
 Identity and Access Management (IAM) lets you create and manage permissions for Google Cloud resources. IAM unifies access control for Google Cloud services into a single system and presents a consistent set of operations.

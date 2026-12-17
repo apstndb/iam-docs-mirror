@@ -297,10 +297,6 @@ This page lists the IAM roles and permissions for Cloud Hub. To search through a
 <li><code>cloudasset. assets. exportFirestoreDatabases</code></li>
 <li><code>cloudasset. assets. exportGKEHubFeatures</code></li>
 <li><code>cloudasset. assets. exportGKEHubMemberships</code></li>
-<li><code>cloudasset. assets. exportGameservicesGameServerClusters</code></li>
-<li><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></li>
-<li><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></li>
-<li><code>cloudasset. assets. exportGameservicesRealms</code></li>
 <li><code>cloudasset. assets. exportGkeBackupBackupPlans</code></li>
 <li><code>cloudasset. assets. exportGkeBackupBackups</code></li>
 <li><code>cloudasset. assets. exportGkeBackupRestorePlans</code></li>
@@ -571,10 +567,6 @@ This page lists the IAM roles and permissions for Cloud Hub. To search through a
 <li><code>cloudasset. assets. listFirestoreDatabases</code></li>
 <li><code>cloudasset. assets. listGKEHubFeatures</code></li>
 <li><code>cloudasset. assets. listGKEHubMemberships</code></li>
-<li><code>cloudasset. assets. listGameservicesGameServerClusters</code></li>
-<li><code>cloudasset. assets. listGameservicesGameServerConfigs</code></li>
-<li><code>cloudasset. assets. listGameservicesGameServerDeployments</code></li>
-<li><code>cloudasset. assets. listGameservicesRealms</code></li>
 <li><code>cloudasset. assets. listGkeBackupBackupPlans</code></li>
 <li><code>cloudasset. assets. listGkeBackupBackups</code></li>
 <li><code>cloudasset. assets. listGkeBackupRestorePlans</code></li>
@@ -857,13 +849,13 @@ This page lists the IAM roles and permissions for Cloud Hub. To search through a
 <p><code>logging.views.get</code></p>
 <p><code>logging.views.getIamPolicy</code></p>
 <p><code>logging.views.list</code></p>
-<p><code>maintenance.*</code></p>
+<p><code>maintenance.locations.*</code></p>
 <ul>
 <li><code>maintenance.locations.get</code></li>
 <li><code>maintenance.locations.list</code></li>
-<li><code>maintenance. resourceMaintenances. get</code></li>
-<li><code>maintenance. resourceMaintenances. list</code></li>
 </ul>
+<p><code>maintenance. resourceMaintenances. get</code></p>
+<p><code>maintenance. resourceMaintenances. list</code></p>
 <p><code>monitoring.alertPolicies.get</code></p>
 <p><code>monitoring.alertPolicies.list</code></p>
 <p><code>monitoring. alertPolicies. listEffectiveTags</code></p>
@@ -1245,6 +1237,8 @@ This page lists the IAM roles and permissions for Cloud Hub. To search through a
 <li><code>servicehealth.artifacts.list</code></li>
 <li><code>servicehealth.events.get</code></li>
 <li><code>servicehealth.events.list</code></li>
+<li><code>servicehealth.impacts.get</code></li>
+<li><code>servicehealth.impacts.list</code></li>
 <li><code>servicehealth.locations.get</code></li>
 <li><code>servicehealth.locations.list</code></li>
 <li><code>servicehealth. organizationEvents. get</code></li>

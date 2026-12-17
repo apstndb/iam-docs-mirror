@@ -222,12 +222,16 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>artifactregistry. repositories. downloadArtifacts</code></p>
 <p><code>artifactregistry. repositories. get</code></p>
 <p><code>artifactregistry. repositories. uploadArtifacts</code></p>
+<p><code>cloudsecuritycompliance. frameworks. get</code></p>
+<p><code>cloudsecuritycompliance. frameworks. list</code></p>
 <p><code>config.deployments.create</code></p>
 <p><code>config.deployments.delete</code></p>
 <p><code>config.deployments.get</code></p>
 <p><code>config.deployments.getState</code></p>
 <p><code>config.deployments.update</code></p>
+<p><code>config.operations.cancel</code></p>
 <p><code>config.operations.get</code></p>
+<p><code>config.operations.list</code></p>
 <p><code>config.revisions.get</code></p>
 <p><code>designcenter. applicationTemplateRevisions. get</code></p>
 <p><code>designcenter. applicationTemplates. get</code></p>

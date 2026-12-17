@@ -262,6 +262,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/discoveryengine#discoveryengine.serviceAgent">Discovery Engine Service Agent</a> ( <code>roles/ discoveryengine.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -283,6 +284,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/discoveryengine#discoveryengine.serviceAgent">Discovery Engine Service Agent</a> ( <code>roles/ discoveryengine.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">

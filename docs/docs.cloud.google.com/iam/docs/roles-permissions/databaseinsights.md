@@ -457,6 +457,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>datastore.operations.list</code></p>
 <p><code>discoveryengine. collections. get</code></p>
 <p><code>discoveryengine. dataConnectors. acquireAccessToken</code></p>
+<p><code>discoveryengine. dataConnectors. executeAction</code></p>
 <p><code>discoveryengine. dataConnectors. get</code></p>
 <p><code>logging.logEntries.create</code></p>
 <p><code>logging.logEntries.list</code></p>

@@ -612,9 +612,14 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>containeranalysis. occurrences. list</code></p>
 <p><code>containeranalysis. occurrences. update</code></p>
 <p><code>developerconnect. connections. get</code></p>
+<p><code>developerconnect. connections. httpProxyRead</code></p>
+<p><code>developerconnect. connections. httpProxyWrite</code></p>
 <p><code>developerconnect. gitRepositoryLinks. fetchReadToken</code></p>
 <p><code>developerconnect. gitRepositoryLinks. fetchReadWriteToken</code></p>
 <p><code>developerconnect. gitRepositoryLinks. get</code></p>
+<p><code>developerconnect. gitRepositoryLinks. list</code></p>
+<p><code>developerconnect. gitRepositoryLinks. use</code></p>
+<p><code>developerconnect. operations. get</code></p>
 <p><code>iam.serviceAccounts.get</code></p>
 <p><code>iam. serviceAccounts. getAccessToken</code></p>
 <p><code>iam. serviceAccounts. getOpenIdToken</code></p>

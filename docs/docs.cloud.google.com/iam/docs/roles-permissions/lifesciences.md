@@ -514,6 +514,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>compute. networkEndpointGroups. listTagBindings</code></li>
 <li><code>compute. networkEndpointGroups. use</code></li>
 </ul>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -1139,6 +1144,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>compute. networkEndpointGroups. listEffectiveTags</code></li>
 <li><code>compute. networkEndpointGroups. listTagBindings</code></li>
 <li><code>compute. networkEndpointGroups. use</code></li>
+</ul>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
 </ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>

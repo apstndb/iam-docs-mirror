@@ -6,11 +6,17 @@ description: Fine-grained access control and visibility for centrally managing c
 data_source: docs.cloud.google.com
 ---
 
-This page lists the quotas and limits that apply to Identity and Access Management (IAM). Both quotas and limits can restrict the number of requests that you can send or the number of resources that you can create. Limits can also restrict a resource's attributes, such as the length of the resource's identifier.
+Identity and Access Management (IAM) uses quotas and system limits to help maintain fairness and reduce spikes in resource use. Quotas and system limits restrict how much of a resource your Google Cloud projects, folders, and organizations can use.
+
+*Quotas* have default values, but you can typically request adjustments. *System limits* are fixed values that can't be changed.
+
+In most cases, if you try to use more of a resource than its quota or system limit allows, the system blocks access, and your task fails.
+
+For more information about quotas and system limits, see the [Cloud Quotas overview](https://docs.cloud.google.com/docs/quotas/overview) .
+
+IAM system limits can also restrict resource attributes, such as the length of a resource's identifier.
 
 If a quota is too low to meet your needs, you can use the Google Cloud console to [request a quota adjustment](https://docs.cloud.google.com/docs/quotas/help/request_increase) for your project. If the Google Cloud console does not let you request a change for a specific quota, [contact Google Cloud support](https://docs.cloud.google.com/support/docs) .
-
-Limits cannot be changed.
 
 ## Quotas
 

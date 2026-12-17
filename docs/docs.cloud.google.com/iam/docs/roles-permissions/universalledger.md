@@ -23,7 +23,7 @@ This page lists the IAM roles and permissions for Universal Ledger. To search th
 </thead>
 <tbody>
 <tr class="odd">
-<td>Universal Ledger Admin <sup>Beta</sup>
+<td>Universal Ledger Admin
 <p>( <code>roles/ universalledger.admin</code> )</p>
 <p>Grants access to endpoints and networks, including the ability to submit transactions. Currently, this role has the same permissions as the Universal Ledger Editor role.</p></td>
 <td><p><code>universalledger.*</code></p>
@@ -37,7 +37,7 @@ This page lists the IAM roles and permissions for Universal Ledger. To search th
 </ul></td>
 </tr>
 <tr class="even">
-<td>Universal Ledger Editor <sup>Beta</sup>
+<td>Universal Ledger Editor
 <p>( <code>roles/ universalledger.editor</code> )</p>
 <p>Grants access to endpoints and networks, including the ability to submit transactions.</p></td>
 <td><p><code>universalledger.*</code></p>
@@ -51,7 +51,7 @@ This page lists the IAM roles and permissions for Universal Ledger. To search th
 </ul></td>
 </tr>
 <tr class="odd">
-<td>Universal Ledger Viewer <sup>Beta</sup>
+<td>Universal Ledger Viewer
 <p>( <code>roles/ universalledger.viewer</code> )</p>
 <p>Grants the ability to view endpoints, and query the network via an endpoint.</p></td>
 <td><p><code>universalledger.endpoints.get</code></p>
@@ -64,7 +64,7 @@ This page lists the IAM roles and permissions for Universal Ledger. To search th
 </ul></td>
 </tr>
 <tr class="even">
-<td>Universal Ledger Endpoint Viewer <sup>Beta</sup>
+<td>Universal Ledger Endpoint Viewer
 <p>( <code>roles/ universalledger.endpointViewer</code> )</p>
 <p>Grants the ability to read the endpoints for a given project.</p></td>
 <td><p><code>universalledger.endpoints.get</code></p>
@@ -76,7 +76,7 @@ This page lists the IAM roles and permissions for Universal Ledger. To search th
 </ul></td>
 </tr>
 <tr class="odd">
-<td>Universal Ledger Network User <sup>Beta</sup>
+<td>Universal Ledger Network User
 <p>( <code>roles/ universalledger.networkUser</code> )</p>
 <p>Grants full access to the GCUL Network, including the ability to send transactions.</p></td>
 <td><p><code>universalledger.*</code></p>
@@ -90,7 +90,7 @@ This page lists the IAM roles and permissions for Universal Ledger. To search th
 </ul></td>
 </tr>
 <tr class="even">
-<td>Universal Ledger Network Viewer <sup>Beta</sup>
+<td>Universal Ledger Network Viewer
 <p>( <code>roles/ universalledger.networkViewer</code> )</p>
 <p>Grants the ability to retrieve a specific endpoint and query the network with it.</p></td>
 <td><p><code>universalledger.endpoints.get</code></p>

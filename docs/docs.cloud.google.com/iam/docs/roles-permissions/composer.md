@@ -1153,10 +1153,13 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>appengine.instances.get</code></li>
 <li><code>appengine.instances.list</code></li>
 </ul>
-<p><code>appengine.memcache.addKey</code></p>
-<p><code>appengine.memcache.flush</code></p>
-<p><code>appengine.memcache.get</code></p>
-<p><code>appengine.memcache.update</code></p>
+<p><code>appengine.memcache.*</code></p>
+<ul>
+<li><code>appengine.memcache.addKey</code></li>
+<li><code>appengine.memcache.flush</code></li>
+<li><code>appengine.memcache.get</code></li>
+<li><code>appengine.memcache.update</code></li>
+</ul>
 <p><code>appengine.operations.*</code></p>
 <ul>
 <li><code>appengine.operations.get</code></li>
@@ -1170,12 +1173,15 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>appengine.services.list</code></li>
 <li><code>appengine.services.update</code></li>
 </ul>
-<p><code>appengine.versions.create</code></p>
-<p><code>appengine.versions.delete</code></p>
-<p><code>appengine. versions. exportAppImage</code></p>
-<p><code>appengine.versions.get</code></p>
-<p><code>appengine.versions.list</code></p>
-<p><code>appengine.versions.update</code></p>
+<p><code>appengine.versions.*</code></p>
+<ul>
+<li><code>appengine.versions.create</code></li>
+<li><code>appengine.versions.delete</code></li>
+<li><code>appengine. versions. exportAppImage</code></li>
+<li><code>appengine.versions.get</code></li>
+<li><code>appengine.versions.list</code></li>
+<li><code>appengine.versions.update</code></li>
+</ul>
 <p><code>artifactregistry. projectsettings. get</code></p>
 <p><code>artifactregistry. repositories. create</code></p>
 <p><code>artifactregistry. repositories. delete</code></p>
@@ -1856,6 +1862,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>compute. networkEndpointGroups. listEffectiveTags</code></li>
 <li><code>compute. networkEndpointGroups. listTagBindings</code></li>
 <li><code>compute. networkEndpointGroups. use</code></li>
+</ul>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
 </ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
@@ -3338,6 +3349,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>networkservices. endpointPolicies. get</code></li>
 <li><code>networkservices. endpointPolicies. list</code></li>
 <li><code>networkservices. endpointPolicies. update</code></li>
+<li><code>networkservices. extensionBindings. create</code></li>
+<li><code>networkservices. extensionBindings. delete</code></li>
+<li><code>networkservices. extensionBindings. get</code></li>
+<li><code>networkservices. extensionBindings. list</code></li>
+<li><code>networkservices. extensionBindings. update</code></li>
 <li><code>networkservices. gateways. create</code></li>
 <li><code>networkservices. gateways. createTagBinding</code></li>
 <li><code>networkservices. gateways. delete</code></li>
@@ -3416,6 +3432,10 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>networkservices. operations. delete</code></li>
 <li><code>networkservices.operations.get</code></li>
 <li><code>networkservices. operations. list</code></li>
+<li><code>networkservices. producerExtensions. create</code></li>
+<li><code>networkservices. producerExtensions. delete</code></li>
+<li><code>networkservices. producerExtensions. get</code></li>
+<li><code>networkservices. producerExtensions. list</code></li>
 <li><code>networkservices. route_views. get</code></li>
 <li><code>networkservices. route_views. list</code></li>
 <li><code>networkservices. serviceBindings. create</code></li>

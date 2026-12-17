@@ -734,6 +734,8 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>ces.appVersions.list</code></p>
 <p><code>ces.apps.get</code></p>
 <p><code>ces.apps.list</code></p>
+<p><code>ces.apps.listEffectiveTags</code></p>
+<p><code>ces.apps.listTagBindings</code></p>
 <p><code>ces.changelogs.*</code></p>
 <ul>
 <li><code>ces.changelogs.get</code></li>

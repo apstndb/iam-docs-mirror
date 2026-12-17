@@ -231,10 +231,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform. agentExamples. update</code></li>
 </ul>
 <p><code>aiplatform.agents.create</code></p>
-<p><code>aiplatform.agents.delete</code></p>
-<p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.list</code></p>
-<p><code>aiplatform.agents.update</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform. analyzedInvocations.*</code></p>
 <ul>
 <li><code>aiplatform. analyzedInvocations. get</code></li>
@@ -278,6 +275,12 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.artifacts.list</code></li>
 <li><code>aiplatform.artifacts.update</code></li>
 </ul>
+<p><code>aiplatform.backtests.*</code></p>
+<ul>
+<li><code>aiplatform.backtests.create</code></li>
+<li><code>aiplatform.backtests.get</code></li>
+<li><code>aiplatform.backtests.list</code></li>
+</ul>
 <p><code>aiplatform. batchPredictionJobs.*</code></p>
 <ul>
 <li><code>aiplatform. batchPredictionJobs. cancel</code></li>
@@ -298,6 +301,14 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.cachedContents.get</code></li>
 <li><code>aiplatform.cachedContents.list</code></li>
 <li><code>aiplatform. cachedContents. update</code></li>
+</ul>
+<p><code>aiplatform.claudeFiles.*</code></p>
+<ul>
+<li><code>aiplatform.claudeFiles.create</code></li>
+<li><code>aiplatform.claudeFiles.delete</code></li>
+<li><code>aiplatform. claudeFiles. download</code></li>
+<li><code>aiplatform.claudeFiles.get</code></li>
+<li><code>aiplatform.claudeFiles.list</code></li>
 </ul>
 <p><code>aiplatform.consents.*</code></p>
 <ul>
@@ -398,11 +409,13 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.endpoints.delete</code></li>
 <li><code>aiplatform.endpoints.deploy</code></li>
 <li><code>aiplatform.endpoints.explain</code></li>
+<li><code>aiplatform. endpoints. fetchPublisherModelConfig</code></li>
 <li><code>aiplatform.endpoints.get</code></li>
 <li><code>aiplatform. endpoints. getIamPolicy</code></li>
 <li><code>aiplatform.endpoints.list</code></li>
 <li><code>aiplatform.endpoints.predict</code></li>
 <li><code>aiplatform. endpoints. setIamPolicy</code></li>
+<li><code>aiplatform. endpoints. setPublisherModelConfig</code></li>
 <li><code>aiplatform.endpoints.undeploy</code></li>
 <li><code>aiplatform.endpoints.update</code></li>
 </ul>
@@ -637,6 +650,14 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.memories.retrieve</code></li>
 <li><code>aiplatform.memories.update</code></li>
 </ul>
+<p><code>aiplatform.memoryBanks.*</code></p>
+<ul>
+<li><code>aiplatform.memoryBanks.create</code></li>
+<li><code>aiplatform.memoryBanks.delete</code></li>
+<li><code>aiplatform.memoryBanks.get</code></li>
+<li><code>aiplatform.memoryBanks.list</code></li>
+<li><code>aiplatform.memoryBanks.update</code></li>
+</ul>
 <p><code>aiplatform.memoryRevisions.*</code></p>
 <ul>
 <li><code>aiplatform.memoryRevisions.get</code></li>
@@ -841,6 +862,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform. reasoningEngines. setIamPolicy</code></li>
 <li><code>aiplatform. reasoningEngines. update</code></li>
 </ul>
+<p><code>aiplatform.responses.*</code></p>
+<ul>
+<li><code>aiplatform.responses.delete</code></li>
+<li><code>aiplatform.responses.get</code></li>
+</ul>
 <p><code>aiplatform. sandboxEnvironments.*</code></p>
 <ul>
 <li><code>aiplatform. sandboxEnvironments. create</code></li>
@@ -899,15 +925,6 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform.studies.get</code></li>
 <li><code>aiplatform.studies.list</code></li>
 <li><code>aiplatform.studies.update</code></li>
-</ul>
-<p><code>aiplatform.tasks.*</code></p>
-<ul>
-<li><code>aiplatform.tasks.cancel</code></li>
-<li><code>aiplatform.tasks.create</code></li>
-<li><code>aiplatform.tasks.delete</code></li>
-<li><code>aiplatform.tasks.get</code></li>
-<li><code>aiplatform.tasks.list</code></li>
-<li><code>aiplatform.tasks.update</code></li>
 </ul>
 <p><code>aiplatform. tensorboardExperiments.*</code></p>
 <ul>
@@ -974,6 +991,13 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><code>aiplatform. tuningJobs. optimizePrompt</code></li>
 <li><code>aiplatform. tuningJobs. validateReinforcementTuningReward</code></li>
 <li><code>aiplatform. tuningJobs. vertexTune</code></li>
+</ul>
+<p><code>aiplatform.voices.*</code></p>
+<ul>
+<li><code>aiplatform.voices.create</code></li>
+<li><code>aiplatform.voices.delete</code></li>
+<li><code>aiplatform.voices.get</code></li>
+<li><code>aiplatform.voices.list</code></li>
 </ul>
 <p><code>artifactregistry.*</code></p>
 <ul>

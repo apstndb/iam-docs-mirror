@@ -47,6 +47,8 @@ This page lists the IAM roles and permissions for Managed Service for Apache Spa
 <li><code>compute.regions.get</code></li>
 <li><code>compute.regions.list</code></li>
 </ul>
+<p><code>compute.subnetworks.get</code></p>
+<p><code>compute.subnetworks.list</code></p>
 <p><code>compute.zones.*</code></p>
 <ul>
 <li><code>compute.zones.get</code></li>
@@ -179,7 +181,9 @@ This page lists the IAM roles and permissions for Managed Service for Apache Spa
 <li><code>dataprocrm.workloads.list</code></li>
 </ul>
 <p><code>resourcemanager.projects.get</code></p>
-<p><code>resourcemanager.projects.list</code></p></td>
+<p><code>resourcemanager.projects.list</code></p>
+<p><code>serviceusage.services.get</code></p>
+<p><code>serviceusage.services.list</code></p></td>
 </tr>
 <tr class="even">
 <td>Dataproc Editor
@@ -210,6 +214,8 @@ This page lists the IAM roles and permissions for Managed Service for Apache Spa
 <li><code>compute.regions.get</code></li>
 <li><code>compute.regions.list</code></li>
 </ul>
+<p><code>compute.subnetworks.get</code></p>
+<p><code>compute.subnetworks.list</code></p>
 <p><code>compute.zones.*</code></p>
 <ul>
 <li><code>compute.zones.get</code></li>
@@ -322,7 +328,9 @@ This page lists the IAM roles and permissions for Managed Service for Apache Spa
 <li><code>dataprocrm.workloads.list</code></li>
 </ul>
 <p><code>resourcemanager.projects.get</code></p>
-<p><code>resourcemanager.projects.list</code></p></td>
+<p><code>resourcemanager.projects.list</code></p>
+<p><code>serviceusage.services.get</code></p>
+<p><code>serviceusage.services.list</code></p></td>
 </tr>
 <tr class="odd">
 <td>Dataproc Viewer
@@ -456,12 +464,16 @@ This page lists the IAM roles and permissions for Managed Service for Apache Spa
 </ul>
 <p><code>cloudkms.operations.get</code></p>
 <p><code>cloudkms. projects. showEffectiveAutokeyConfig</code></p>
+<p><code>compute.networks.get</code></p>
+<p><code>compute.networks.list</code></p>
 <p><code>compute.projects.get</code></p>
 <p><code>compute.regions.*</code></p>
 <ul>
 <li><code>compute.regions.get</code></li>
 <li><code>compute.regions.list</code></li>
 </ul>
+<p><code>compute.subnetworks.get</code></p>
+<p><code>compute.subnetworks.list</code></p>
 <p><code>compute.zones.*</code></p>
 <ul>
 <li><code>compute.zones.get</code></li>
@@ -521,7 +533,9 @@ This page lists the IAM roles and permissions for Managed Service for Apache Spa
 <li><code>dataprocrm.workloads.list</code></li>
 </ul>
 <p><code>resourcemanager.projects.get</code></p>
-<p><code>resourcemanager.projects.list</code></p></td>
+<p><code>resourcemanager.projects.list</code></p>
+<p><code>serviceusage.services.get</code></p>
+<p><code>serviceusage.services.list</code></p></td>
 </tr>
 <tr class="even">
 <td>Dataproc Serverless Node.

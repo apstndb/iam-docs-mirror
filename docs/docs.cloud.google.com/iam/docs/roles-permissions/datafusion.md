@@ -590,6 +590,11 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>compute. networkAttachments. listEffectiveTags</code></p>
 <p><code>compute. networkAttachments. listTagBindings</code></p>
 <p><code>compute. networkAttachments. update</code></p>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -970,6 +975,8 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>networkservices. authzExtensions. list</code></p>
 <p><code>networkservices. endpointPolicies. get</code></p>
 <p><code>networkservices. endpointPolicies. list</code></p>
+<p><code>networkservices. extensionBindings. get</code></p>
+<p><code>networkservices. extensionBindings. list</code></p>
 <p><code>networkservices.gateways.get</code></p>
 <p><code>networkservices.gateways.list</code></p>
 <p><code>networkservices. googleTagGatewayPolicies. get</code></p>
@@ -997,6 +1004,8 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>networkservices.meshes.list</code></p>
 <p><code>networkservices.operations.get</code></p>
 <p><code>networkservices. operations. list</code></p>
+<p><code>networkservices. producerExtensions. get</code></p>
+<p><code>networkservices. producerExtensions. list</code></p>
 <p><code>networkservices.route_views.*</code></p>
 <ul>
 <li><code>networkservices. route_views. get</code></li>

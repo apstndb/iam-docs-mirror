@@ -363,6 +363,10 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><code>certificatemanager. trustconfigs. deleteTagBinding</code></p>
 <p><code>certificatemanager. trustconfigs. listEffectiveTags</code></p>
 <p><code>certificatemanager. trustconfigs. listTagBindings</code></p>
+<p><code>ces.apps.createTagBinding</code></p>
+<p><code>ces.apps.deleteTagBinding</code></p>
+<p><code>ces.apps.listEffectiveTags</code></p>
+<p><code>ces.apps.listTagBindings</code></p>
 <p><code>clouddeploy. deliveryPipelines. createTagBinding</code></p>
 <p><code>clouddeploy. deliveryPipelines. deleteTagBinding</code></p>
 <p><code>clouddeploy. deliveryPipelines. listEffectiveTags</code></p>
@@ -651,6 +655,14 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><code>config. previews. deleteTagBinding</code></p>
 <p><code>config. previews. listEffectiveTags</code></p>
 <p><code>config. previews. listTagBindings</code></p>
+<p><code>configdelivery. fleetPackages. createTagBinding</code></p>
+<p><code>configdelivery. fleetPackages. deleteTagBinding</code></p>
+<p><code>configdelivery. fleetPackages. listEffectiveTags</code></p>
+<p><code>configdelivery. fleetPackages. listTagBindings</code></p>
+<p><code>configdelivery. resourceBundles. createTagBinding</code></p>
+<p><code>configdelivery. resourceBundles. deleteTagBinding</code></p>
+<p><code>configdelivery. resourceBundles. listEffectiveTags</code></p>
+<p><code>configdelivery. resourceBundles. listTagBindings</code></p>
 <p><code>container. clusters. createTagBinding</code></p>
 <p><code>container. clusters. deleteTagBinding</code></p>
 <p><code>container. clusters. listEffectiveTags</code></p>
@@ -738,6 +750,25 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><code>eventarc. triggers. deleteTagBinding</code></p>
 <p><code>eventarc. triggers. listEffectiveTags</code></p>
 <p><code>eventarc. triggers. listTagBindings</code></p>
+<p><code>faulttesting. exclusionWindows.*</code></p>
+<ul>
+<li><code>faulttesting. exclusionWindows. createTagBinding</code></li>
+<li><code>faulttesting. exclusionWindows. deleteTagBinding</code></li>
+<li><code>faulttesting. exclusionWindows. listEffectiveTags</code></li>
+<li><code>faulttesting. exclusionWindows. listTagBindings</code></li>
+</ul>
+<p><code>faulttesting. experimentTemplates. createTagBinding</code></p>
+<p><code>faulttesting. experimentTemplates. deleteTagBinding</code></p>
+<p><code>faulttesting. experimentTemplates. listEffectiveTags</code></p>
+<p><code>faulttesting. experimentTemplates. listTagBindings</code></p>
+<p><code>faulttesting. experiments. createTagBinding</code></p>
+<p><code>faulttesting. experiments. deleteTagBinding</code></p>
+<p><code>faulttesting. experiments. listEffectiveTags</code></p>
+<p><code>faulttesting. experiments. listTagBindings</code></p>
+<p><code>faulttesting. validations. createTagBinding</code></p>
+<p><code>faulttesting. validations. deleteTagBinding</code></p>
+<p><code>faulttesting. validations. listEffectiveTags</code></p>
+<p><code>faulttesting. validations. listTagBindings</code></p>
 <p><code>file.backups.createTagBinding</code></p>
 <p><code>file.backups.deleteTagBinding</code></p>
 <p><code>file.backups.listEffectiveTags</code></p>
@@ -1004,6 +1035,14 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><code>secretmanager. secrets. deleteTagBinding</code></p>
 <p><code>secretmanager. secrets. listEffectiveTags</code></p>
 <p><code>secretmanager. secrets. listTagBindings</code></p>
+<p><code>securesourcemanager. instances. createTagBinding</code></p>
+<p><code>securesourcemanager. instances. deleteTagBinding</code></p>
+<p><code>securesourcemanager. instances. listEffectiveTags</code></p>
+<p><code>securesourcemanager. instances. listTagBindings</code></p>
+<p><code>securesourcemanager. repositories. createTagBinding</code></p>
+<p><code>securesourcemanager. repositories. deleteTagBinding</code></p>
+<p><code>securesourcemanager. repositories. listEffectiveTags</code></p>
+<p><code>securesourcemanager. repositories. listTagBindings</code></p>
 <p><code>spanner. instances. createTagBinding</code></p>
 <p><code>spanner. instances. deleteTagBinding</code></p>
 <p><code>spanner. instances. listEffectiveTags</code></p>
@@ -1127,6 +1166,8 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><code>certificatemanager. dnsauthorizations. listTagBindings</code></p>
 <p><code>certificatemanager. trustconfigs. listEffectiveTags</code></p>
 <p><code>certificatemanager. trustconfigs. listTagBindings</code></p>
+<p><code>ces.apps.listEffectiveTags</code></p>
+<p><code>ces.apps.listTagBindings</code></p>
 <p><code>clouddeploy. deliveryPipelines. listEffectiveTags</code></p>
 <p><code>clouddeploy. deliveryPipelines. listTagBindings</code></p>
 <p><code>clouddeploy. targets. listEffectiveTags</code></p>
@@ -1271,6 +1312,10 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><code>config. deployments. listTagBindings</code></p>
 <p><code>config. previews. listEffectiveTags</code></p>
 <p><code>config. previews. listTagBindings</code></p>
+<p><code>configdelivery. fleetPackages. listEffectiveTags</code></p>
+<p><code>configdelivery. fleetPackages. listTagBindings</code></p>
+<p><code>configdelivery. resourceBundles. listEffectiveTags</code></p>
+<p><code>configdelivery. resourceBundles. listTagBindings</code></p>
 <p><code>container. clusters. listEffectiveTags</code></p>
 <p><code>container. clusters. listTagBindings</code></p>
 <p><code>dataflow. jobs. listEffectiveTags</code></p>
@@ -1313,6 +1358,14 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><code>eventarc. channels. listTagBindings</code></p>
 <p><code>eventarc. triggers. listEffectiveTags</code></p>
 <p><code>eventarc. triggers. listTagBindings</code></p>
+<p><code>faulttesting. exclusionWindows. listEffectiveTags</code></p>
+<p><code>faulttesting. exclusionWindows. listTagBindings</code></p>
+<p><code>faulttesting. experimentTemplates. listEffectiveTags</code></p>
+<p><code>faulttesting. experimentTemplates. listTagBindings</code></p>
+<p><code>faulttesting. experiments. listEffectiveTags</code></p>
+<p><code>faulttesting. experiments. listTagBindings</code></p>
+<p><code>faulttesting. validations. listEffectiveTags</code></p>
+<p><code>faulttesting. validations. listTagBindings</code></p>
 <p><code>file.backups.listEffectiveTags</code></p>
 <p><code>file.backups.listTagBindings</code></p>
 <p><code>file. instances. listEffectiveTags</code></p>
@@ -1440,6 +1493,10 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><code>run.services.listTagBindings</code></p>
 <p><code>secretmanager. secrets. listEffectiveTags</code></p>
 <p><code>secretmanager. secrets. listTagBindings</code></p>
+<p><code>securesourcemanager. instances. listEffectiveTags</code></p>
+<p><code>securesourcemanager. instances. listTagBindings</code></p>
+<p><code>securesourcemanager. repositories. listEffectiveTags</code></p>
+<p><code>securesourcemanager. repositories. listTagBindings</code></p>
 <p><code>spanner. instances. listEffectiveTags</code></p>
 <p><code>spanner. instances. listTagBindings</code></p>
 <p><code>storage. buckets. listEffectiveTags</code></p>
@@ -2859,8 +2916,8 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseinappmessaging#firebaseinappmessaging.viewer">Firebase In-App Messaging Viewer</a> ( <code>roles/ firebaseinappmessaging.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseml#firebaseml.admin">Firebase ML Kit Admin</a> ( <code>roles/ firebaseml.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseml#firebaseml.viewer">Firebase ML Kit Viewer</a> ( <code>roles/ firebaseml.viewer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging#firebasenotifications.admin">Firebase Cloud Messaging Admin</a> ( <code>roles/ firebasenotifications.admin</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging#firebasenotifications.viewer">Firebase Cloud Messaging Viewer</a> ( <code>roles/ firebasenotifications.viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging#firebasenotifications.admin">Firebase Cloud Messaging Admin (Deprecated)</a> ( <code>roles/ firebasenotifications.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging#firebasenotifications.viewer">Firebase Cloud Messaging Viewer (Deprecated)</a> ( <code>roles/ firebasenotifications.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseperformance#firebaseperformance.admin">Firebase Performance Reporting Admin</a> ( <code>roles/ firebaseperformance.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseperformance#firebaseperformance.viewer">Firebase Performance Reporting Viewer</a> ( <code>roles/ firebaseperformance.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaserules#firebaserules.admin">Firebase Rules Admin</a> ( <code>roles/ firebaserules.admin</code> )</p>
@@ -2940,7 +2997,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/looker#looker.viewer">Looker Viewer</a> ( <code>roles/ looker.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/lustre#lustre.admin">Google Cloud Managed Lustre Admin</a> ( <code>roles/ lustre.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/lustre#lustre.viewer">Google Cloud Managed Lustre Viewer</a> ( <code>roles/ lustre.viewer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/maintenance#maintenance.admin">Maintenance Admin</a> ( <code>roles/ maintenance.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/maintenance#maintenance.admin">Maintenance API Admin</a> ( <code>roles/ maintenance.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/maintenance#maintenance.viewer">Maintenance API Viewer</a> ( <code>roles/ maintenance.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/managedflink#managedflink.admin">Managed Flink Admin</a> ( <code>roles/ managedflink.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/managedflink#managedflink.viewer">Managed Flink Viewer</a> ( <code>roles/ managedflink.viewer</code> )</p>
@@ -2990,7 +3047,9 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/netapp#netapp.viewer">Google Cloud NetApp Volumes Viewer</a> ( <code>roles/ netapp.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/netappcloudvolumes#netappcloudvolumes.admin">NetApp Cloud Volumes Admin</a> ( <code>roles/ netappcloudvolumes.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/netappcloudvolumes#netappcloudvolumes.viewer">NetApp Cloud Volumes Viewer</a> ( <code>roles/ netappcloudvolumes.viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkconnectivity#networkconnectivity.admin">Network Connectivity Admin</a> ( <code>roles/ networkconnectivity.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkconnectivity#networkconnectivity.editor">Network Connectivity Editor</a> ( <code>roles/ networkconnectivity.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkconnectivity#networkconnectivity.viewer">Network Connectivity Viewer</a> ( <code>roles/ networkconnectivity.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkmanagement#networkmanagement.admin">Network Management Admin</a> ( <code>roles/ networkmanagement.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkmanagement#networkmanagement.editor">Network Management Editor</a> ( <code>roles/ networkmanagement.editor</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkmanagement#networkmanagement.viewer">Network Management Viewer</a> ( <code>roles/ networkmanagement.viewer</code> )</p>
@@ -3139,6 +3198,8 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/telcoautomation#telcoautomation.viewer">Telcoautomation Viewer</a> ( <code>roles/ telcoautomation.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/telemetry#telemetry.admin">Telemetry Admin</a> ( <code>roles/ telemetry.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/telemetry#telemetry.editor">Telemetry Editor</a> ( <code>roles/ telemetry.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/telemetrymanagement#telemetrymanagement.admin">Telemetry Management Admin</a> ( <code>roles/ telemetrymanagement.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/telemetrymanagement#telemetrymanagement.viewer">Telemetry Management Viewer</a> ( <code>roles/ telemetrymanagement.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/tpu#tpu.admin">TPU Admin</a> ( <code>roles/ tpu.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/tpu#tpu.editor">TPU Editor</a> ( <code>roles/ tpu.editor</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/tpu#tpu.viewer">TPU Viewer</a> ( <code>roles/ tpu.viewer</code> )</p>
@@ -4019,6 +4080,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/looker#looker.restrictedServiceAgent">Looker Service Agent</a> ( <code>roles/ looker.restrictedServiceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/looker#looker.serviceAgent">(Legacy) Looker Service Agent</a> ( <code>roles/ looker.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/managedidentities#managedidentities.serviceAgent">Cloud Managed Identities Service Agent</a> ( <code>roles/ managedidentities.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/memcache#memcache.serviceAgent">Cloud Memorystore Memcached Service Agent</a> ( <code>roles/ memcache.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/memorystore#memorystore.serviceAgent">Cloud Memorystore Service Agent</a> ( <code>roles/ memorystore.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/meshcontrolplane#meshcontrolplane.serviceAgent">Mesh Managed Control Plane Service Agent</a> ( <code>roles/ meshcontrolplane.serviceAgent</code> )</li>
@@ -4500,8 +4562,8 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseinappmessaging#firebaseinappmessaging.viewer">Firebase In-App Messaging Viewer</a> ( <code>roles/ firebaseinappmessaging.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseml#firebaseml.admin">Firebase ML Kit Admin</a> ( <code>roles/ firebaseml.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseml#firebaseml.viewer">Firebase ML Kit Viewer</a> ( <code>roles/ firebaseml.viewer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging#firebasenotifications.admin">Firebase Cloud Messaging Admin</a> ( <code>roles/ firebasenotifications.admin</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging#firebasenotifications.viewer">Firebase Cloud Messaging Viewer</a> ( <code>roles/ firebasenotifications.viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging#firebasenotifications.admin">Firebase Cloud Messaging Admin (Deprecated)</a> ( <code>roles/ firebasenotifications.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebasecloudmessaging#firebasenotifications.viewer">Firebase Cloud Messaging Viewer (Deprecated)</a> ( <code>roles/ firebasenotifications.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseperformance#firebaseperformance.admin">Firebase Performance Reporting Admin</a> ( <code>roles/ firebaseperformance.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaseperformance#firebaseperformance.viewer">Firebase Performance Reporting Viewer</a> ( <code>roles/ firebaseperformance.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebaserules#firebaserules.admin">Firebase Rules Admin</a> ( <code>roles/ firebaserules.admin</code> )</p>
@@ -4579,7 +4641,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/looker#looker.viewer">Looker Viewer</a> ( <code>roles/ looker.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/lustre#lustre.admin">Google Cloud Managed Lustre Admin</a> ( <code>roles/ lustre.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/lustre#lustre.viewer">Google Cloud Managed Lustre Viewer</a> ( <code>roles/ lustre.viewer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/maintenance#maintenance.admin">Maintenance Admin</a> ( <code>roles/ maintenance.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/maintenance#maintenance.admin">Maintenance API Admin</a> ( <code>roles/ maintenance.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/maintenance#maintenance.viewer">Maintenance API Viewer</a> ( <code>roles/ maintenance.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/managedflink#managedflink.admin">Managed Flink Admin</a> ( <code>roles/ managedflink.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/managedflink#managedflink.viewer">Managed Flink Viewer</a> ( <code>roles/ managedflink.viewer</code> )</p>
@@ -4628,7 +4690,9 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/netapp#netapp.viewer">Google Cloud NetApp Volumes Viewer</a> ( <code>roles/ netapp.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/netappcloudvolumes#netappcloudvolumes.admin">NetApp Cloud Volumes Admin</a> ( <code>roles/ netappcloudvolumes.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/netappcloudvolumes#netappcloudvolumes.viewer">NetApp Cloud Volumes Viewer</a> ( <code>roles/ netappcloudvolumes.viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkconnectivity#networkconnectivity.admin">Network Connectivity Admin</a> ( <code>roles/ networkconnectivity.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkconnectivity#networkconnectivity.editor">Network Connectivity Editor</a> ( <code>roles/ networkconnectivity.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkconnectivity#networkconnectivity.viewer">Network Connectivity Viewer</a> ( <code>roles/ networkconnectivity.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkmanagement#networkmanagement.admin">Network Management Admin</a> ( <code>roles/ networkmanagement.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkmanagement#networkmanagement.editor">Network Management Editor</a> ( <code>roles/ networkmanagement.editor</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/networkmanagement#networkmanagement.viewer">Network Management Viewer</a> ( <code>roles/ networkmanagement.viewer</code> )</p>
@@ -4766,6 +4830,8 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/telcoautomation#telcoautomation.viewer">Telcoautomation Viewer</a> ( <code>roles/ telcoautomation.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/telemetry#telemetry.admin">Telemetry Admin</a> ( <code>roles/ telemetry.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/telemetry#telemetry.editor">Telemetry Editor</a> ( <code>roles/ telemetry.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/telemetrymanagement#telemetrymanagement.admin">Telemetry Management Admin</a> ( <code>roles/ telemetrymanagement.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/telemetrymanagement#telemetrymanagement.viewer">Telemetry Management Viewer</a> ( <code>roles/ telemetrymanagement.viewer</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/tpu#tpu.admin">TPU Admin</a> ( <code>roles/ tpu.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/tpu#tpu.editor">TPU Editor</a> ( <code>roles/ tpu.editor</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/tpu#tpu.viewer">TPU Viewer</a> ( <code>roles/ tpu.viewer</code> )</p>
@@ -5802,6 +5868,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc#dataproc.serviceAgent">Dataproc Service Agent</a> ( <code>roles/ dataproc.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/faulttesting#faulttesting.serviceAgent">Fault Testing Service Agent</a> ( <code>roles/ faulttesting.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -5818,6 +5885,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/faulttesting#faulttesting.serviceAgent">Fault Testing Service Agent</a> ( <code>roles/ faulttesting.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -5848,6 +5916,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/cloudsecuritycompliance#cloudsecuritycompliance.serviceAgent">Cloud Security Compliance Service Agent</a> ( <code>roles/ cloudsecuritycompliance.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc#dataproc.serviceAgent">Dataproc Service Agent</a> ( <code>roles/ dataproc.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/faulttesting#faulttesting.serviceAgent">Fault Testing Service Agent</a> ( <code>roles/ faulttesting.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -5901,6 +5970,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/auditmanager#auditmanager.serviceAgent">Audit Manager Auditing Service Agent</a> ( <code>roles/ auditmanager.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/cloudsecuritycompliance#cloudsecuritycompliance.serviceAgent">Cloud Security Compliance Service Agent</a> ( <code>roles/ cloudsecuritycompliance.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/faulttesting#faulttesting.serviceAgent">Fault Testing Service Agent</a> ( <code>roles/ faulttesting.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -5953,6 +6023,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/container#container.serviceAgent">Kubernetes Engine Service Agent</a> ( <code>roles/ container.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc#dataproc.serviceAgent">Dataproc Service Agent</a> ( <code>roles/ dataproc.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/faulttesting#faulttesting.serviceAgent">Fault Testing Service Agent</a> ( <code>roles/ faulttesting.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/hypercomputecluster#hypercomputecluster.serviceAgent">Cluster Director Service Agent</a> ( <code>roles/ hypercomputecluster.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/workstations#workstations.serviceAgent">Workstations Service Agent</a> ( <code>roles/ workstations.serviceAgent</code> )</li>
 </ul></td>
@@ -5976,6 +6047,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/compute#compute.instanceGroupManagerServiceAgent">Instance Group Manager Service Agent</a> ( <code>roles/ compute.instanceGroupManagerServiceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc#dataproc.serviceAgent">Dataproc Service Agent</a> ( <code>roles/ dataproc.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/faulttesting#faulttesting.serviceAgent">Fault Testing Service Agent</a> ( <code>roles/ faulttesting.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/hypercomputecluster#hypercomputecluster.serviceAgent">Cluster Director Service Agent</a> ( <code>roles/ hypercomputecluster.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/workstations#workstations.serviceAgent">Workstations Service Agent</a> ( <code>roles/ workstations.serviceAgent</code> )</li>
 </ul></td>
@@ -5995,6 +6067,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc#dataproc.serviceAgent">Dataproc Service Agent</a> ( <code>roles/ dataproc.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/faulttesting#faulttesting.serviceAgent">Fault Testing Service Agent</a> ( <code>roles/ faulttesting.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">
@@ -6011,6 +6084,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/faulttesting#faulttesting.serviceAgent">Fault Testing Service Agent</a> ( <code>roles/ faulttesting.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -6048,6 +6122,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/compute#compute.instanceGroupManagerServiceAgent">Instance Group Manager Service Agent</a> ( <code>roles/ compute.instanceGroupManagerServiceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dataproc#dataproc.serviceAgent">Dataproc Service Agent</a> ( <code>roles/ dataproc.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/faulttesting#faulttesting.serviceAgent">Fault Testing Service Agent</a> ( <code>roles/ faulttesting.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/securitycenter#securitycenter.controlServiceAgent">Security Center Control Service Agent</a> ( <code>roles/ securitycenter.controlServiceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/securitycenter#securitycenter.serviceAgent">Security Center Service Agent</a> ( <code>roles/ securitycenter.serviceAgent</code> )</li>
 </ul></td>
@@ -6102,6 +6177,7 @@ This page lists the IAM roles and permissions for Resource Manager. To search th
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/auditmanager#auditmanager.serviceAgent">Audit Manager Auditing Service Agent</a> ( <code>roles/ auditmanager.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/cloudsecuritycompliance#cloudsecuritycompliance.serviceAgent">Cloud Security Compliance Service Agent</a> ( <code>roles/ cloudsecuritycompliance.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/faulttesting#faulttesting.serviceAgent">Fault Testing Service Agent</a> ( <code>roles/ faulttesting.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">

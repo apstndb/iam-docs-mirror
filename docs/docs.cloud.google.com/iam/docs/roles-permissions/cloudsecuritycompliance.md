@@ -432,10 +432,6 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>cloudasset. assets. exportFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. exportGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. exportGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. exportGameservicesRealms</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. exportGkeBackupRestorePlans</code></p>
@@ -706,10 +702,6 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <p><code>cloudasset. assets. listFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. listGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. listGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. listGameservicesRealms</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. listGkeBackupRestorePlans</code></p>
@@ -1859,6 +1851,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/cloudsecuritycompliance#cloudsecuritycompliance.serviceAgent">Cloud Security Compliance Service Agent</a> ( <code>roles/ cloudsecuritycompliance.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dspm#dspm.serviceAgent">DSPM Service Agent</a> ( <code>roles/ dspm.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/saasservicemgmt#saasservicemgmt.serviceAgent">SaaS Service Management Service Agent</a> ( <code>roles/ saasservicemgmt.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="odd">
@@ -1897,6 +1890,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 </blockquote>
 <ul>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/cloudsecuritycompliance#cloudsecuritycompliance.serviceAgent">Cloud Security Compliance Service Agent</a> ( <code>roles/ cloudsecuritycompliance.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/saasservicemgmt#saasservicemgmt.serviceAgent">SaaS Service Management Service Agent</a> ( <code>roles/ saasservicemgmt.serviceAgent</code> )</li>
 </ul></td>
 </tr>
 <tr class="even">

@@ -221,6 +221,7 @@ This page lists the IAM roles and permissions for Application Design Center. To 
 <p><code>developerconnect. connections. processGitHubAppCreationCallback</code></p>
 <p><code>developerconnect. connections. processGitHubOAuthCallback</code></p>
 <p><code>developerconnect. connections. update</code></p>
+<p><code>developerconnect. connections. use</code></p>
 <p><code>developerconnect. gitRepositoryLinks. addPullRequestComment</code></p>
 <p><code>developerconnect. gitRepositoryLinks. addPullRequestReviewComment</code></p>
 <p><code>developerconnect. gitRepositoryLinks. create</code></p>
@@ -238,6 +239,7 @@ This page lists the IAM roles and permissions for Application Design Center. To 
 <p><code>developerconnect. gitRepositoryLinks. list</code></p>
 <p><code>developerconnect. gitRepositoryLinks. modifyPullRequest</code></p>
 <p><code>developerconnect. gitRepositoryLinks. openPullRequest</code></p>
+<p><code>developerconnect. gitRepositoryLinks. use</code></p>
 <p><code>developerconnect.locations.*</code></p>
 <ul>
 <li><code>developerconnect.locations.get</code></li>
@@ -737,6 +739,7 @@ This page lists the IAM roles and permissions for Application Design Center. To 
 <p><code>developerconnect. connections. processGitHubAppCreationCallback</code></p>
 <p><code>developerconnect. connections. processGitHubOAuthCallback</code></p>
 <p><code>developerconnect. connections. update</code></p>
+<p><code>developerconnect. connections. use</code></p>
 <p><code>developerconnect. gitRepositoryLinks. addPullRequestComment</code></p>
 <p><code>developerconnect. gitRepositoryLinks. addPullRequestReviewComment</code></p>
 <p><code>developerconnect. gitRepositoryLinks. create</code></p>
@@ -754,6 +757,7 @@ This page lists the IAM roles and permissions for Application Design Center. To 
 <p><code>developerconnect. gitRepositoryLinks. list</code></p>
 <p><code>developerconnect. gitRepositoryLinks. modifyPullRequest</code></p>
 <p><code>developerconnect. gitRepositoryLinks. openPullRequest</code></p>
+<p><code>developerconnect. gitRepositoryLinks. use</code></p>
 <p><code>developerconnect.locations.*</code></p>
 <ul>
 <li><code>developerconnect.locations.get</code></li>

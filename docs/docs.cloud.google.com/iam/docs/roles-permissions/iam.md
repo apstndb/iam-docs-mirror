@@ -124,6 +124,15 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>iam. serviceAccounts. setIamPolicy</code></p>
 <p><code>iam.serviceAccounts.undelete</code></p>
 <p><code>iam.serviceAccounts.update</code></p>
+<p><code>iam. workforcePoolInstalledApps.*</code></p>
+<ul>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. create</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. delete</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. get</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. undelete</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. update</code></li>
+</ul>
 <p><code>iam. workforcePoolProviderKeys.*</code></p>
 <ul>
 <li><code>iam.googleapis. com/workforcePoolProviderKeys. create</code></li>
@@ -258,6 +267,8 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>iam.googleapis. com/oauthClientCredentials. list</code></p>
 <p><code>iam.googleapis. com/oauthClients. get</code></p>
 <p><code>iam.googleapis. com/oauthClients. list</code></p>
+<p><code>iam.googleapis. com/workforcePoolInstalledApps. get</code></p>
+<p><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderKeys. get</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderKeys. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderScimGroups. get</code></p>
@@ -422,8 +433,10 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>aiplatform.annotations.list</code></p>
 <p><code>aiplatform.apps.list</code></p>
 <p><code>aiplatform.artifacts.list</code></p>
+<p><code>aiplatform.backtests.list</code></p>
 <p><code>aiplatform. batchPredictionJobs. list</code></p>
 <p><code>aiplatform.cachedContents.list</code></p>
+<p><code>aiplatform.claudeFiles.list</code></p>
 <p><code>aiplatform.contexts.list</code></p>
 <p><code>aiplatform.customJobs.list</code></p>
 <p><code>aiplatform.dataItems.list</code></p>
@@ -471,6 +484,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>aiplatform.interactions.list</code></p>
 <p><code>aiplatform.locations.list</code></p>
 <p><code>aiplatform.memories.list</code></p>
+<p><code>aiplatform.memoryBanks.list</code></p>
 <p><code>aiplatform. memoryRevisions. list</code></p>
 <p><code>aiplatform. metadataSchemas. list</code></p>
 <p><code>aiplatform.metadataStores.list</code></p>
@@ -515,6 +529,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>aiplatform. trainingPipelines. list</code></p>
 <p><code>aiplatform.trials.list</code></p>
 <p><code>aiplatform.tuningJobs.list</code></p>
+<p><code>aiplatform.voices.list</code></p>
 <p><code>alloydb.backups.list</code></p>
 <p><code>alloydb.clusters.list</code></p>
 <p><code>alloydb.databases.list</code></p>
@@ -648,7 +663,6 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>apim.observationSources.list</code></p>
 <p><code>apim.operations.list</code></p>
 <p><code>appengine.instances.list</code></p>
-<p><code>appengine.memcache.list</code></p>
 <p><code>appengine.operations.list</code></p>
 <p><code>appengine.services.list</code></p>
 <p><code>appengine.versions.list</code></p>
@@ -800,9 +814,15 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>biglake. namespaces. getIamPolicy</code></p>
 <p><code>biglake.namespaces.list</code></p>
 <p><code>biglake. namespaces. setIamPolicy</code></p>
+<p><code>biglake. rowAccessPolicies. getIamPolicy</code></p>
+<p><code>biglake.rowAccessPolicies.list</code></p>
+<p><code>biglake. rowAccessPolicies. setIamPolicy</code></p>
 <p><code>biglake.tables.getIamPolicy</code></p>
 <p><code>biglake.tables.list</code></p>
 <p><code>biglake.tables.setIamPolicy</code></p>
+<p><code>biglake.views.getIamPolicy</code></p>
+<p><code>biglake.views.list</code></p>
+<p><code>biglake.views.setIamPolicy</code></p>
 <p><code>bigquery. capacityCommitments. list</code></p>
 <p><code>bigquery. connections. getIamPolicy</code></p>
 <p><code>bigquery.connections.list</code></p>
@@ -902,6 +922,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>ces.agents.list</code></p>
 <p><code>ces.appVersions.list</code></p>
 <p><code>ces.apps.list</code></p>
+<p><code>ces.arcSessions.list</code></p>
 <p><code>ces.assistantSessions.list</code></p>
 <p><code>ces.changelogs.list</code></p>
 <p><code>ces.conversations.list</code></p>
@@ -1283,6 +1304,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>compute. networkAttachments. setIamPolicy</code></p>
 <p><code>compute. networkEdgeSecurityServices. list</code></p>
 <p><code>compute. networkEndpointGroups. list</code></p>
+<p><code>compute. networkLocationBindings. list</code></p>
 <p><code>compute.networkProfiles.list</code></p>
 <p><code>compute.networks.list</code></p>
 <p><code>compute. nodeGroups. getIamPolicy</code></p>
@@ -2118,6 +2140,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>gdchardwaremanagement. sites. list</code></p>
 <p><code>gdchardwaremanagement. skus. list</code></p>
 <p><code>gdchardwaremanagement. zones. list</code></p>
+<p><code>geminicloudassist.agents.list</code></p>
 <p><code>geminicloudassist. investigationRevisions. list</code></p>
 <p><code>geminicloudassist. investigations. getIamPolicy</code></p>
 <p><code>geminicloudassist. investigations. list</code></p>
@@ -2228,6 +2251,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>iam.denypolicies.list</code></p>
 <p><code>iam.googleapis. com/oauthClientCredentials. list</code></p>
 <p><code>iam.googleapis. com/oauthClients. list</code></p>
+<p><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderKeys. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderScimGroups. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderScimUsers. list</code></p>
@@ -2589,6 +2613,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>networkservices. agentGateways. list</code></p>
 <p><code>networkservices. authzExtensions. list</code></p>
 <p><code>networkservices. endpointPolicies. list</code></p>
+<p><code>networkservices. extensionBindings. list</code></p>
 <p><code>networkservices.gateways.list</code></p>
 <p><code>networkservices. googleTagGatewayPolicies. list</code></p>
 <p><code>networkservices. grpcRoutes. list</code></p>
@@ -2603,6 +2628,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>networkservices.locations.list</code></p>
 <p><code>networkservices.meshes.list</code></p>
 <p><code>networkservices. operations. list</code></p>
+<p><code>networkservices. producerExtensions. list</code></p>
 <p><code>networkservices. route_views. list</code></p>
 <p><code>networkservices. serviceBindings. list</code></p>
 <p><code>networkservices. serviceLbPolicies. list</code></p>
@@ -2621,9 +2647,6 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>notebooks. instances. setIamPolicy</code></p>
 <p><code>notebooks.locations.list</code></p>
 <p><code>notebooks.operations.list</code></p>
-<p><code>notebooks. runtimes. getIamPolicy</code></p>
-<p><code>notebooks.runtimes.list</code></p>
-<p><code>notebooks. runtimes. setIamPolicy</code></p>
 <p><code>notebooks. schedules. getIamPolicy</code></p>
 <p><code>notebooks.schedules.list</code></p>
 <p><code>notebooks. schedules. setIamPolicy</code></p>
@@ -3083,6 +3106,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>serviceextensions. locations. list</code></p>
 <p><code>servicehealth.artifacts.list</code></p>
 <p><code>servicehealth.events.list</code></p>
+<p><code>servicehealth.impacts.list</code></p>
 <p><code>servicehealth.locations.list</code></p>
 <p><code>servicehealth. organizationEvents. list</code></p>
 <p><code>servicehealth. organizationImpacts. list</code></p>
@@ -3168,6 +3192,10 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>telcoautomation. publicBlueprints. list</code></p>
 <p><code>telemetry. consumers. getIamPolicy</code></p>
 <p><code>telemetry. consumers. setIamPolicy</code></p>
+<p><code>telemetrymanagement. locations. list</code></p>
+<p><code>telemetrymanagement. operations. list</code></p>
+<p><code>telemetrymanagement. pipelines. list</code></p>
+<p><code>telemetrymanagement. routes. list</code></p>
 <p><code>threatintelligence.alerts.list</code></p>
 <p><code>threatintelligence. configurations. list</code></p>
 <p><code>threatintelligence. findings. list</code></p>
@@ -3368,8 +3396,10 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>aiplatform.annotations.list</code></p>
 <p><code>aiplatform.apps.list</code></p>
 <p><code>aiplatform.artifacts.list</code></p>
+<p><code>aiplatform.backtests.list</code></p>
 <p><code>aiplatform. batchPredictionJobs. list</code></p>
 <p><code>aiplatform.cachedContents.list</code></p>
+<p><code>aiplatform.claudeFiles.list</code></p>
 <p><code>aiplatform.contexts.list</code></p>
 <p><code>aiplatform.customJobs.list</code></p>
 <p><code>aiplatform.dataItems.list</code></p>
@@ -3411,6 +3441,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>aiplatform.interactions.list</code></p>
 <p><code>aiplatform.locations.list</code></p>
 <p><code>aiplatform.memories.list</code></p>
+<p><code>aiplatform.memoryBanks.list</code></p>
 <p><code>aiplatform. memoryRevisions. list</code></p>
 <p><code>aiplatform. metadataSchemas. list</code></p>
 <p><code>aiplatform.metadataStores.list</code></p>
@@ -3453,6 +3484,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>aiplatform. trainingPipelines. list</code></p>
 <p><code>aiplatform.trials.list</code></p>
 <p><code>aiplatform.tuningJobs.list</code></p>
+<p><code>aiplatform.voices.list</code></p>
 <p><code>alloydb.backups.list</code></p>
 <p><code>alloydb.clusters.list</code></p>
 <p><code>alloydb.databases.list</code></p>
@@ -3574,7 +3606,6 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>apim.observationSources.list</code></p>
 <p><code>apim.operations.list</code></p>
 <p><code>appengine.instances.list</code></p>
-<p><code>appengine.memcache.list</code></p>
 <p><code>appengine.operations.list</code></p>
 <p><code>appengine.services.list</code></p>
 <p><code>appengine.versions.list</code></p>
@@ -3712,8 +3743,12 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>biglake.locks.list</code></p>
 <p><code>biglake. namespaces. getIamPolicy</code></p>
 <p><code>biglake.namespaces.list</code></p>
+<p><code>biglake. rowAccessPolicies. getIamPolicy</code></p>
+<p><code>biglake.rowAccessPolicies.list</code></p>
 <p><code>biglake.tables.getIamPolicy</code></p>
 <p><code>biglake.tables.list</code></p>
+<p><code>biglake.views.getIamPolicy</code></p>
+<p><code>biglake.views.list</code></p>
 <p><code>bigquery. capacityCommitments. list</code></p>
 <p><code>bigquery. connections. getIamPolicy</code></p>
 <p><code>bigquery.connections.list</code></p>
@@ -3796,6 +3831,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>ces.agents.list</code></p>
 <p><code>ces.appVersions.list</code></p>
 <p><code>ces.apps.list</code></p>
+<p><code>ces.arcSessions.list</code></p>
 <p><code>ces.assistantSessions.list</code></p>
 <p><code>ces.changelogs.list</code></p>
 <p><code>ces.conversations.list</code></p>
@@ -4143,6 +4179,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>compute. networkAttachments. list</code></p>
 <p><code>compute. networkEdgeSecurityServices. list</code></p>
 <p><code>compute. networkEndpointGroups. list</code></p>
+<p><code>compute. networkLocationBindings. list</code></p>
 <p><code>compute.networkProfiles.list</code></p>
 <p><code>compute.networks.list</code></p>
 <p><code>compute. nodeGroups. getIamPolicy</code></p>
@@ -4877,6 +4914,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>gdchardwaremanagement. sites. list</code></p>
 <p><code>gdchardwaremanagement. skus. list</code></p>
 <p><code>gdchardwaremanagement. zones. list</code></p>
+<p><code>geminicloudassist.agents.list</code></p>
 <p><code>geminicloudassist. investigationRevisions. list</code></p>
 <p><code>geminicloudassist. investigations. getIamPolicy</code></p>
 <p><code>geminicloudassist. investigations. list</code></p>
@@ -4967,6 +5005,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>iam.denypolicies.list</code></p>
 <p><code>iam.googleapis. com/oauthClientCredentials. list</code></p>
 <p><code>iam.googleapis. com/oauthClients. list</code></p>
+<p><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderKeys. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderScimGroups. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderScimUsers. list</code></p>
@@ -5278,6 +5317,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>networkservices. agentGateways. list</code></p>
 <p><code>networkservices. authzExtensions. list</code></p>
 <p><code>networkservices. endpointPolicies. list</code></p>
+<p><code>networkservices. extensionBindings. list</code></p>
 <p><code>networkservices.gateways.list</code></p>
 <p><code>networkservices. googleTagGatewayPolicies. list</code></p>
 <p><code>networkservices. grpcRoutes. list</code></p>
@@ -5291,6 +5331,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>networkservices.locations.list</code></p>
 <p><code>networkservices.meshes.list</code></p>
 <p><code>networkservices. operations. list</code></p>
+<p><code>networkservices. producerExtensions. list</code></p>
 <p><code>networkservices. route_views. list</code></p>
 <p><code>networkservices. serviceBindings. list</code></p>
 <p><code>networkservices. serviceLbPolicies. list</code></p>
@@ -5306,8 +5347,6 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>notebooks.instances.list</code></p>
 <p><code>notebooks.locations.list</code></p>
 <p><code>notebooks.operations.list</code></p>
-<p><code>notebooks. runtimes. getIamPolicy</code></p>
-<p><code>notebooks.runtimes.list</code></p>
 <p><code>notebooks. schedules. getIamPolicy</code></p>
 <p><code>notebooks.schedules.list</code></p>
 <p><code>observability. analyticsViews. list</code></p>
@@ -5725,6 +5764,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>serviceextensions. locations. list</code></p>
 <p><code>servicehealth.artifacts.list</code></p>
 <p><code>servicehealth.events.list</code></p>
+<p><code>servicehealth.impacts.list</code></p>
 <p><code>servicehealth.locations.list</code></p>
 <p><code>servicehealth. organizationEvents. list</code></p>
 <p><code>servicehealth. organizationImpacts. list</code></p>
@@ -5800,6 +5840,10 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>telcoautomation. orchestrationClusters. list</code></p>
 <p><code>telcoautomation. publicBlueprints. list</code></p>
 <p><code>telemetry. consumers. getIamPolicy</code></p>
+<p><code>telemetrymanagement. locations. list</code></p>
+<p><code>telemetrymanagement. operations. list</code></p>
+<p><code>telemetrymanagement. pipelines. list</code></p>
+<p><code>telemetrymanagement. routes. list</code></p>
 <p><code>threatintelligence.alerts.list</code></p>
 <p><code>threatintelligence. configurations. list</code></p>
 <p><code>threatintelligence. findings. list</code></p>
@@ -6063,6 +6107,8 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>iam.googleapis. com/oauthClientCredentials. list</code></p>
 <p><code>iam.googleapis. com/oauthClients. get</code></p>
 <p><code>iam.googleapis. com/oauthClients. list</code></p>
+<p><code>iam.googleapis. com/workforcePoolInstalledApps. get</code></p>
+<p><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderKeys. get</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderKeys. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderScimGroups. get</code></p>
@@ -6343,7 +6389,16 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <td>IAM Workforce Pool Admin
 <p>( <code>roles/ iam.workforcePoolAdmin</code> )</p>
 <p>Full rights to create and manage all workforce pools in the org, along with the ability to delegate permissions to other admins.</p></td>
-<td><p><code>iam. workforcePoolProviderKeys.*</code></p>
+<td><p><code>iam. workforcePoolInstalledApps.*</code></p>
+<ul>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. create</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. delete</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. get</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. undelete</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. update</code></li>
+</ul>
+<p><code>iam. workforcePoolProviderKeys.*</code></p>
 <ul>
 <li><code>iam.googleapis. com/workforcePoolProviderKeys. create</code></li>
 <li><code>iam.googleapis. com/workforcePoolProviderKeys. delete</code></li>
@@ -6414,6 +6469,15 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><code>iam.googleapis. com/workforcePools. get</code></p>
 <p><code>iam.googleapis. com/workforcePools. list</code></p>
 <p><code>iam.googleapis. com/workforcePools. update</code></p>
+<p><code>iam. workforcePoolInstalledApps.*</code></p>
+<ul>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. create</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. delete</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. get</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. undelete</code></li>
+<li><code>iam.googleapis. com/workforcePoolInstalledApps. update</code></li>
+</ul>
 <p><code>iam.workforcePoolProviders.*</code></p>
 <ul>
 <li><code>iam.googleapis. com/workforcePoolProviders. computeUserAttributes</code></li>
@@ -6429,7 +6493,9 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <td>IAM Workforce Pool Viewer
 <p>( <code>roles/ iam.workforcePoolViewer</code> )</p>
 <p>Rights to read workforce pool.</p></td>
-<td><p><code>iam.googleapis. com/workforcePoolProviderKeys. get</code></p>
+<td><p><code>iam.googleapis. com/workforcePoolInstalledApps. get</code></p>
+<p><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></p>
+<p><code>iam.googleapis. com/workforcePoolProviderKeys. get</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderKeys. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviders. computeUserAttributes</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviders. get</code></p>
@@ -6810,6 +6876,73 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.admin">IAM Admin</a> ( <code>roles/ iam.admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.oauthClientAdmin">IAM OAuth Client Admin</a> ( <code>roles/ iam.oauthClientAdmin</code> )</p></td>
+</tr>
+<tr class="odd">
+<td><code>iam.googleapis. com/workforcePoolInstalledApps. create</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.admin">IAM Admin</a> ( <code>roles/ iam.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolAdmin">IAM Workforce Pool Admin</a> ( <code>roles/ iam.workforcePoolAdmin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolEditor">IAM Workforce Pool Editor</a> ( <code>roles/ iam.workforcePoolEditor</code> )</p></td>
+</tr>
+<tr class="even">
+<td><code>iam.googleapis. com/workforcePoolInstalledApps. delete</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.admin">IAM Admin</a> ( <code>roles/ iam.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolAdmin">IAM Workforce Pool Admin</a> ( <code>roles/ iam.workforcePoolAdmin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolEditor">IAM Workforce Pool Editor</a> ( <code>roles/ iam.workforcePoolEditor</code> )</p></td>
+</tr>
+<tr class="odd">
+<td><code>iam.googleapis. com/workforcePoolInstalledApps. get</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Reader</a> ( <code>roles/ reader</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Viewer (Legacy)</a> ( <code>roles/ viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.admin">IAM Admin</a> ( <code>roles/ iam.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.editor">IAM Editor</a> ( <code>roles/ iam.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.viewer">IAM Viewer</a> ( <code>roles/ iam.viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolAdmin">IAM Workforce Pool Admin</a> ( <code>roles/ iam.workforcePoolAdmin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolEditor">IAM Workforce Pool Editor</a> ( <code>roles/ iam.workforcePoolEditor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolViewer">IAM Workforce Pool Viewer</a> ( <code>roles/ iam.workforcePoolViewer</code> )</p></td>
+</tr>
+<tr class="even">
+<td><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Reader</a> ( <code>roles/ reader</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Viewer (Legacy)</a> ( <code>roles/ viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.admin">IAM Admin</a> ( <code>roles/ iam.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.editor">IAM Editor</a> ( <code>roles/ iam.editor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.securityAdmin">Security Admin</a> ( <code>roles/ iam.securityAdmin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.securityReviewer">Security Reviewer</a> ( <code>roles/ iam.securityReviewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.viewer">IAM Viewer</a> ( <code>roles/ iam.viewer</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.securityAuditor">Security Auditor</a> ( <code>roles/ iam.securityAuditor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolAdmin">IAM Workforce Pool Admin</a> ( <code>roles/ iam.workforcePoolAdmin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolEditor">IAM Workforce Pool Editor</a> ( <code>roles/ iam.workforcePoolEditor</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolViewer">IAM Workforce Pool Viewer</a> ( <code>roles/ iam.workforcePoolViewer</code> )</p></td>
+</tr>
+<tr class="odd">
+<td><code>iam.googleapis. com/workforcePoolInstalledApps. undelete</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.admin">IAM Admin</a> ( <code>roles/ iam.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolAdmin">IAM Workforce Pool Admin</a> ( <code>roles/ iam.workforcePoolAdmin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolEditor">IAM Workforce Pool Editor</a> ( <code>roles/ iam.workforcePoolEditor</code> )</p></td>
+</tr>
+<tr class="even">
+<td><code>iam.googleapis. com/workforcePoolInstalledApps. update</code></td>
+<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.admin">IAM Admin</a> ( <code>roles/ iam.admin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolAdmin">IAM Workforce Pool Admin</a> ( <code>roles/ iam.workforcePoolAdmin</code> )</p>
+<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.workforcePoolEditor">IAM Workforce Pool Editor</a> ( <code>roles/ iam.workforcePoolEditor</code> )</p></td>
 </tr>
 <tr class="odd">
 <td><code>iam.googleapis. com/workforcePoolProviderKeys. create</code></td>
@@ -8310,6 +8443,7 @@ This page lists the IAM roles and permissions for Identity and Access Management
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/dataprep#dataprep.serviceAgent">Dataprep Service Agent</a> ( <code>roles/ dataprep.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebase#firebase.managementServiceAgent">Firebase Service Management Service Agent</a> ( <code>roles/ firebase.managementServiceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/firebasemods#firebasemods.serviceAgent">Firebase Extensions API Service Agent</a> ( <code>roles/ firebasemods.serviceAgent</code> )</li>
+<li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/mcptoolbox#mcptoolbox.serviceAgent">MCP Toolbox Service Agent</a> ( <code>roles/ mcptoolbox.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/ml#ml.serviceAgent">AI Platform Service Agent</a> ( <code>roles/ ml.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/notebooks#notebooks.serviceAgent">AI Platform Notebooks Service Agent</a> ( <code>roles/ notebooks.serviceAgent</code> )</li>
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/pubsub#pubsub.serviceAgent">Cloud Pub/Sub Service Agent</a> ( <code>roles/ pubsub.serviceAgent</code> )</li>

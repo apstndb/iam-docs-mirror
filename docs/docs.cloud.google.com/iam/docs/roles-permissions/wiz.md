@@ -26,7 +26,8 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <td>Wiz Cloud Inventory Viewer
 <p>( <code>roles/ wiz.cloudInventoryViewer</code> )</p>
 <p>Provides broad read-only access to discover, list, and read resource metadata and configuration across Google Cloud. Intended for automated cloud asset discovery and inventory, configuration analysis, and building a unified security view of cloud infrastructure.</p></td>
-<td><p><code>accesscontextmanager. policies. list</code></p>
+<td><p><code>accesscontextmanager. accessLevels. list</code></p>
+<p><code>accesscontextmanager. policies. list</code></p>
 <p><code>accesscontextmanager. servicePerimeters. list</code></p>
 <p><code>agentregistry.locations.list</code></p>
 <p><code>aiplatform.agents.get</code></p>
@@ -73,6 +74,7 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>analyticshub. subscriptions. list</code></p>
 <p><code>apigateway.apiconfigs.get</code></p>
 <p><code>apigateway.apiconfigs.list</code></p>
+<p><code>apigateway.apis.list</code></p>
 <p><code>apigateway.gateways.list</code></p>
 <p><code>apigee.deployments.list</code></p>
 <p><code>apigee. envgroupattachments. list</code></p>
@@ -254,6 +256,7 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>compute.snapshots.list</code></p>
 <p><code>compute.sslCertificates.list</code></p>
 <p><code>compute.sslPolicies.list</code></p>
+<p><code>compute.storagePools.list</code></p>
 <p><code>compute.subnetworks.list</code></p>
 <p><code>compute.targetGrpcProxies.list</code></p>
 <p><code>compute.targetHttpProxies.list</code></p>
@@ -270,6 +273,9 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>compute.vpnTunnels.get</code></p>
 <p><code>compute.vpnTunnels.list</code></p>
 <p><code>compute.zones.list</code></p>
+<p><code>config.deployments.list</code></p>
+<p><code>config.locations.list</code></p>
+<p><code>config.revisions.list</code></p>
 <p><code>connectors.connections.list</code></p>
 <p><code>connectors. customConnectorVersions. list</code></p>
 <p><code>connectors. customConnectors. list</code></p>
@@ -281,6 +287,7 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>container. clusterRoleBindings. list</code></p>
 <p><code>container.clusterRoles.get</code></p>
 <p><code>container.clusterRoles.list</code></p>
+<p><code>container.clusters.connect</code></p>
 <p><code>container.clusters.get</code></p>
 <p><code>container.clusters.list</code></p>
 <p><code>container.configMaps.get</code></p>
@@ -390,6 +397,7 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>discoveryengine.documents.list</code></p>
 <p><code>discoveryengine.engines.list</code></p>
 <p><code>dlp.connections.list</code></p>
+<p><code>dlp.contentPolicies.list</code></p>
 <p><code>dlp.deidentifyTemplates.list</code></p>
 <p><code>dlp.inspectTemplates.list</code></p>
 <p><code>dlp.jobTriggers.list</code></p>
@@ -402,6 +410,8 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>dns.responsePolicies.list</code></p>
 <p><code>dns.responsePolicyRules.get</code></p>
 <p><code>dns.responsePolicyRules.list</code></p>
+<p><code>domains.locations.list</code></p>
+<p><code>domains.registrations.list</code></p>
 <p><code>essentialcontacts. contacts. list</code></p>
 <p><code>eventarc. channelConnections. get</code></p>
 <p><code>eventarc. channelConnections. list</code></p>
@@ -461,6 +471,9 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>iap.tunnelDestGroups.list</code></p>
 <p><code>iap.web.getIamPolicy</code></p>
 <p><code>ids.endpoints.list</code></p>
+<p><code>livestream.channels.list</code></p>
+<p><code>livestream.inputs.list</code></p>
+<p><code>livestream.locations.list</code></p>
 <p><code>logging.buckets.list</code></p>
 <p><code>logging.logMetrics.list</code></p>
 <p><code>logging.sinks.list</code></p>
@@ -548,14 +561,13 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>notebooks. instances. getIamPolicy</code></p>
 <p><code>notebooks.instances.list</code></p>
 <p><code>notebooks.locations.list</code></p>
-<p><code>notebooks. runtimes. getIamPolicy</code></p>
-<p><code>notebooks.runtimes.list</code></p>
 <p><code>observability.buckets.list</code></p>
 <p><code>observability.locations.list</code></p>
 <p><code>oracledatabase. autonomousDatabases. list</code></p>
 <p><code>oracledatabase.locations.list</code></p>
 <p><code>orgpolicy.policies.list</code></p>
 <p><code>orgpolicy.policy.get</code></p>
+<p><code>osconfig. osPolicyAssignments. list</code></p>
 <p><code>osconfig.patchDeployments.list</code></p>
 <p><code>parametermanager. locations. list</code></p>
 <p><code>parametermanager. parameters. list</code></p>
@@ -607,9 +619,15 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>run.services.get</code></p>
 <p><code>run.services.getIamPolicy</code></p>
 <p><code>run.services.list</code></p>
+<p><code>run.workerpools.list</code></p>
 <p><code>secretmanager. secrets. getIamPolicy</code></p>
 <p><code>secretmanager.secrets.list</code></p>
 <p><code>secretmanager.versions.list</code></p>
+<p><code>securesourcemanager. branchRules. list</code></p>
+<p><code>securesourcemanager.hooks.list</code></p>
+<p><code>securesourcemanager. instances. list</code></p>
+<p><code>securesourcemanager. locations. list</code></p>
+<p><code>securesourcemanager. repositories. list</code></p>
 <p><code>securitycenter.findings.list</code></p>
 <p><code>servicedirectory. endpoints. list</code></p>
 <p><code>servicedirectory. locations. list</code></p>
@@ -648,7 +666,6 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>storage. buckets. getObjectInsights</code></p>
 <p><code>storage.buckets.list</code></p>
 <p><code>storage.objects.getIamPolicy</code></p>
-<p><code>storage.objects.list</code></p>
 <p><code>storageinsights. datasetConfigs. list</code></p>
 <p><code>storageinsights.locations.list</code></p>
 <p><code>storagetransfer. agentpools. list</code></p>
@@ -659,6 +676,7 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>vmmigration. datacenterConnectors. list</code></p>
 <p><code>vmmigration.imageImports.list</code></p>
 <p><code>vmmigration.locations.list</code></p>
+<p><code>vmmigration.migratingVms.list</code></p>
 <p><code>vmmigration.sources.list</code></p>
 <p><code>vpcaccess.connectors.list</code></p>
 <p><code>vpcaccess.locations.list</code></p>
@@ -675,7 +693,8 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <td>Wiz Data Security Manager
 <p>( <code>roles/ wiz.dataSecurityScanner</code> )</p>
 <p>Provides access to manage dedicated inventory buckets, configure Storage Insights reporting, and trigger security scans across cloud databases and storage systems. Intended for orchestrating automated data discovery and data classification campaigns.</p></td>
-<td><p><code>alloydb.backups.create</code></p>
+<td><p><code>aiplatform.ragFiles.list</code></p>
+<p><code>alloydb.backups.create</code></p>
 <p><code>alloydb.backups.delete</code></p>
 <p><code>alloydb.backups.get</code></p>
 <p><code>alloydb.backups.list</code></p>
@@ -690,6 +709,12 @@ This page lists the IAM roles and permissions for Wiz. To search through all rol
 <p><code>cloudsql.backupRuns.list</code></p>
 <p><code>cloudsql.instances.get</code></p>
 <p><code>cloudsql.instances.list</code></p>
+<p><code>monitoring.timeSeries.list</code></p>
+<p><code>spanner.databases.get</code></p>
+<p><code>spanner.databases.getDdl</code></p>
+<p><code>spanner.databases.read</code></p>
+<p><code>spanner.databases.select</code></p>
+<p><code>spanner.sessions.create</code></p>
 <p><code>storage.buckets.get</code></p>
 <p><code>storage. buckets. getObjectInsights</code></p>
 <p><code>storage.objects.get</code></p>

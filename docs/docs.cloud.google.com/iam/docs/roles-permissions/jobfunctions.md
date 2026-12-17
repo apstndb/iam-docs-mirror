@@ -40,10 +40,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform. agentExamples. update</code></li>
 </ul>
 <p><code>aiplatform.agents.create</code></p>
-<p><code>aiplatform.agents.delete</code></p>
-<p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.list</code></p>
-<p><code>aiplatform.agents.update</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform. analyzedInvocations.*</code></p>
 <ul>
 <li><code>aiplatform. analyzedInvocations. get</code></li>
@@ -87,6 +84,12 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform.artifacts.list</code></li>
 <li><code>aiplatform.artifacts.update</code></li>
 </ul>
+<p><code>aiplatform.backtests.*</code></p>
+<ul>
+<li><code>aiplatform.backtests.create</code></li>
+<li><code>aiplatform.backtests.get</code></li>
+<li><code>aiplatform.backtests.list</code></li>
+</ul>
 <p><code>aiplatform. batchPredictionJobs.*</code></p>
 <ul>
 <li><code>aiplatform. batchPredictionJobs. cancel</code></li>
@@ -103,6 +106,14 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform.cachedContents.get</code></li>
 <li><code>aiplatform.cachedContents.list</code></li>
 <li><code>aiplatform. cachedContents. update</code></li>
+</ul>
+<p><code>aiplatform.claudeFiles.*</code></p>
+<ul>
+<li><code>aiplatform.claudeFiles.create</code></li>
+<li><code>aiplatform.claudeFiles.delete</code></li>
+<li><code>aiplatform. claudeFiles. download</code></li>
+<li><code>aiplatform.claudeFiles.get</code></li>
+<li><code>aiplatform.claudeFiles.list</code></li>
 </ul>
 <p><code>aiplatform.consents.get</code></p>
 <p><code>aiplatform.contexts.*</code></p>
@@ -197,10 +208,12 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform.endpoints.delete</code></p>
 <p><code>aiplatform.endpoints.deploy</code></p>
 <p><code>aiplatform.endpoints.explain</code></p>
+<p><code>aiplatform. endpoints. fetchPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.get</code></p>
 <p><code>aiplatform. endpoints. getIamPolicy</code></p>
 <p><code>aiplatform.endpoints.list</code></p>
 <p><code>aiplatform.endpoints.predict</code></p>
+<p><code>aiplatform. endpoints. setPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.undeploy</code></p>
 <p><code>aiplatform.endpoints.update</code></p>
 <p><code>aiplatform.entityTypes.create</code></p>
@@ -414,6 +427,14 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform.memories.retrieve</code></li>
 <li><code>aiplatform.memories.update</code></li>
 </ul>
+<p><code>aiplatform.memoryBanks.*</code></p>
+<ul>
+<li><code>aiplatform.memoryBanks.create</code></li>
+<li><code>aiplatform.memoryBanks.delete</code></li>
+<li><code>aiplatform.memoryBanks.get</code></li>
+<li><code>aiplatform.memoryBanks.list</code></li>
+<li><code>aiplatform.memoryBanks.update</code></li>
+</ul>
 <p><code>aiplatform.memoryRevisions.*</code></p>
 <ul>
 <li><code>aiplatform.memoryRevisions.get</code></li>
@@ -583,6 +604,11 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform. reasoningEngines. list</code></p>
 <p><code>aiplatform. reasoningEngines. query</code></p>
 <p><code>aiplatform. reasoningEngines. update</code></p>
+<p><code>aiplatform.responses.*</code></p>
+<ul>
+<li><code>aiplatform.responses.delete</code></li>
+<li><code>aiplatform.responses.get</code></li>
+</ul>
 <p><code>aiplatform. sandboxEnvironments.*</code></p>
 <ul>
 <li><code>aiplatform. sandboxEnvironments. create</code></li>
@@ -641,15 +667,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform.studies.get</code></li>
 <li><code>aiplatform.studies.list</code></li>
 <li><code>aiplatform.studies.update</code></li>
-</ul>
-<p><code>aiplatform.tasks.*</code></p>
-<ul>
-<li><code>aiplatform.tasks.cancel</code></li>
-<li><code>aiplatform.tasks.create</code></li>
-<li><code>aiplatform.tasks.delete</code></li>
-<li><code>aiplatform.tasks.get</code></li>
-<li><code>aiplatform.tasks.list</code></li>
-<li><code>aiplatform.tasks.update</code></li>
 </ul>
 <p><code>aiplatform. tensorboardExperiments.*</code></p>
 <ul>
@@ -713,12 +730,20 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform. tuningJobs. validateReinforcementTuningReward</code></li>
 <li><code>aiplatform. tuningJobs. vertexTune</code></li>
 </ul>
+<p><code>aiplatform.voices.*</code></p>
+<ul>
+<li><code>aiplatform.voices.create</code></li>
+<li><code>aiplatform.voices.delete</code></li>
+<li><code>aiplatform.voices.get</code></li>
+<li><code>aiplatform.voices.list</code></li>
+</ul>
 <p><code>alloydb.backups.get</code></p>
 <p><code>alloydb.backups.list</code></p>
 <p><code>alloydb. backups. listEffectiveTags</code></p>
 <p><code>alloydb. backups. listTagBindings</code></p>
 <p><code>alloydb.clusters.export</code></p>
 <p><code>alloydb.clusters.get</code></p>
+<p><code>alloydb.clusters.getBackupDr</code></p>
 <p><code>alloydb.clusters.list</code></p>
 <p><code>alloydb. clusters. listEffectiveTags</code></p>
 <p><code>alloydb. clusters. listTagBindings</code></p>
@@ -954,12 +979,16 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>cloudsql.instances.login</code></p>
 <p><code>cloudsql.users.list</code></p>
 <p><code>compute.machineTypes.get</code></p>
+<p><code>compute.networks.get</code></p>
+<p><code>compute.networks.list</code></p>
 <p><code>compute.projects.get</code></p>
 <p><code>compute.regions.*</code></p>
 <ul>
 <li><code>compute.regions.get</code></li>
 <li><code>compute.regions.list</code></li>
 </ul>
+<p><code>compute.subnetworks.get</code></p>
+<p><code>compute.subnetworks.list</code></p>
 <p><code>compute.zones.*</code></p>
 <ul>
 <li><code>compute.zones.get</code></li>
@@ -1121,6 +1150,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>developerconnect. connections. list</code></p>
 <p><code>developerconnect. connections. listEffectiveTags</code></p>
 <p><code>developerconnect. connections. listTagBindings</code></p>
+<p><code>developerconnect. connections. use</code></p>
 <p><code>developerconnect. gitRepositoryLinks. addPullRequestComment</code></p>
 <p><code>developerconnect. gitRepositoryLinks. addPullRequestReviewComment</code></p>
 <p><code>developerconnect. gitRepositoryLinks. diffCommit</code></p>
@@ -1136,6 +1166,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>developerconnect. gitRepositoryLinks. list</code></p>
 <p><code>developerconnect. gitRepositoryLinks. modifyPullRequest</code></p>
 <p><code>developerconnect. gitRepositoryLinks. openPullRequest</code></p>
+<p><code>developerconnect. gitRepositoryLinks. use</code></p>
 <p><code>developerconnect.locations.*</code></p>
 <ul>
 <li><code>developerconnect.locations.get</code></li>
@@ -1231,6 +1262,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>geminidataanalytics. dataAgents. get</code></p>
 <p><code>geminidataanalytics. dataAgents. list</code></p>
 <p><code>geminidataanalytics. locations. chat</code></p>
+<p><code>geminidataanalytics. locations. queryData</code></p>
+<p><code>geminidataanalytics. locations. suggestContext</code></p>
 <p><code>geminidataanalytics. locations. useDataEngineeringAgent</code></p>
 <p><code>iam.serviceAccounts.actAs</code></p>
 <p><code>iam.serviceAccounts.get</code></p>
@@ -1697,6 +1730,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>alloydb.clusters.export</code></li>
 <li><code>alloydb. clusters. generateClientCertificate</code></li>
 <li><code>alloydb.clusters.get</code></li>
+<li><code>alloydb.clusters.getBackupDr</code></li>
 <li><code>alloydb.clusters.import</code></li>
 <li><code>alloydb.clusters.list</code></li>
 <li><code>alloydb. clusters. listEffectiveTags</code></li>
@@ -1704,6 +1738,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>alloydb.clusters.promote</code></li>
 <li><code>alloydb.clusters.switchover</code></li>
 <li><code>alloydb.clusters.update</code></li>
+<li><code>alloydb. clusters. updateBackupDr</code></li>
 <li><code>alloydb.clusters.upgrade</code></li>
 <li><code>alloydb.databases.create</code></li>
 <li><code>alloydb.databases.get</code></li>
@@ -1753,6 +1788,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>backupdr. backupPlans. useForCloudSqlInstance</code></p>
 <p><code>backupdr.backupVaults.get</code></p>
 <p><code>backupdr.backupVaults.list</code></p>
+<p><code>backupdr. bvbackups. fetchForAlloydbCluster</code></p>
 <p><code>backupdr. bvbackups. fetchForCloudSqlInstance</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForAlloydbCluster</code></p>
 <p><code>backupdr. bvbackups. useReadOnlyForCloudSqlInstance</code></p>
@@ -1790,6 +1826,13 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>biglake.namespaces.list</code></li>
 <li><code>biglake. namespaces. setIamPolicy</code></li>
 <li><code>biglake.namespaces.update</code></li>
+<li><code>biglake. rowAccessPolicies. create</code></li>
+<li><code>biglake. rowAccessPolicies. delete</code></li>
+<li><code>biglake.rowAccessPolicies.get</code></li>
+<li><code>biglake. rowAccessPolicies. getIamPolicy</code></li>
+<li><code>biglake.rowAccessPolicies.list</code></li>
+<li><code>biglake. rowAccessPolicies. setIamPolicy</code></li>
+<li><code>biglake. rowAccessPolicies. update</code></li>
 <li><code>biglake.tables.create</code></li>
 <li><code>biglake. tables. createPartitions</code></li>
 <li><code>biglake.tables.delete</code></li>
@@ -1801,10 +1844,18 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>biglake.tables.listPartitions</code></li>
 <li><code>biglake.tables.lock</code></li>
 <li><code>biglake.tables.register</code></li>
+<li><code>biglake. tables. setColumnDataPolicy</code></li>
 <li><code>biglake.tables.setIamPolicy</code></li>
 <li><code>biglake.tables.update</code></li>
 <li><code>biglake.tables.updateData</code></li>
 <li><code>biglake. tables. updatePartitions</code></li>
+<li><code>biglake.views.create</code></li>
+<li><code>biglake.views.delete</code></li>
+<li><code>biglake.views.get</code></li>
+<li><code>biglake.views.getIamPolicy</code></li>
+<li><code>biglake.views.list</code></li>
+<li><code>biglake.views.setIamPolicy</code></li>
+<li><code>biglake.views.update</code></li>
 </ul>
 <p><code>bigquery.bireservations.*</code></p>
 <ul>
@@ -2448,6 +2499,11 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>compute. networkEndpointGroups. list</code></p>
 <p><code>compute. networkEndpointGroups. listEffectiveTags</code></p>
 <p><code>compute. networkEndpointGroups. listTagBindings</code></p>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -3960,6 +4016,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>developerconnect. connections. processGitHubAppCreationCallback</code></p>
 <p><code>developerconnect. connections. processGitHubOAuthCallback</code></p>
 <p><code>developerconnect. connections. update</code></p>
+<p><code>developerconnect. connections. use</code></p>
 <p><code>developerconnect. gitRepositoryLinks. addPullRequestComment</code></p>
 <p><code>developerconnect. gitRepositoryLinks. addPullRequestReviewComment</code></p>
 <p><code>developerconnect. gitRepositoryLinks. create</code></p>
@@ -3977,6 +4034,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>developerconnect. gitRepositoryLinks. list</code></p>
 <p><code>developerconnect. gitRepositoryLinks. modifyPullRequest</code></p>
 <p><code>developerconnect. gitRepositoryLinks. openPullRequest</code></p>
+<p><code>developerconnect. gitRepositoryLinks. use</code></p>
 <p><code>developerconnect.locations.*</code></p>
 <ul>
 <li><code>developerconnect.locations.get</code></li>
@@ -5221,6 +5279,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>compute. networkEndpointGroups. listEffectiveTags</code></li>
 <li><code>compute. networkEndpointGroups. listTagBindings</code></li>
 <li><code>compute. networkEndpointGroups. use</code></li>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
 <li><code>compute.networkProfiles.get</code></li>
 <li><code>compute.networkProfiles.list</code></li>
 <li><code>compute.networks.access</code></li>
@@ -6734,6 +6794,11 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>networkservices. endpointPolicies. get</code></li>
 <li><code>networkservices. endpointPolicies. list</code></li>
 <li><code>networkservices. endpointPolicies. update</code></li>
+<li><code>networkservices. extensionBindings. create</code></li>
+<li><code>networkservices. extensionBindings. delete</code></li>
+<li><code>networkservices. extensionBindings. get</code></li>
+<li><code>networkservices. extensionBindings. list</code></li>
+<li><code>networkservices. extensionBindings. update</code></li>
 <li><code>networkservices. gateways. create</code></li>
 <li><code>networkservices. gateways. createTagBinding</code></li>
 <li><code>networkservices. gateways. delete</code></li>
@@ -6812,6 +6877,10 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>networkservices. operations. delete</code></li>
 <li><code>networkservices.operations.get</code></li>
 <li><code>networkservices. operations. list</code></li>
+<li><code>networkservices. producerExtensions. create</code></li>
+<li><code>networkservices. producerExtensions. delete</code></li>
+<li><code>networkservices. producerExtensions. get</code></li>
+<li><code>networkservices. producerExtensions. list</code></li>
 <li><code>networkservices. route_views. get</code></li>
 <li><code>networkservices. route_views. list</code></li>
 <li><code>networkservices. serviceBindings. create</code></li>
@@ -7086,10 +7155,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform. agentExamples. update</code></li>
 </ul>
 <p><code>aiplatform.agents.create</code></p>
-<p><code>aiplatform.agents.delete</code></p>
-<p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.list</code></p>
-<p><code>aiplatform.agents.update</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform. analyzedInvocations.*</code></p>
 <ul>
 <li><code>aiplatform. analyzedInvocations. get</code></li>
@@ -7133,6 +7199,12 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform.artifacts.list</code></li>
 <li><code>aiplatform.artifacts.update</code></li>
 </ul>
+<p><code>aiplatform.backtests.*</code></p>
+<ul>
+<li><code>aiplatform.backtests.create</code></li>
+<li><code>aiplatform.backtests.get</code></li>
+<li><code>aiplatform.backtests.list</code></li>
+</ul>
 <p><code>aiplatform. batchPredictionJobs.*</code></p>
 <ul>
 <li><code>aiplatform. batchPredictionJobs. cancel</code></li>
@@ -7153,6 +7225,14 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform.cachedContents.get</code></li>
 <li><code>aiplatform.cachedContents.list</code></li>
 <li><code>aiplatform. cachedContents. update</code></li>
+</ul>
+<p><code>aiplatform.claudeFiles.*</code></p>
+<ul>
+<li><code>aiplatform.claudeFiles.create</code></li>
+<li><code>aiplatform.claudeFiles.delete</code></li>
+<li><code>aiplatform. claudeFiles. download</code></li>
+<li><code>aiplatform.claudeFiles.get</code></li>
+<li><code>aiplatform.claudeFiles.list</code></li>
 </ul>
 <p><code>aiplatform.consents.*</code></p>
 <ul>
@@ -7253,11 +7333,13 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform.endpoints.delete</code></li>
 <li><code>aiplatform.endpoints.deploy</code></li>
 <li><code>aiplatform.endpoints.explain</code></li>
+<li><code>aiplatform. endpoints. fetchPublisherModelConfig</code></li>
 <li><code>aiplatform.endpoints.get</code></li>
 <li><code>aiplatform. endpoints. getIamPolicy</code></li>
 <li><code>aiplatform.endpoints.list</code></li>
 <li><code>aiplatform.endpoints.predict</code></li>
 <li><code>aiplatform. endpoints. setIamPolicy</code></li>
+<li><code>aiplatform. endpoints. setPublisherModelConfig</code></li>
 <li><code>aiplatform.endpoints.undeploy</code></li>
 <li><code>aiplatform.endpoints.update</code></li>
 </ul>
@@ -7492,6 +7574,14 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform.memories.retrieve</code></li>
 <li><code>aiplatform.memories.update</code></li>
 </ul>
+<p><code>aiplatform.memoryBanks.*</code></p>
+<ul>
+<li><code>aiplatform.memoryBanks.create</code></li>
+<li><code>aiplatform.memoryBanks.delete</code></li>
+<li><code>aiplatform.memoryBanks.get</code></li>
+<li><code>aiplatform.memoryBanks.list</code></li>
+<li><code>aiplatform.memoryBanks.update</code></li>
+</ul>
 <p><code>aiplatform.memoryRevisions.*</code></p>
 <ul>
 <li><code>aiplatform.memoryRevisions.get</code></li>
@@ -7696,6 +7786,11 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform. reasoningEngines. setIamPolicy</code></li>
 <li><code>aiplatform. reasoningEngines. update</code></li>
 </ul>
+<p><code>aiplatform.responses.*</code></p>
+<ul>
+<li><code>aiplatform.responses.delete</code></li>
+<li><code>aiplatform.responses.get</code></li>
+</ul>
 <p><code>aiplatform. sandboxEnvironments.*</code></p>
 <ul>
 <li><code>aiplatform. sandboxEnvironments. create</code></li>
@@ -7754,15 +7849,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform.studies.get</code></li>
 <li><code>aiplatform.studies.list</code></li>
 <li><code>aiplatform.studies.update</code></li>
-</ul>
-<p><code>aiplatform.tasks.*</code></p>
-<ul>
-<li><code>aiplatform.tasks.cancel</code></li>
-<li><code>aiplatform.tasks.create</code></li>
-<li><code>aiplatform.tasks.delete</code></li>
-<li><code>aiplatform.tasks.get</code></li>
-<li><code>aiplatform.tasks.list</code></li>
-<li><code>aiplatform.tasks.update</code></li>
 </ul>
 <p><code>aiplatform. tensorboardExperiments.*</code></p>
 <ul>
@@ -7829,6 +7915,13 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>aiplatform. tuningJobs. optimizePrompt</code></li>
 <li><code>aiplatform. tuningJobs. validateReinforcementTuningReward</code></li>
 <li><code>aiplatform. tuningJobs. vertexTune</code></li>
+</ul>
+<p><code>aiplatform.voices.*</code></p>
+<ul>
+<li><code>aiplatform.voices.create</code></li>
+<li><code>aiplatform.voices.delete</code></li>
+<li><code>aiplatform.voices.get</code></li>
+<li><code>aiplatform.voices.list</code></li>
 </ul>
 <p><code>bigquery.config.get</code></p>
 <p><code>bigquery.dataPolicies.attach</code></p>
@@ -7983,6 +8076,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 </ul>
 <p><code>compute.reservations.get</code></p>
 <p><code>compute.reservations.list</code></p>
+<p><code>compute.subnetworks.get</code></p>
+<p><code>compute.subnetworks.list</code></p>
 <p><code>compute.zones.*</code></p>
 <ul>
 <li><code>compute.zones.get</code></li>
@@ -9036,6 +9131,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>run.workerpools.sshRead</code></p>
 <p><code>run.workerpools.sshRoot</code></p>
 <p><code>run.workerpools.update</code></p>
+<p><code>serviceusage.services.get</code></p>
+<p><code>serviceusage.services.list</code></p>
 <p><code>stackdriver.projects.get</code></p>
 <p><code>stackdriver. resourceMetadata. list</code></p>
 <p><code>storage.folders.*</code></p>
@@ -9621,6 +9718,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>compute. networkEndpointGroups. listEffectiveTags</code></li>
 <li><code>compute. networkEndpointGroups. listTagBindings</code></li>
 <li><code>compute. networkEndpointGroups. use</code></li>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
 <li><code>compute.networkProfiles.get</code></li>
 <li><code>compute.networkProfiles.list</code></li>
 <li><code>compute.networks.access</code></li>
@@ -10881,6 +10980,11 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>networkservices. endpointPolicies. get</code></li>
 <li><code>networkservices. endpointPolicies. list</code></li>
 <li><code>networkservices. endpointPolicies. update</code></li>
+<li><code>networkservices. extensionBindings. create</code></li>
+<li><code>networkservices. extensionBindings. delete</code></li>
+<li><code>networkservices. extensionBindings. get</code></li>
+<li><code>networkservices. extensionBindings. list</code></li>
+<li><code>networkservices. extensionBindings. update</code></li>
 <li><code>networkservices. gateways. create</code></li>
 <li><code>networkservices. gateways. createTagBinding</code></li>
 <li><code>networkservices. gateways. delete</code></li>
@@ -10959,6 +11063,10 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>networkservices. operations. delete</code></li>
 <li><code>networkservices.operations.get</code></li>
 <li><code>networkservices. operations. list</code></li>
+<li><code>networkservices. producerExtensions. create</code></li>
+<li><code>networkservices. producerExtensions. delete</code></li>
+<li><code>networkservices. producerExtensions. get</code></li>
+<li><code>networkservices. producerExtensions. list</code></li>
 <li><code>networkservices. route_views. get</code></li>
 <li><code>networkservices. route_views. list</code></li>
 <li><code>networkservices. serviceBindings. create</code></li>
@@ -11102,9 +11210,11 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform.apps.list</code></p>
 <p><code>aiplatform.artifacts.get</code></p>
 <p><code>aiplatform.artifacts.list</code></p>
+<p><code>aiplatform.backtests.list</code></p>
 <p><code>aiplatform. batchPredictionJobs. get</code></p>
 <p><code>aiplatform. batchPredictionJobs. list</code></p>
 <p><code>aiplatform.cachedContents.list</code></p>
+<p><code>aiplatform.claudeFiles.list</code></p>
 <p><code>aiplatform.contexts.list</code></p>
 <p><code>aiplatform.customJobs.get</code></p>
 <p><code>aiplatform.customJobs.list</code></p>
@@ -11150,6 +11260,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform.interactions.list</code></p>
 <p><code>aiplatform.locations.list</code></p>
 <p><code>aiplatform.memories.list</code></p>
+<p><code>aiplatform.memoryBanks.list</code></p>
 <p><code>aiplatform. memoryRevisions. list</code></p>
 <p><code>aiplatform. metadataSchemas. list</code></p>
 <p><code>aiplatform.metadataStores.list</code></p>
@@ -11194,6 +11305,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform.trials.list</code></p>
 <p><code>aiplatform.tuningJobs.get</code></p>
 <p><code>aiplatform.tuningJobs.list</code></p>
+<p><code>aiplatform.voices.list</code></p>
 <p><code>alloydb.backups.list</code></p>
 <p><code>alloydb. backups. listEffectiveTags</code></p>
 <p><code>alloydb. backups. listTagBindings</code></p>
@@ -11335,7 +11447,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>apim.observationSources.list</code></p>
 <p><code>apim.operations.list</code></p>
 <p><code>appengine.instances.list</code></p>
-<p><code>appengine.memcache.list</code></p>
 <p><code>appengine.operations.list</code></p>
 <p><code>appengine.services.list</code></p>
 <p><code>appengine.versions.list</code></p>
@@ -11559,8 +11670,12 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>biglake.locks.list</code></p>
 <p><code>biglake. namespaces. getIamPolicy</code></p>
 <p><code>biglake.namespaces.list</code></p>
+<p><code>biglake. rowAccessPolicies. getIamPolicy</code></p>
+<p><code>biglake.rowAccessPolicies.list</code></p>
 <p><code>biglake.tables.getIamPolicy</code></p>
 <p><code>biglake.tables.list</code></p>
+<p><code>biglake.views.getIamPolicy</code></p>
+<p><code>biglake.views.list</code></p>
 <p><code>bigquery. capacityCommitments. list</code></p>
 <p><code>bigquery. connections. getIamPolicy</code></p>
 <p><code>bigquery.connections.list</code></p>
@@ -11668,6 +11783,9 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>ces.agents.list</code></p>
 <p><code>ces.appVersions.list</code></p>
 <p><code>ces.apps.list</code></p>
+<p><code>ces.apps.listEffectiveTags</code></p>
+<p><code>ces.apps.listTagBindings</code></p>
+<p><code>ces.arcSessions.list</code></p>
 <p><code>ces.assistantSessions.list</code></p>
 <p><code>ces.changelogs.list</code></p>
 <p><code>ces.conversations.list</code></p>
@@ -11966,10 +12084,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>cloudasset. assets. exportFirestoreDatabases</code></li>
 <li><code>cloudasset. assets. exportGKEHubFeatures</code></li>
 <li><code>cloudasset. assets. exportGKEHubMemberships</code></li>
-<li><code>cloudasset. assets. exportGameservicesGameServerClusters</code></li>
-<li><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></li>
-<li><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></li>
-<li><code>cloudasset. assets. exportGameservicesRealms</code></li>
 <li><code>cloudasset. assets. exportGkeBackupBackupPlans</code></li>
 <li><code>cloudasset. assets. exportGkeBackupBackups</code></li>
 <li><code>cloudasset. assets. exportGkeBackupRestorePlans</code></li>
@@ -12240,10 +12354,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>cloudasset. assets. listFirestoreDatabases</code></li>
 <li><code>cloudasset. assets. listGKEHubFeatures</code></li>
 <li><code>cloudasset. assets. listGKEHubMemberships</code></li>
-<li><code>cloudasset. assets. listGameservicesGameServerClusters</code></li>
-<li><code>cloudasset. assets. listGameservicesGameServerConfigs</code></li>
-<li><code>cloudasset. assets. listGameservicesGameServerDeployments</code></li>
-<li><code>cloudasset. assets. listGameservicesRealms</code></li>
 <li><code>cloudasset. assets. listGkeBackupBackupPlans</code></li>
 <li><code>cloudasset. assets. listGkeBackupBackups</code></li>
 <li><code>cloudasset. assets. listGkeBackupRestorePlans</code></li>
@@ -12821,6 +12931,11 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>compute. networkEndpointGroups. list</code></p>
 <p><code>compute. networkEndpointGroups. listEffectiveTags</code></p>
 <p><code>compute. networkEndpointGroups. listTagBindings</code></p>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -13104,10 +13219,14 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>config.revisions.list</code></p>
 <p><code>config.terraformversions.list</code></p>
 <p><code>configdelivery. fleetPackages. list</code></p>
+<p><code>configdelivery. fleetPackages. listEffectiveTags</code></p>
+<p><code>configdelivery. fleetPackages. listTagBindings</code></p>
 <p><code>configdelivery.locations.list</code></p>
 <p><code>configdelivery.operations.list</code></p>
 <p><code>configdelivery.releases.list</code></p>
 <p><code>configdelivery. resourceBundles. list</code></p>
+<p><code>configdelivery. resourceBundles. listEffectiveTags</code></p>
+<p><code>configdelivery. resourceBundles. listTagBindings</code></p>
 <p><code>configdelivery.rollouts.list</code></p>
 <p><code>configdelivery.variants.list</code></p>
 <p><code>connectors.actions.list</code></p>
@@ -13859,12 +13978,20 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>externalexposure. operations. list</code></p>
 <p><code>externalexposure. scanMetrics. get</code></p>
 <p><code>faulttesting. affectedResources. list</code></p>
+<p><code>faulttesting. exclusionWindows. listEffectiveTags</code></p>
+<p><code>faulttesting. exclusionWindows. listTagBindings</code></p>
 <p><code>faulttesting. experimentTemplates. list</code></p>
+<p><code>faulttesting. experimentTemplates. listEffectiveTags</code></p>
+<p><code>faulttesting. experimentTemplates. listTagBindings</code></p>
 <p><code>faulttesting.experiments.list</code></p>
+<p><code>faulttesting. experiments. listEffectiveTags</code></p>
+<p><code>faulttesting. experiments. listTagBindings</code></p>
 <p><code>faulttesting.locations.list</code></p>
 <p><code>faulttesting.operations.list</code></p>
 <p><code>faulttesting. validationResources. list</code></p>
 <p><code>faulttesting.validations.list</code></p>
+<p><code>faulttesting. validations. listEffectiveTags</code></p>
+<p><code>faulttesting. validations. listTagBindings</code></p>
 <p><code>fcmdata.deliverydata.list</code></p>
 <p><code>file.backups.list</code></p>
 <p><code>file.backups.listEffectiveTags</code></p>
@@ -13962,6 +14089,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>gdchardwaremanagement. zones. list</code></p>
 <p><code>gdchardwaremanagement. zones. listEffectiveTags</code></p>
 <p><code>gdchardwaremanagement. zones. listTagBindings</code></p>
+<p><code>geminicloudassist.agents.list</code></p>
 <p><code>geminicloudassist. investigationRevisions. list</code></p>
 <p><code>geminicloudassist. investigations. getIamPolicy</code></p>
 <p><code>geminicloudassist. investigations. list</code></p>
@@ -14063,6 +14191,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>iam.denypolicies.list</code></p>
 <p><code>iam.googleapis. com/oauthClientCredentials. list</code></p>
 <p><code>iam.googleapis. com/oauthClients. list</code></p>
+<p><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderKeys. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderScimGroups. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderScimUsers. list</code></p>
@@ -14492,6 +14621,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>networkservices. endpointConfigSelectors. listTagBindings</code></p>
 <p><code>networkservices. endpointPolicies. get</code></p>
 <p><code>networkservices. endpointPolicies. list</code></p>
+<p><code>networkservices. extensionBindings. get</code></p>
+<p><code>networkservices. extensionBindings. list</code></p>
 <p><code>networkservices.gateways.get</code></p>
 <p><code>networkservices.gateways.list</code></p>
 <p><code>networkservices. gateways. listEffectiveTags</code></p>
@@ -14526,6 +14657,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>networkservices. meshes. listTagBindings</code></p>
 <p><code>networkservices.operations.get</code></p>
 <p><code>networkservices. operations. list</code></p>
+<p><code>networkservices. producerExtensions. get</code></p>
+<p><code>networkservices. producerExtensions. list</code></p>
 <p><code>networkservices.route_views.*</code></p>
 <ul>
 <li><code>networkservices. route_views. get</code></li>
@@ -14553,8 +14686,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>notebooks. instances. listTagBindings</code></p>
 <p><code>notebooks.locations.list</code></p>
 <p><code>notebooks.operations.list</code></p>
-<p><code>notebooks. runtimes. getIamPolicy</code></p>
-<p><code>notebooks.runtimes.list</code></p>
 <p><code>notebooks. schedules. getIamPolicy</code></p>
 <p><code>notebooks.schedules.list</code></p>
 <p><code>observability. analyticsViews. list</code></p>
@@ -15022,6 +15153,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>securesourcemanager.hooks.list</code></p>
 <p><code>securesourcemanager. instances. getIamPolicy</code></p>
 <p><code>securesourcemanager. instances. list</code></p>
+<p><code>securesourcemanager. instances. listEffectiveTags</code></p>
+<p><code>securesourcemanager. instances. listTagBindings</code></p>
 <p><code>securesourcemanager. issuecomments. list</code></p>
 <p><code>securesourcemanager. issues. list</code></p>
 <p><code>securesourcemanager. locations. list</code></p>
@@ -15030,6 +15163,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>securesourcemanager. pullRequests. list</code></p>
 <p><code>securesourcemanager. repositories. getIamPolicy</code></p>
 <p><code>securesourcemanager. repositories. list</code></p>
+<p><code>securesourcemanager. repositories. listEffectiveTags</code></p>
+<p><code>securesourcemanager. repositories. listTagBindings</code></p>
 <p><code>securesourcemanager. sshkeys. list</code></p>
 <p><code>securitycenter.assets.group</code></p>
 <p><code>securitycenter.assets.list</code></p>
@@ -15165,6 +15300,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>serviceextensions. locations. list</code></p>
 <p><code>servicehealth.artifacts.list</code></p>
 <p><code>servicehealth.events.list</code></p>
+<p><code>servicehealth.impacts.list</code></p>
 <p><code>servicehealth.locations.list</code></p>
 <p><code>servicehealth. organizationEvents. list</code></p>
 <p><code>servicehealth. organizationImpacts. list</code></p>
@@ -15262,6 +15398,10 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>telcoautomation. orchestrationClusters. list</code></p>
 <p><code>telcoautomation. publicBlueprints. list</code></p>
 <p><code>telemetry. consumers. getIamPolicy</code></p>
+<p><code>telemetrymanagement. locations. list</code></p>
+<p><code>telemetrymanagement. operations. list</code></p>
+<p><code>telemetrymanagement. pipelines. list</code></p>
+<p><code>telemetrymanagement. routes. list</code></p>
 <p><code>threatintelligence.alerts.list</code></p>
 <p><code>threatintelligence. configurations. list</code></p>
 <p><code>threatintelligence. findings. list</code></p>
@@ -15721,10 +15861,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>cloudasset. assets. exportFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. exportGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. exportGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. exportGameservicesRealms</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. exportGkeBackupRestorePlans</code></p>
@@ -15995,10 +16131,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>cloudasset. assets. listFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. listGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. listGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. listGameservicesRealms</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. listGkeBackupRestorePlans</code></p>
@@ -16629,6 +16761,11 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>compute. networkEndpointGroups. listEffectiveTags</code></li>
 <li><code>compute. networkEndpointGroups. listTagBindings</code></li>
 <li><code>compute. networkEndpointGroups. use</code></li>
+</ul>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
 </ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
@@ -17539,9 +17676,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform. agentAnomalyDetectionScopes. list</code></p>
 <p><code>aiplatform.agentExamples.get</code></p>
 <p><code>aiplatform.agentExamples.list</code></p>
-<p><code>aiplatform.agents.get</code></p>
-<p><code>aiplatform.agents.getIamPolicy</code></p>
-<p><code>aiplatform.agents.list</code></p>
+<p><code>aiplatform.agents.search</code></p>
 <p><code>aiplatform. analyzedInvocations.*</code></p>
 <ul>
 <li><code>aiplatform. analyzedInvocations. get</code></li>
@@ -17561,11 +17696,16 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform.apps.list</code></p>
 <p><code>aiplatform.artifacts.get</code></p>
 <p><code>aiplatform.artifacts.list</code></p>
+<p><code>aiplatform.backtests.get</code></p>
+<p><code>aiplatform.backtests.list</code></p>
 <p><code>aiplatform. batchPredictionJobs. get</code></p>
 <p><code>aiplatform. batchPredictionJobs. list</code></p>
 <p><code>aiplatform.cacheConfigs.get</code></p>
 <p><code>aiplatform.cachedContents.get</code></p>
 <p><code>aiplatform.cachedContents.list</code></p>
+<p><code>aiplatform. claudeFiles. download</code></p>
+<p><code>aiplatform.claudeFiles.get</code></p>
+<p><code>aiplatform.claudeFiles.list</code></p>
 <p><code>aiplatform.consents.get</code></p>
 <p><code>aiplatform.contexts.get</code></p>
 <p><code>aiplatform.contexts.list</code></p>
@@ -17591,6 +17731,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform.edgeDevices.get</code></p>
 <p><code>aiplatform.edgeDevices.list</code></p>
 <p><code>aiplatform.endpoints.explain</code></p>
+<p><code>aiplatform. endpoints. fetchPublisherModelConfig</code></p>
 <p><code>aiplatform.endpoints.get</code></p>
 <p><code>aiplatform. endpoints. getIamPolicy</code></p>
 <p><code>aiplatform.endpoints.list</code></p>
@@ -17669,6 +17810,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform.memories.get</code></p>
 <p><code>aiplatform.memories.list</code></p>
 <p><code>aiplatform.memories.retrieve</code></p>
+<p><code>aiplatform.memoryBanks.get</code></p>
+<p><code>aiplatform.memoryBanks.list</code></p>
 <p><code>aiplatform.memoryRevisions.get</code></p>
 <p><code>aiplatform. memoryRevisions. list</code></p>
 <p><code>aiplatform.metadataSchemas.get</code></p>
@@ -17735,6 +17878,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform. reasoningEngines. getIamPolicy</code></p>
 <p><code>aiplatform. reasoningEngines. list</code></p>
 <p><code>aiplatform. reasoningEngines. query</code></p>
+<p><code>aiplatform.responses.get</code></p>
 <p><code>aiplatform. sandboxEnvironments. get</code></p>
 <p><code>aiplatform. sandboxEnvironments. list</code></p>
 <p><code>aiplatform.schedules.get</code></p>
@@ -17749,8 +17893,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform. specialistPools. list</code></p>
 <p><code>aiplatform.studies.get</code></p>
 <p><code>aiplatform.studies.list</code></p>
-<p><code>aiplatform.tasks.get</code></p>
-<p><code>aiplatform.tasks.list</code></p>
 <p><code>aiplatform. tensorboardExperiments. get</code></p>
 <p><code>aiplatform. tensorboardExperiments. list</code></p>
 <p><code>aiplatform.tensorboardRuns.get</code></p>
@@ -17767,12 +17909,15 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>aiplatform.trials.list</code></p>
 <p><code>aiplatform.tuningJobs.get</code></p>
 <p><code>aiplatform.tuningJobs.list</code></p>
+<p><code>aiplatform.voices.get</code></p>
+<p><code>aiplatform.voices.list</code></p>
 <p><code>alloydb.backups.get</code></p>
 <p><code>alloydb.backups.list</code></p>
 <p><code>alloydb. backups. listEffectiveTags</code></p>
 <p><code>alloydb. backups. listTagBindings</code></p>
 <p><code>alloydb.clusters.export</code></p>
 <p><code>alloydb.clusters.get</code></p>
+<p><code>alloydb.clusters.getBackupDr</code></p>
 <p><code>alloydb.clusters.list</code></p>
 <p><code>alloydb. clusters. listEffectiveTags</code></p>
 <p><code>alloydb. clusters. listTagBindings</code></p>
@@ -18087,8 +18232,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>appengine.instances.get</code></p>
 <p><code>appengine.instances.list</code></p>
 <p><code>appengine.memcache.get</code></p>
-<p><code>appengine.memcache.getKey</code></p>
-<p><code>appengine.memcache.list</code></p>
 <p><code>appengine.operations.*</code></p>
 <ul>
 <li><code>appengine.operations.get</code></li>
@@ -18342,6 +18485,7 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>backupdr. backupVaults. listEffectiveTags</code></p>
 <p><code>backupdr. backupVaults. listTagBindings</code></p>
 <p><code>backupdr. bindingMatchingResources. list</code></p>
+<p><code>backupdr. bvbackups. fetchForAlloydbCluster</code></p>
 <p><code>backupdr. bvbackups. fetchForCloudSqlInstance</code></p>
 <p><code>backupdr. bvbackups. fetchForComputeDisk</code></p>
 <p><code>backupdr. bvbackups. fetchForComputeInstance</code></p>
@@ -18490,11 +18634,17 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>biglake.namespaces.get</code></p>
 <p><code>biglake. namespaces. getIamPolicy</code></p>
 <p><code>biglake.namespaces.list</code></p>
+<p><code>biglake.rowAccessPolicies.get</code></p>
+<p><code>biglake. rowAccessPolicies. getIamPolicy</code></p>
+<p><code>biglake.rowAccessPolicies.list</code></p>
 <p><code>biglake.tables.get</code></p>
 <p><code>biglake.tables.getData</code></p>
 <p><code>biglake.tables.getIamPolicy</code></p>
 <p><code>biglake.tables.list</code></p>
 <p><code>biglake.tables.listPartitions</code></p>
+<p><code>biglake.views.get</code></p>
+<p><code>biglake.views.getIamPolicy</code></p>
+<p><code>biglake.views.list</code></p>
 <p><code>bigquery.bireservations.get</code></p>
 <p><code>bigquery. capacityCommitments. get</code></p>
 <p><code>bigquery. capacityCommitments. list</code></p>
@@ -18733,7 +18883,13 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>ces.apps.export</code></p>
 <p><code>ces.apps.get</code></p>
 <p><code>ces.apps.list</code></p>
-<p><code>ces.arcSessions.get</code></p>
+<p><code>ces.apps.listEffectiveTags</code></p>
+<p><code>ces.apps.listTagBindings</code></p>
+<p><code>ces.arcSessions.*</code></p>
+<ul>
+<li><code>ces.arcSessions.get</code></li>
+<li><code>ces.arcSessions.list</code></li>
+</ul>
 <p><code>ces.assistantSessions.get</code></p>
 <p><code>ces.assistantSessions.list</code></p>
 <p><code>ces.changelogs.*</code></p>
@@ -19071,6 +19227,9 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>chronicle.referenceLists.get</code></p>
 <p><code>chronicle.referenceLists.list</code></p>
 <p><code>chronicle. referenceLists. verifyReferenceList</code></p>
+<p><code>chronicle. remediationActionExecutions. get</code></p>
+<p><code>chronicle. remediationActions. get</code></p>
+<p><code>chronicle.remediationPlans.get</code></p>
 <p><code>chronicle.remoteAgents.get</code></p>
 <p><code>chronicle.requestTemplates.get</code></p>
 <p><code>chronicle.retrohunts.get</code></p>
@@ -19384,10 +19543,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>cloudasset. assets. exportFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. exportGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. exportGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. exportGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. exportGameservicesRealms</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. exportGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. exportGkeBackupRestorePlans</code></p>
@@ -19658,10 +19813,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>cloudasset. assets. listFirestoreDatabases</code></p>
 <p><code>cloudasset. assets. listGKEHubFeatures</code></p>
 <p><code>cloudasset. assets. listGKEHubMemberships</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerClusters</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerConfigs</code></p>
-<p><code>cloudasset. assets. listGameservicesGameServerDeployments</code></p>
-<p><code>cloudasset. assets. listGameservicesRealms</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackupPlans</code></p>
 <p><code>cloudasset. assets. listGkeBackupBackups</code></p>
 <p><code>cloudasset. assets. listGkeBackupRestorePlans</code></p>
@@ -20452,6 +20603,11 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>compute. networkEndpointGroups. list</code></p>
 <p><code>compute. networkEndpointGroups. listEffectiveTags</code></p>
 <p><code>compute. networkEndpointGroups. listTagBindings</code></p>
+<p><code>compute. networkLocationBindings.*</code></p>
+<ul>
+<li><code>compute. networkLocationBindings. get</code></li>
+<li><code>compute. networkLocationBindings. list</code></li>
+</ul>
 <p><code>compute.networkProfiles.*</code></p>
 <ul>
 <li><code>compute.networkProfiles.get</code></li>
@@ -20761,6 +20917,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 </ul>
 <p><code>configdelivery. fleetPackages. get</code></p>
 <p><code>configdelivery. fleetPackages. list</code></p>
+<p><code>configdelivery. fleetPackages. listEffectiveTags</code></p>
+<p><code>configdelivery. fleetPackages. listTagBindings</code></p>
 <p><code>configdelivery.locations.*</code></p>
 <ul>
 <li><code>configdelivery.locations.get</code></li>
@@ -20772,6 +20930,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>configdelivery.releases.list</code></p>
 <p><code>configdelivery. resourceBundles. get</code></p>
 <p><code>configdelivery. resourceBundles. list</code></p>
+<p><code>configdelivery. resourceBundles. listEffectiveTags</code></p>
+<p><code>configdelivery. resourceBundles. listTagBindings</code></p>
 <p><code>configdelivery.rollouts.get</code></p>
 <p><code>configdelivery.rollouts.list</code></p>
 <p><code>configdelivery.variants.get</code></p>
@@ -21440,7 +21600,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>dataplex.entities.get</code></p>
 <p><code>dataplex.entities.list</code></p>
 <p><code>dataplex.entries.get</code></p>
-<p><code>dataplex.entries.getData</code></p>
 <p><code>dataplex.entries.list</code></p>
 <p><code>dataplex.entryGroups.export</code></p>
 <p><code>dataplex.entryGroups.get</code></p>
@@ -21888,11 +22047,16 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>discoveryengine. documents. batchGetDocumentsMetadata</code></p>
 <p><code>discoveryengine.documents.get</code></p>
 <p><code>discoveryengine.documents.list</code></p>
+<p><code>discoveryengine. engines. discoverAgents</code></p>
+<p><code>discoveryengine. engines. discoverMcpServers</code></p>
 <p><code>discoveryengine.engines.get</code></p>
 <p><code>discoveryengine. engines. getEngineUserData</code></p>
 <p><code>discoveryengine. engines. getIamPolicy</code></p>
 <p><code>discoveryengine. engines. getPersonalContext</code></p>
 <p><code>discoveryengine.engines.list</code></p>
+<p><code>discoveryengine. engines. retrieveRequestableAgent</code></p>
+<p><code>discoveryengine. engines. retrieveRequestableAgents</code></p>
+<p><code>discoveryengine. engines. retrieveRequestedAgents</code></p>
 <p><code>discoveryengine. evaluations. get</code></p>
 <p><code>discoveryengine. evaluations. list</code></p>
 <p><code>discoveryengine. groundingConfigs. check</code></p>
@@ -22281,10 +22445,16 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>faulttesting. affectedResources. get</code></li>
 <li><code>faulttesting. affectedResources. list</code></li>
 </ul>
+<p><code>faulttesting. exclusionWindows. listEffectiveTags</code></p>
+<p><code>faulttesting. exclusionWindows. listTagBindings</code></p>
 <p><code>faulttesting. experimentTemplates. get</code></p>
 <p><code>faulttesting. experimentTemplates. list</code></p>
+<p><code>faulttesting. experimentTemplates. listEffectiveTags</code></p>
+<p><code>faulttesting. experimentTemplates. listTagBindings</code></p>
 <p><code>faulttesting.experiments.get</code></p>
 <p><code>faulttesting.experiments.list</code></p>
+<p><code>faulttesting. experiments. listEffectiveTags</code></p>
+<p><code>faulttesting. experiments. listTagBindings</code></p>
 <p><code>faulttesting.locations.*</code></p>
 <ul>
 <li><code>faulttesting.locations.get</code></li>
@@ -22299,6 +22469,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 </ul>
 <p><code>faulttesting.validations.get</code></p>
 <p><code>faulttesting.validations.list</code></p>
+<p><code>faulttesting. validations. listEffectiveTags</code></p>
+<p><code>faulttesting. validations. listTagBindings</code></p>
 <p><code>fcmdata.deliverydata.list</code></p>
 <p><code>file.backups.get</code></p>
 <p><code>file.backups.list</code></p>
@@ -22536,7 +22708,9 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>gdchardwaremanagement. zones. list</code></p>
 <p><code>gdchardwaremanagement. zones. listEffectiveTags</code></p>
 <p><code>gdchardwaremanagement. zones. listTagBindings</code></p>
+<p><code>geminicloudassist.agents.get</code></p>
 <p><code>geminicloudassist. agents. invoke</code></p>
+<p><code>geminicloudassist.agents.list</code></p>
 <p><code>geminicloudassist. instances. explain</code></p>
 <p><code>geminicloudassist. investigationRevisions. get</code></p>
 <p><code>geminicloudassist. investigationRevisions. list</code></p>
@@ -22560,6 +22734,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>geminidataanalytics. locations. chat</code></li>
 <li><code>geminidataanalytics. locations. get</code></li>
 <li><code>geminidataanalytics. locations. list</code></li>
+<li><code>geminidataanalytics. locations. queryData</code></li>
+<li><code>geminidataanalytics. locations. suggestContext</code></li>
 <li><code>geminidataanalytics. locations. useDataEngineeringAgent</code></li>
 </ul>
 <p><code>geminidataanalytics. operations. get</code></p>
@@ -22781,6 +22957,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>iam.googleapis. com/oauthClientCredentials. list</code></p>
 <p><code>iam.googleapis. com/oauthClients. get</code></p>
 <p><code>iam.googleapis. com/oauthClients. list</code></p>
+<p><code>iam.googleapis. com/workforcePoolInstalledApps. get</code></p>
+<p><code>iam.googleapis. com/workforcePoolInstalledApps. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderKeys. get</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderKeys. list</code></p>
 <p><code>iam.googleapis. com/workforcePoolProviderScimGroups. get</code></p>
@@ -22907,9 +23085,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>integrations.suspensions.list</code></p>
 <p><code>integrations.templates.get</code></p>
 <p><code>integrations.templates.list</code></p>
-<p><code>integrations.templates.share</code></p>
-<p><code>integrations.templates.unshare</code></p>
-<p><code>integrations.templates.use</code></p>
 <p><code>integrations.testCases.get</code></p>
 <p><code>integrations.testCases.list</code></p>
 <p><code>issuerswitch. accountManagerTransactions. list</code></p>
@@ -23050,13 +23225,13 @@ This page lists the predefined roles that are designed to be granted to users wi
 </ul>
 <p><code>lustre.operations.get</code></p>
 <p><code>lustre.operations.list</code></p>
-<p><code>maintenance.*</code></p>
+<p><code>maintenance.locations.*</code></p>
 <ul>
 <li><code>maintenance.locations.get</code></li>
 <li><code>maintenance.locations.list</code></li>
-<li><code>maintenance. resourceMaintenances. get</code></li>
-<li><code>maintenance. resourceMaintenances. list</code></li>
 </ul>
+<p><code>maintenance. resourceMaintenances. get</code></p>
+<p><code>maintenance. resourceMaintenances. list</code></p>
 <p><code>managedflink.deployments.get</code></p>
 <p><code>managedflink.deployments.list</code></p>
 <p><code>managedflink.jobs.get</code></p>
@@ -23201,8 +23376,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>memorystore. aclPolicyRevisions. get</code></li>
 <li><code>memorystore. aclPolicyRevisions. list</code></li>
 </ul>
-<p><code>memorystore.authTokens.get</code></p>
-<p><code>memorystore.authTokens.list</code></p>
 <p><code>memorystore. backupCollections. get</code></p>
 <p><code>memorystore. backupCollections. list</code></p>
 <p><code>memorystore. backupCollections. listEffectiveTags</code></p>
@@ -23580,6 +23753,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>networkservices. endpointConfigSelectors. listTagBindings</code></p>
 <p><code>networkservices. endpointPolicies. get</code></p>
 <p><code>networkservices. endpointPolicies. list</code></p>
+<p><code>networkservices. extensionBindings. get</code></p>
+<p><code>networkservices. extensionBindings. list</code></p>
 <p><code>networkservices.gateways.get</code></p>
 <p><code>networkservices.gateways.list</code></p>
 <p><code>networkservices. gateways. listEffectiveTags</code></p>
@@ -23617,6 +23792,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>networkservices. meshes. listTagBindings</code></p>
 <p><code>networkservices.operations.get</code></p>
 <p><code>networkservices. operations. list</code></p>
+<p><code>networkservices. producerExtensions. get</code></p>
+<p><code>networkservices. producerExtensions. list</code></p>
 <p><code>networkservices.route_views.*</code></p>
 <ul>
 <li><code>networkservices. route_views. get</code></li>
@@ -23654,9 +23831,6 @@ This page lists the predefined roles that are designed to be granted to users wi
 </ul>
 <p><code>notebooks.operations.get</code></p>
 <p><code>notebooks.operations.list</code></p>
-<p><code>notebooks.runtimes.get</code></p>
-<p><code>notebooks. runtimes. getIamPolicy</code></p>
-<p><code>notebooks.runtimes.list</code></p>
 <p><code>notebooks.schedules.get</code></p>
 <p><code>notebooks. schedules. getIamPolicy</code></p>
 <p><code>notebooks.schedules.list</code></p>
@@ -24537,6 +24711,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>securesourcemanager. instances. get</code></p>
 <p><code>securesourcemanager. instances. getIamPolicy</code></p>
 <p><code>securesourcemanager. instances. list</code></p>
+<p><code>securesourcemanager. instances. listEffectiveTags</code></p>
+<p><code>securesourcemanager. instances. listTagBindings</code></p>
 <p><code>securesourcemanager. issuecomments. get</code></p>
 <p><code>securesourcemanager. issuecomments. list</code></p>
 <p><code>securesourcemanager.issues.get</code></p>
@@ -24557,6 +24733,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <p><code>securesourcemanager. repositories. get</code></p>
 <p><code>securesourcemanager. repositories. getIamPolicy</code></p>
 <p><code>securesourcemanager. repositories. list</code></p>
+<p><code>securesourcemanager. repositories. listEffectiveTags</code></p>
+<p><code>securesourcemanager. repositories. listTagBindings</code></p>
 <p><code>securesourcemanager. repositories. readIssues</code></p>
 <p><code>securesourcemanager. repositories. readPullRequests</code></p>
 <p><code>securesourcemanager. sshkeys. get</code></p>
@@ -24729,6 +24907,8 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>servicehealth.artifacts.list</code></li>
 <li><code>servicehealth.events.get</code></li>
 <li><code>servicehealth.events.list</code></li>
+<li><code>servicehealth.impacts.get</code></li>
+<li><code>servicehealth.impacts.list</code></li>
 <li><code>servicehealth.locations.get</code></li>
 <li><code>servicehealth.locations.list</code></li>
 <li><code>servicehealth. organizationEvents. get</code></li>
@@ -24938,6 +25118,20 @@ This page lists the predefined roles that are designed to be granted to users wi
 <li><code>telcoautomation. publicBlueprints. get</code></li>
 <li><code>telcoautomation. publicBlueprints. list</code></li>
 </ul>
+<p><code>telemetrymanagement. locations.*</code></p>
+<ul>
+<li><code>telemetrymanagement. locations. get</code></li>
+<li><code>telemetrymanagement. locations. list</code></li>
+</ul>
+<p><code>telemetrymanagement. operations. get</code></p>
+<p><code>telemetrymanagement. operations. list</code></p>
+<p><code>telemetrymanagement. pipelines.*</code></p>
+<ul>
+<li><code>telemetrymanagement. pipelines. get</code></li>
+<li><code>telemetrymanagement. pipelines. list</code></li>
+</ul>
+<p><code>telemetrymanagement.routes.get</code></p>
+<p><code>telemetrymanagement. routes. list</code></p>
 <p><code>threatintelligence. alertdocuments. get</code></p>
 <p><code>threatintelligence.alerts.get</code></p>
 <p><code>threatintelligence.alerts.list</code></p>

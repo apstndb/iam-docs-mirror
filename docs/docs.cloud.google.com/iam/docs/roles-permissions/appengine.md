@@ -39,8 +39,6 @@ This page lists the IAM roles and permissions for App Engine. To search through 
 <li><code>appengine.memcache.addKey</code></li>
 <li><code>appengine.memcache.flush</code></li>
 <li><code>appengine.memcache.get</code></li>
-<li><code>appengine.memcache.getKey</code></li>
-<li><code>appengine.memcache.list</code></li>
 <li><code>appengine.memcache.update</code></li>
 <li><code>appengine.operations.get</code></li>
 <li><code>appengine.operations.list</code></li>
@@ -53,7 +51,6 @@ This page lists the IAM roles and permissions for App Engine. To search through 
 <li><code>appengine.versions.delete</code></li>
 <li><code>appengine. versions. exportAppImage</code></li>
 <li><code>appengine.versions.get</code></li>
-<li><code>appengine. versions. getFileContents</code></li>
 <li><code>appengine.versions.list</code></li>
 <li><code>appengine.versions.update</code></li>
 </ul>
@@ -79,10 +76,13 @@ This page lists the IAM roles and permissions for App Engine. To search through 
 <li><code>appengine.instances.get</code></li>
 <li><code>appengine.instances.list</code></li>
 </ul>
-<p><code>appengine.memcache.addKey</code></p>
-<p><code>appengine.memcache.flush</code></p>
-<p><code>appengine.memcache.get</code></p>
-<p><code>appengine.memcache.update</code></p>
+<p><code>appengine.memcache.*</code></p>
+<ul>
+<li><code>appengine.memcache.addKey</code></li>
+<li><code>appengine.memcache.flush</code></li>
+<li><code>appengine.memcache.get</code></li>
+<li><code>appengine.memcache.update</code></li>
+</ul>
 <p><code>appengine.operations.*</code></p>
 <ul>
 <li><code>appengine.operations.get</code></li>
@@ -96,12 +96,15 @@ This page lists the IAM roles and permissions for App Engine. To search through 
 <li><code>appengine.services.list</code></li>
 <li><code>appengine.services.update</code></li>
 </ul>
-<p><code>appengine.versions.create</code></p>
-<p><code>appengine.versions.delete</code></p>
-<p><code>appengine. versions. exportAppImage</code></p>
-<p><code>appengine.versions.get</code></p>
-<p><code>appengine.versions.list</code></p>
-<p><code>appengine.versions.update</code></p>
+<p><code>appengine.versions.*</code></p>
+<ul>
+<li><code>appengine.versions.create</code></li>
+<li><code>appengine.versions.delete</code></li>
+<li><code>appengine. versions. exportAppImage</code></li>
+<li><code>appengine.versions.get</code></li>
+<li><code>appengine.versions.list</code></li>
+<li><code>appengine.versions.update</code></li>
+</ul>
 <p><code>artifactregistry. projectsettings. get</code></p>
 <p><code>artifactregistry. repositories. deleteArtifacts</code></p>
 <p><code>artifactregistry. repositories. downloadArtifacts</code></p>
@@ -146,8 +149,6 @@ This page lists the IAM roles and permissions for App Engine. To search through 
 <li><code>appengine.memcache.addKey</code></li>
 <li><code>appengine.memcache.flush</code></li>
 <li><code>appengine.memcache.get</code></li>
-<li><code>appengine.memcache.getKey</code></li>
-<li><code>appengine.memcache.list</code></li>
 <li><code>appengine.memcache.update</code></li>
 </ul>
 <p><code>appengine.operations.*</code></p>
@@ -163,12 +164,15 @@ This page lists the IAM roles and permissions for App Engine. To search through 
 <li><code>appengine.services.list</code></li>
 <li><code>appengine.services.update</code></li>
 </ul>
-<p><code>appengine.versions.create</code></p>
-<p><code>appengine.versions.delete</code></p>
-<p><code>appengine. versions. exportAppImage</code></p>
-<p><code>appengine.versions.get</code></p>
-<p><code>appengine.versions.list</code></p>
-<p><code>appengine.versions.update</code></p>
+<p><code>appengine.versions.*</code></p>
+<ul>
+<li><code>appengine.versions.create</code></li>
+<li><code>appengine.versions.delete</code></li>
+<li><code>appengine. versions. exportAppImage</code></li>
+<li><code>appengine.versions.get</code></li>
+<li><code>appengine.versions.list</code></li>
+<li><code>appengine.versions.update</code></li>
+</ul>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
 </tr>
@@ -181,8 +185,6 @@ This page lists the IAM roles and permissions for App Engine. To search through 
 <p><code>appengine.instances.get</code></p>
 <p><code>appengine.instances.list</code></p>
 <p><code>appengine.memcache.get</code></p>
-<p><code>appengine.memcache.getKey</code></p>
-<p><code>appengine.memcache.list</code></p>
 <p><code>appengine.operations.*</code></p>
 <ul>
 <li><code>appengine.operations.get</code></li>
@@ -262,7 +264,6 @@ This page lists the IAM roles and permissions for App Engine. To search through 
 <p><code>appengine.services.get</code></p>
 <p><code>appengine.services.list</code></p>
 <p><code>appengine.versions.get</code></p>
-<p><code>appengine. versions. getFileContents</code></p>
 <p><code>appengine.versions.list</code></p>
 <p><code>artifactregistry. projectsettings. get</code></p>
 <p><code>resourcemanager.projects.get</code></p>
@@ -349,10 +350,13 @@ This page lists the IAM roles and permissions for App Engine. To search through 
 <p>( <code>roles/ appengine.memcacheDataAdmin</code> )</p>
 <p>Can get, set, delete, and flush App Engine Memcache items.</p></td>
 <td><p><code>appengine.applications.get</code></p>
-<p><code>appengine.memcache.addKey</code></p>
-<p><code>appengine.memcache.flush</code></p>
-<p><code>appengine.memcache.get</code></p>
-<p><code>appengine.memcache.update</code></p>
+<p><code>appengine.memcache.*</code></p>
+<ul>
+<li><code>appengine.memcache.addKey</code></li>
+<li><code>appengine.memcache.flush</code></li>
+<li><code>appengine.memcache.get</code></li>
+<li><code>appengine.memcache.update</code></li>
+</ul>
 <p><code>resourcemanager.projects.get</code></p>
 <p><code>resourcemanager.projects.list</code></p></td>
 </tr>
@@ -818,35 +822,6 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 </ul></td>
 </tr>
 <tr class="even">
-<td><code>appengine.memcache.getKey</code></td>
-<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Reader</a> ( <code>roles/ reader</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Viewer (Legacy)</a> ( <code>roles/ viewer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/appengine#appengine.admin">App Engine Service Admin</a> ( <code>roles/ appengine.admin</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/appengine#appengine.editor">App Engine Service Editor</a> ( <code>roles/ appengine.editor</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/appengine#appengine.viewer">App Engine Service Viewer</a> ( <code>roles/ appengine.viewer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
-</tr>
-<tr class="odd">
-<td><code>appengine.memcache.list</code></td>
-<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Writer</a> ( <code>roles/ writer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Editor (Legacy)</a> ( <code>roles/ editor</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Reader</a> ( <code>roles/ reader</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Viewer (Legacy)</a> ( <code>roles/ viewer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/appengine#appengine.admin">App Engine Service Admin</a> ( <code>roles/ appengine.admin</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/appengine#appengine.editor">App Engine Service Editor</a> ( <code>roles/ appengine.editor</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/appengine#appengine.viewer">App Engine Service Viewer</a> ( <code>roles/ appengine.viewer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.securityAdmin">Security Admin</a> ( <code>roles/ iam.securityAdmin</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/iam#iam.securityReviewer">Security Reviewer</a> ( <code>roles/ iam.securityReviewer</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.securityAuditor">Security Auditor</a> ( <code>roles/ iam.securityAuditor</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/jobfunctions#iam.supportUser">Support User</a> ( <code>roles/ iam.supportUser</code> )</p></td>
-</tr>
-<tr class="even">
 <td><code>appengine.memcache.update</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -1123,13 +1098,6 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 </ul></td>
 </tr>
 <tr class="even">
-<td><code>appengine. versions. getFileContents</code></td>
-<td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/appengine#appengine.admin">App Engine Service Admin</a> ( <code>roles/ appengine.admin</code> )</p>
-<p><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/appengine#appengine.codeViewer">App Engine Code Viewer</a> ( <code>roles/ appengine.codeViewer</code> )</p></td>
-</tr>
-<tr class="odd">
 <td><code>appengine.versions.list</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>
@@ -1161,7 +1129,7 @@ Service agent roles should only be granted to [service agents](https://docs.clou
 <li><a href="https://docs.cloud.google.com/iam/docs/roles-permissions/composer#composer.serviceAgent">Cloud Composer API Service Agent</a> ( <code>roles/ composer.serviceAgent</code> )</li>
 </ul></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>appengine.versions.update</code></td>
 <td><p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Admin</a> ( <code>roles/ admin</code> )</p>
 <p><a href="https://docs.cloud.google.com/iam/docs/roles-overview#basic">Owner (Legacy)</a> ( <code>roles/ owner</code> )</p>

@@ -34,6 +34,7 @@ Gemini Code Assist Management offers the following service agent roles. Service 
 <td><p><code>developerconnect. connections. get</code></p>
 <p><code>developerconnect. connections. httpProxyRead</code></p>
 <p><code>developerconnect. connections. httpProxyWrite</code></p>
+<p><code>developerconnect. connections. use</code></p>
 <p><code>developerconnect. gitRepositoryLinks. get</code></p>
 <p><code>developerconnect. operations. get</code></p></td>
 </tr>

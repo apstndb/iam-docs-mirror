@@ -831,17 +831,10 @@ The limitations table is organized in the following way:
 <td><a href="https://docs.cloud.google.com/support/docs">Cloud Customer Care</a></td>
 <td><a href="https://cloud.google.com/products/#product-launch-stages">GA</a></td>
 <td><table>
-<colgroup>
-<col style="width: 50%" />
-<col style="width: 50%" />
-</colgroup>
 <tbody>
 <tr class="odd">
 <td>Console (federated):</td>
-<td><ul>
-<li>When creating <strong>billing support</strong> cases, users might be required to re-verify their email address. Contact details (for example, email addresses) cannot be changed for Workforce Identity Federation users after interaction with the support team has started.</li>
-<li>The Premium Support Event Management Service is unavailable to Workforce Identity Federation users.</li>
-</ul></td>
+<td>When creating <strong>billing support</strong> cases, users might be required to re-verify their email address. Contact details (for example, email addresses) cannot be changed for Workforce Identity Federation users after interaction with the support team has started.</td>
 </tr>
 <tr class="even">
 <td>Google Cloud API:</td>
