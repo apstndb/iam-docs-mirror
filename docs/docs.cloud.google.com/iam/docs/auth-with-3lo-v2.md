@@ -97,7 +97,7 @@ To create a 3-legged auth provider, use the Google Cloud console, the Google Clo
     - **Client ID**
     - **Client Secret**
     - **Token URL**
-    - **Authorization URL**
+    - **Authorization URL** : For Google OAuth 2.0 endpoints, append `?access_type=offline&prompt=consent` (for example, `https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent` ) so Google issues a refresh token for long-lived sessions without hourly re-consent.
     - **Default continue URI** : Optional. Enter a default redirect URI to redirect users to after they grant consent, if no continue URI is provided at runtime.
 
 12. Click **Add provider config** .
@@ -191,7 +191,7 @@ Replace the following:
     - `AUTH_PROVIDER_NAME` : The name for your auth provider (for example, `bigquery-mcp-3lo-authprovider` ). The name can contain only lowercase letters, numbers, or hyphens, cannot end with a hyphen, and must start with a lowercase letter.
     - `CLIENT_ID` : The OAuth client ID that you generated from the third-party service.
     - `CLIENT_SECRET` : The OAuth client secret that you generated from the third-party service.
-    - `AUTHORIZATION_URL` : The authorization server URL (for example, `https://accounts.google.com/o/oauth2/v2/auth` ).
+    - `AUTHORIZATION_URL` : The authorization server URL (for example, `https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent` ). For Google OAuth 2.0 endpoints, include `?access_type=offline&prompt=consent` so Google issues a refresh token for long-lived sessions without hourly re-consent.
     - `TOKEN_URL` : The token server URL (for example, `https://oauth2.googleapis.com/token` ).
     - `DEFAULT_CONTINUE_URI` : Optional. The default URI to redirect users to after they grant consent if you don't provide a continue URI at runtime.
 

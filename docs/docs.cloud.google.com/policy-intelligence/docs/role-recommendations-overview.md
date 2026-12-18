@@ -6,7 +6,7 @@ description: An overview of role recommendations, which help you identify and re
 data_source: docs.cloud.google.com
 ---
 
-Role recommendations help you identify and remove excess permissions from your principals, improving your resources' security configurations.
+Role recommendations help you identify and remove excess Identity and Access Management (IAM) permissions from principals to improve your resources' security configurations. The IAM recommender analyzes permission usage with machine learning to generate policy insights and suggest role changes. This document explains how recommendations and linked lateral movement insights work, including availability, priority levels, and pricing.
 
 ## Overview of role recommendations
 

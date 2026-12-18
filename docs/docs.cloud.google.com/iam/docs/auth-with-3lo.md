@@ -103,7 +103,7 @@ To create a 3-legged auth provider, use the Google Cloud console or the Google C
     - **Client ID**
     - **Client Secret**
     - **Token URL**
-    - **Authorization URL**
+    - **Authorization URL** : For Google OAuth 2.0 endpoints, append `?access_type=offline&prompt=consent` (for example, `https://accounts.google.com/o/oauth2/v2/auth?access_type=offline&prompt=consent` ) so Google issues a refresh token for long-lived sessions without hourly re-consent.
     - **Default continue URI** : Optional. Enter a default redirect URI to redirect users to after they grant consent, if no continue URI is provided at runtime.
 
 12. Click **Add provider config** .

@@ -24,8 +24,8 @@ https://docs.cloud.google.com/iam/docs/auth-agent-own-identity-external	2026-12-
 https://docs.cloud.google.com/iam/docs/auth-manager-overview	2026-11-17T16:11:47Z
 https://docs.cloud.google.com/iam/docs/auth-with-2lo	2026-12-14T21:24:59Z
 https://docs.cloud.google.com/iam/docs/auth-with-2lo-v2	2026-12-14T21:24:52Z
-https://docs.cloud.google.com/iam/docs/auth-with-3lo	2026-12-14T21:25:06Z
-https://docs.cloud.google.com/iam/docs/auth-with-3lo-v2	2026-12-14T21:24:59Z
+https://docs.cloud.google.com/iam/docs/auth-with-3lo	2026-12-17T18:28:25Z
+https://docs.cloud.google.com/iam/docs/auth-with-3lo-v2	2026-12-17T18:28:25Z
 https://docs.cloud.google.com/iam/docs/auth-with-api-key	2026-12-14T21:25:06Z
 https://docs.cloud.google.com/iam/docs/auth-with-api-key-v2	2026-12-14T21:24:59Z
 https://docs.cloud.google.com/iam/docs/authenticate-with-auth-libraries	2026-11-05T11:45:00Z
@@ -62,7 +62,7 @@ https://docs.cloud.google.com/iam/docs/create-service-agents	2026-12-14T21:25:12
 https://docs.cloud.google.com/iam/docs/create-short-lived-credentials-delegated	2026-12-14T21:25:12Z
 https://docs.cloud.google.com/iam/docs/create-short-lived-credentials-direct	2026-12-14T21:24:52Z
 https://docs.cloud.google.com/iam/docs/creating-custom-roles	2026-12-14T21:25:06Z
-https://docs.cloud.google.com/iam/docs/custom-roles-permissions-support	2026-12-01T06:45:59Z
+https://docs.cloud.google.com/iam/docs/custom-roles-permissions-support	2026-12-17T05:59:06Z
 https://docs.cloud.google.com/iam/docs/custom-roles-tags	2026-12-14T22:59:05Z
 https://docs.cloud.google.com/iam/docs/deny-access	2026-12-14T21:25:06Z
 https://docs.cloud.google.com/iam/docs/deny-access-change-permissions	2026-12-14T21:24:52Z
@@ -1424,7 +1424,7 @@ https://docs.cloud.google.com/policy-intelligence/docs/review-apply-role-recomme
 https://docs.cloud.google.com/policy-intelligence/docs/review-apply-role-recommendations-buckets	2026-12-14T08:14:47Z
 https://docs.cloud.google.com/policy-intelligence/docs/review-apply-role-recommendations-datasets	2026-12-14T08:14:47Z
 https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-best-practices	2026-09-30T19:36:48Z
-https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview	2026-12-14T08:14:47Z
+https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview	2026-12-17T17:02:29Z
 https://docs.cloud.google.com/policy-intelligence/docs/secure-apis-vpc-sc	2026-12-09T06:33:47Z
 https://docs.cloud.google.com/policy-intelligence/docs/service-account-insights	2026-12-14T08:10:39Z
 https://docs.cloud.google.com/policy-intelligence/docs/service-account-usage-tools	2026-09-30T19:36:48Z
