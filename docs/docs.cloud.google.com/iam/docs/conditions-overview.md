@@ -66,7 +66,7 @@ You can use conditions in [deny policies](https://docs.cloud.google.com/iam/docs
 
 Conditions are specified in the deny rules in a resource's deny policies. If the condition evaluates to `true` or cannot be evaluated, the deny rule applies and the principals are unable to use the specified permissions. If the condition evaluates to `false` , the deny rule does not apply and the principals can use the specified permissions if they have them.
 
-Conditions in deny policies have the same structure as conditions in allow policies; however, they only recognize [resource tag functions](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#resource-tags) .
+Conditions in deny policies have the same structure as conditions in allow policies; however, they primarily recognize [resource tag functions](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#resource-tags) . Deny rules that only deny the `mcp.tools.call` ( `mcp.googleapis.com/tools.call` ) permission also support the `resource.service` and `request.auth.oauth.client_id` attributes, and Model Context Protocol (MCP) API attributes ( `mcp.googleapis.com/tool.name` and `mcp.googleapis.com/tool.isReadOnly` ). For more information, see the [attribute reference](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference) and [Control MCP use with IAM](https://docs.cloud.google.com/mcp/control-mcp-use-iam) .
 
 To add a condition to a deny rule, you define the `denialCondition` field:
 
@@ -254,7 +254,7 @@ You can use resource attributes to write conditions that evaluate the resource i
 - The Google Cloud service being used
 - The tags attached to the resource
 
-You can use any of these attributes in allow policy role bindings. Additionally, you can use the resource tags attribute in deny policy deny rules.
+You can use any of these attributes in allow policy role bindings. Additionally, you can use the resource tags attribute in deny policy deny rules, and you can use the `resource.service` attribute in deny rules that only deny the `mcp.tools.call` permission.
 
 For a complete list of resource attributes, see the [resource attributes reference](https://docs.cloud.google.com/iam/docs/conditions-resource-attributes) .
 
@@ -321,7 +321,7 @@ You can use request attributes to write conditions that evaluate details about t
 - The destination IP address and port (for IAP TCP tunneling)
 - The expected URL host or path (for IAP)
 
-You can use these attributes in allow policy role bindings.
+You can use these attributes in allow policy role bindings. You can also use the `request.auth.oauth.client_id` attribute and MCP API attributes in deny rules that only deny the `mcp.tools.call` permission.
 
 #### Example access level expression (for IAP only)
 

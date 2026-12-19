@@ -35,7 +35,11 @@ The following attributes relate to the resource that is the subject of the reque
 <tr class="odd">
 <td><strong><a href="https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#resource-service">Resource service attribute</a></strong></td>
 <td><p>Manage access based on the Google Cloud service being used.</p>
-<p>You can use this attribute in allow policy role bindings.</p></td>
+<p>You can use this attribute in the following places:</p>
+<ul>
+<li>Allow policy role bindings.</li>
+<li>Deny policy deny rules that only deny the <code>mcp.tools.call</code> ( <code>mcp.googleapis.com/tools.call</code> ) permission (can't be combined with resource tags or other permissions).</li>
+</ul></td>
 <td><ul>
 <li>Agent Registry</li>
 <li>Apigee</li>
@@ -234,7 +238,11 @@ The following attributes relate to the details of the request.
 <tr class="even">
 <td><p><strong><a href="https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#api">API attributes</a></strong></p></td>
 <td><p>Manage access based on data provided by a specific Google Cloud API or service.</p>
-<p>You can use this attribute in allow policy role bindings.</p></td>
+<p>You can use these attributes in the following places:</p>
+<ul>
+<li>Allow policy role bindings.</li>
+<li>Deny policy deny rules for <a href="https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#api-attributes-mcp">Model Context Protocol (MCP) API attributes</a> that only deny the <code>mcp.tools.call</code> ( <code>mcp.googleapis.com/tools.call</code> ) permission (can't be combined with resource tags or other permissions).</li>
+</ul></td>
 <td>Not all services recognize all API attributes. For a list of services that recognize each attribute, see <a href="https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#api">API attributes</a> .</td>
 </tr>
 <tr class="odd">
@@ -262,6 +270,12 @@ The following attributes relate to the details of the request.
 </ul></td>
 </tr>
 <tr class="even">
+<td><p><strong><a href="https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#request-auth-oauth-client-id">OAuth client ID attribute</a></strong></p></td>
+<td><p>Manage access based on the OAuth client ID in the request.</p>
+<p>You can use this attribute in deny policy deny rules that only deny the <code>mcp.tools.call</code> ( <code>mcp.googleapis.com/tools.call</code> ) permission. You can't use this attribute in allow policies, and you can't combine it with resource tags or other permissions.</p></td>
+<td><p>All Google Cloud services with MCP servers. For a list of services with MCP servers, see <a href="https://docs.cloud.google.com/mcp/supported-products">Supported products</a> .</p></td>
+</tr>
+<tr class="odd">
 <td><p><strong><a href="https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#url">URL path/host attributes</a></strong></p></td>
 <td><p>Manage access based on the URL path and/or host of a request. For example, a condition could specify that <code>https://example.com</code> is the main application accessible by a general domain of users, while <code>https://hr.example.com/admin</code> is used to access a page in the application that only Human Resources admins can access.</p>
 <p>You can use these attributes in allow policy role bindings.</p></td>
@@ -304,7 +318,10 @@ The resource service, resource type, and resource name attributes are typically 
 
 The `resource.service` attribute lets you set a condition based on the Google Cloud service being used. For example, you could set a condition limiting a user's access to resources that use the `cloudresourcemanager.googleapis.com` service. For a list of supported values, see [Resource service values](https://docs.cloud.google.com/iam/docs/conditions-resource-attributes#resource-service) .
 
-You can use the `resource.service` attribute in allow policy role bindings.
+You can use the `resource.service` attribute in the following places:
+
+- Allow policy role bindings.
+- Deny policy deny rules that only deny the `mcp.tools.call` ( `mcp.googleapis.com/tools.call` ) permission. In deny rules, you can't combine `resource.service` with resource tags or other permissions.
 
 <table>
 <colgroup>
@@ -1410,9 +1427,59 @@ You can also use the access levels attribute to conditionally grant a custom rol
 </tbody>
 </table>
 
+### `request.auth.oauth.client_id` attribute
+
+The `request.auth.oauth.client_id` attribute lets you set a condition based on the OAuth client ID in the request.
+
+You can use `request.auth.oauth.client_id` in deny policy deny rules that only deny the `mcp.tools.call` ( `mcp.googleapis.com/tools.call` ) permission. You can't use this attribute in allow policies, and in deny rules, you can't combine it with resource tags or other permissions.
+
+The following table describes the `request.auth.oauth.client_id` attribute:
+
+<table>
+<caption>OAuth client ID attribute details</caption>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<th>Attribute variable</th>
+<td><code>request.auth.oauth.client_id</code></td>
+</tr>
+<tr class="even">
+<th>Attribute type</th>
+<td><code>string</code></td>
+</tr>
+<tr class="odd">
+<th>Supported operators</th>
+<td><code>== , !=</code></td>
+</tr>
+<tr class="even">
+<th>Details</th>
+<td><p>For MCP deny rules, check for exact equality ( <code>==</code> ) or exact inequality ( <code>!=</code> ) against a string literal. The <code>in</code> operator isn't supported for MCP deny rules.</p></td>
+</tr>
+<tr class="odd">
+<th>Example</th>
+<td><p>Returns <code>true</code> if the request comes from the specified OAuth client ID:</p>
+<pre data-fenced=""><code>request.auth.oauth.client_id == &quot;12345678910-0abcdef0ghi.apps.googleusercontent.com&quot;</code></pre></td>
+</tr>
+<tr class="even">
+<th>Supported services</th>
+<td>All Google Cloud services with MCP servers. For a list of services with MCP servers, see <a href="https://docs.cloud.google.com/mcp/supported-products">Supported products</a> .</td>
+</tr>
+</tbody>
+</table>
+
+OAuth client ID attribute details
+
 ### API attributes
 
-API attributes help you manage access based on data provided by a specific Google Cloud API or service. You can use API attributes in allow policy role bindings.
+API attributes help you manage access based on data provided by a specific Google Cloud API or service.
+
+You can use API attributes in the following places:
+
+- Allow policy role bindings.
+- Deny policy deny rules for [MCP API attributes](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#api-attributes-mcp) that only deny the `mcp.tools.call` ( `mcp.googleapis.com/tools.call` ) permission. In deny rules, you can't combine MCP API attributes with resource tags or other permissions.
 
 For example, when you use Cloud Storage to [list the objects in a bucket](https://docs.cloud.google.com/storage/docs/json_api/v1/objects/list) , you can use the `prefix` parameter in the request to include only objects whose names begin with a specific prefix. If you use [Credential Access Boundaries](https://docs.cloud.google.com/iam/docs/downscoping-short-lived-credentials) to downscope short-lived credentials, you can create a Credential Access Boundary that limits permissions to list objects by checking the API attribute `storage.googleapis.com/objectListPrefix` . This API attribute contains the value of the `prefix` parameter from the request.
 
@@ -1593,20 +1660,20 @@ IAM provides the following API attribute:
 
 #### MCP API attributes
 
-Google Cloud provides the following attributes for controlling access to MCP servers:
+Google Cloud provides the following attributes for controlling access to MCP servers. You can use these attributes in allow policy role bindings (where supported) and in deny policy deny rules that only deny the `mcp.tools.call` ( `mcp.googleapis.com/tools.call` ) permission. In deny rules, you can't combine MCP API attributes with resource tags or other permissions.
 
-|                                        |                                                                                                                                                                                                                                                                                                                                                                                              |
-|----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Attribute variable                     | `mcp.googleapis.com/tool.name`                                                                                                                                                                                                                                                                                                                                                               |
-| Attribute type                         | `string`                                                                                                                                                                                                                                                                                                                                                                                     |
-| Details                                | For requests that accesses an MCP tool, this attribute contains name of the tool. For example, if the request accesses the BigQuery MCP tool [`list_dataset_ids`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/list_dataset_ids) , then the `tool.name` attribute for the request is `list_dataset_ids` . For other types of requests, this attribute isn't defined. |
-| Services that recognize this attribute | All Google Cloud services with MCP servers recognize this API attribute. For a list of services with MCP servers, see [Supported products](https://docs.cloud.google.com/mcp/supported-products) .                                                                                                                                                                                           |
+|                                        |                                                                                                                                                                                                                                                                                                                                                                                                                   |
+|----------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Attribute variable                     | `mcp.googleapis.com/tool.name`                                                                                                                                                                                                                                                                                                                                                                                    |
+| Attribute type                         | `string`                                                                                                                                                                                                                                                                                                                                                                                                          |
+| Details                                | For requests that access an MCP tool, this attribute contains the name of the tool. For example, if the request accesses the BigQuery MCP tool [`list_dataset_ids`](https://docs.cloud.google.com/bigquery/docs/reference/mcp/tools_list/list_dataset_ids) , then the `mcp.googleapis.com/tool.name` attribute for the request is `list_dataset_ids` . For other types of requests, this attribute isn't defined. |
+| Services that recognize this attribute | All Google Cloud services with MCP servers recognize this API attribute. For a list of services with MCP servers, see [Supported products](https://docs.cloud.google.com/mcp/supported-products) .                                                                                                                                                                                                                |
 
 |                                        |                                                                                                                                                                                                    |
 |----------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Attribute variable                     | `mcp.googleapis.com/tool.isReadOnly`                                                                                                                                                               |
 | Attribute type                         | `boolean`                                                                                                                                                                                          |
-| Details                                | For requests that accesses an MCP tool, this attribute indicates whether the tool is a read-only tool. For other types of requests, this attribute isn't defined.                                  |
+| Details                                | For requests that access an MCP tool, this attribute indicates whether the tool is a read-only tool. For other types of requests, this attribute isn't defined.                                    |
 | Services that recognize this attribute | All Google Cloud services with MCP servers recognize this API attribute. For a list of services with MCP servers, see [Supported products](https://docs.cloud.google.com/mcp/supported-products) . |
 
 #### Vertex AI Agent Engine API attributes

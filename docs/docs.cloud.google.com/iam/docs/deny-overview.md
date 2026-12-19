@@ -50,7 +50,7 @@ Similarly, if a deny policy for a *project* says that a principal cannot use a s
 
 Denial conditions specify the conditions that must be met in order for a deny rule to apply. If the condition evaluates to `true` or cannot be evaluated, the deny rule applies and the principals are unable to use the specified permissions. If the condition evaluates to `false` , the deny rule does not apply and the principals can use the specified permissions if they have them.
 
-Denial conditions have the same structure as IAM Conditions. However, denial conditions only recognize [resource tag functions](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#resource-tags) .
+Denial conditions have the same structure as IAM Conditions. However, they primarily recognize [resource tag functions](https://docs.cloud.google.com/iam/docs/conditions-attribute-reference#resource-tags) . For deny rules that only deny the `mcp.tools.call` ( `mcp.googleapis.com/tools.call` ) permission, denial conditions also support the `resource.service` and `request.auth.oauth.client_id` attributes, and Model Context Protocol (MCP) API attributes ( `mcp.googleapis.com/tool.name` and `mcp.googleapis.com/tool.isReadOnly` ). For more information, see [Control MCP use with IAM](https://docs.cloud.google.com/mcp/control-mcp-use-iam) .
 
 To learn how to write conditions, see [overview of IAM Conditions](https://docs.cloud.google.com/iam/docs/conditions-overview) .
 
