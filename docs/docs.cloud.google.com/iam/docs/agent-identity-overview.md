@@ -96,6 +96,8 @@ An agent's identity is derived from the ID of the resource that hosts it, such a
 
 Agent credentials provide cryptographic proof of an agent's identity. The system supports X.509 certificates, Google Cloud access tokens, and OIDC ID tokens. An X.509 certificate is auto-provisioned and managed on the agent to help support stronger authentication.
 
+> **Caution:** Beginning February 2027, all new agent identities will use X.509 certificates with RSA-4096 keys. If you use the default configuration, you don't need to take any action. If you use an agent's X.509 certificate for custom authentication with a pinned or static copy of the previous default CA certificates, update your configuration to the latest version of the CA certificates.
+
 These X.509 certificates chain up to a Google-managed root certificate authority (CA). You can view the public default CA certificates at the following endpoints:
 
 - **All regions** : `https://www.gstatic.com/gcp_default_ca_certs/default_ca_certs.pem` ( [default CA certificates for all regions](https://www.gstatic.com/gcp_default_ca_certs/default_ca_certs.pem) )
