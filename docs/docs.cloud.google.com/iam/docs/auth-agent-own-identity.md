@@ -31,6 +31,7 @@ To get the permissions that you need to grant an agent access to Google Cloud se
   - [Service Usage Consumer](https://docs.cloud.google.com/iam/docs/roles-permissions/serviceusage#serviceusage.serviceUsageConsumer) ( `roles/serviceusage.serviceUsageConsumer` )
   - [Browser](https://docs.cloud.google.com/iam/docs/roles-permissions/browser#browser) ( `roles/browser` )
   - [Storage Object Viewer](https://docs.cloud.google.com/iam/docs/roles-permissions/storage#storage.objectViewer) ( `roles/storage.objectViewer` )
+- To deploy an agent to a Compute Engine instance ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ): [Compute Instance Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/compute#compute.instanceAdmin.v1) ( `roles/compute.instanceAdmin.v1` )
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
@@ -54,8 +55,14 @@ To grant an agent access to a resource, use the Google Cloud console or the gclo
 
 3.  In the **New principals** field, enter the principal identifier that matches the level of access you want to grant:
 
-    - **A single agent** : `principal://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ resources/ aiplatform/ projects/ `` PROJECT_NUMBER `` / locations/ `` LOCATION `` / reasoningEngines/ `` ENGINE_ID`
-    - **All agents for a service in a project** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ attribute.platformContainer/ aiplatform/ projects/ `` PROJECT_NUMBER`
+    - **A single agent** :
+      - **Vertex AI Agent Engine** : `principal://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ resources/ aiplatform/ projects/ `` PROJECT_NUMBER `` / locations/ `` LOCATION `` / reasoningEngines/ `` ENGINE_ID`
+      - **Compute Engine (VM instance)** : `principal://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ resources/ compute/ projects/ `` PROJECT_NUMBER `` / zones/ `` ZONE `` / instances/ `` INSTANCE_ID`
+      - **Compute Engine (zonal managed instance group)** : `principal://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ resources/ compute/ projects/ `` PROJECT_NUMBER `` / zones/ `` ZONE `` / instanceGroupManagers/ `` MIG_ID`
+      - **Compute Engine (regional managed instance group)** : `principal://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ resources/ compute/ projects/ `` PROJECT_NUMBER `` / regions/ `` REGION `` / instanceGroupManagers/ `` MIG_ID`
+    - **All agents for a service in a project** :
+      - **Vertex AI Agent Engine** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ attribute.platformContainer/ aiplatform/ projects/ `` PROJECT_NUMBER`
+      - **Compute Engine** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ attribute.platformContainer/ compute/ projects/ `` PROJECT_NUMBER`
     - **All agents in an organization** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` . system.id.goog/ *`
 
     Replace the following:
@@ -64,6 +71,10 @@ To grant an agent access to a resource, use the Google Cloud console or the gclo
     - `PROJECT_NUMBER` : The project number of the Google Cloud project that contains the agent.
     - `LOCATION` : The location of your agent (for example, `us-central1` ).
     - `ENGINE_ID` : The ID of your reasoning engine.
+    - `ZONE` : The Compute Engine zone (for example, `us-central1-a` ).
+    - `REGION` : The Compute Engine region (for example, `us-central1` ).
+    - `INSTANCE_ID` : The unique numeric ID of your Compute Engine VM instance.
+    - `MIG_ID` : The unique numeric ID of your Compute Engine managed instance group (MIG). For VMs in unmanaged instance groups, use the principal identifier for a VM instance instead.
 
 4.  In the **Select a role** field, search for and select the role that you want to grant.
 
@@ -84,18 +95,30 @@ Replace the following:
 - `SERVICE` : The Google Cloud service (for example, `storage` or `bigquery` ).
 - `RESOURCE_NAME` : The name of the resource (for example, the bucket name or dataset ID).
 - `PRINCIPAL_IDENTIFIER` : The principal identifier that matches the level of access that you want to grant:
-  - **A single agent** : `principal://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/resources/aiplatform/projects/ `` PROJECT_NUMBER `` /locations/ `` LOCATION `` /reasoningEngines/ `` ENGINE_ID`
-  - **All agents for a service in a project** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/attribute.platformContainer/aiplatform/projects/ `` PROJECT_NUMBER`
+  - **A single agent** :
+    - **Vertex AI Agent Engine** : `principal://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/resources/aiplatform/projects/ `` PROJECT_NUMBER `` /locations/ `` LOCATION `` /reasoningEngines/ `` ENGINE_ID`
+    - **Compute Engine (VM instance)** : `principal://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/resources/compute/projects/ `` PROJECT_NUMBER `` /zones/ `` ZONE `` /instances/ `` INSTANCE_ID`
+    - **Compute Engine (zonal managed instance group)** : `principal://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/resources/compute/projects/ `` PROJECT_NUMBER `` /zones/ `` ZONE `` /instanceGroupManagers/ `` MIG_ID`
+    - **Compute Engine (regional managed instance group)** : `principal://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/resources/compute/projects/ `` PROJECT_NUMBER `` /regions/ `` REGION `` /instanceGroupManagers/ `` MIG_ID`
+  - **All agents for a service in a project** :
+    - **Vertex AI Agent Engine** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/attribute.platformContainer/aiplatform/projects/ `` PROJECT_NUMBER`
+    - **Compute Engine** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/attribute.platformContainer/compute/projects/ `` PROJECT_NUMBER`
   - **All agents in an organization** : `principalSet://agents.global.org- `` ORGANIZATION_ID `` .system.id.goog/*`
 - `ORGANIZATION_ID` : Your Google Cloud organization ID.
 - `PROJECT_NUMBER` : Your Google Cloud project number.
 - `LOCATION` : The location of your agent (for example, `us-central1` ).
 - `ENGINE_ID` : The ID of your reasoning engine.
+- `ZONE` : The Compute Engine zone (for example, `us-central1-a` ).
+- `REGION` : The Compute Engine region (for example, `us-central1` ).
+- `INSTANCE_ID` : The unique numeric ID of your Compute Engine VM instance.
+- `MIG_ID` : The unique numeric ID of your Compute Engine managed instance group (MIG). For VMs in unmanaged instance groups, use the principal identifier for a VM instance instead.
 - `ROLE` : The IAM role that you want to grant.
 
 ## Reference the agent identity in your code
 
 The Google Cloud client libraries automatically use Agent Identity when your agent is deployed to a supported Google Cloud environment.
+
+> **Note:** While Agent Identity for Compute Engine is in [Preview](https://docs.cloud.google.com/products#product-launch-stages) , the Google Auth client libraries and Application Default Credentials (ADC), including `google.auth.default()` , don't support Agent Identity on Compute Engine. Instead, [request an OAuth 2.0 access token](https://docs.cloud.google.com/compute/docs/access/authenticate-agent-identity#request-access-token) directly from the metadata server. To use certificate-bound tokens, first [enable guest agent certificate bootstrapping](https://docs.cloud.google.com/compute/docs/access/create-vm-agent-identity#enable-guest-agent-certificates) .
 
 The following Python snippet shows how to manually use Agent Identity credentials to call the Cloud Vision API using the Agent Development Kit (ADK).
 
@@ -132,12 +155,14 @@ def analyze_image_from_gcs(gcs_uri: str) -> dict:
 
 ## Optional: Opt out of certificate-bound tokens
 
-A default Google-managed Context-Aware Access policy helps secure Agent Identity credentials. Beyond the Agent Gateway, the policy enforces Demonstrating Proof of Possession (DPoP) by authenticating the agent's access token. The policy also requires mutual TLS (mTLS) to access the Agent Gateway. This requirement helps ensure that only the intended, trusted runtime environment, such as a Cloud Run container or a Google Kubernetes Engine (GKE) Pod, can use the certificate-bound tokens. This security baseline makes stolen credentials unreplayable, helping protect against credential theft and account takeover (ATO).
+A default Google-managed Context-Aware Access policy helps secure Agent Identity credentials. Beyond the Agent Gateway, the policy enforces Demonstrating Proof of Possession (DPoP) by authenticating the agent's access token. The policy also requires mutual TLS (mTLS) to access the Agent Gateway. This requirement helps ensure that only the intended, trusted runtime environment, such as a Cloud Run container, a Google Kubernetes Engine (GKE) Pod, or a Compute Engine VM, can use the certificate-bound tokens. This security baseline makes stolen credentials unreplayable, helping protect against credential theft and account takeover (ATO).
 
 Certificate binding helps protect two types of [agent credentials](https://docs.cloud.google.com/iam/docs/agent-identity-overview#agent-credentials) :
 
 - **Google Cloud access tokens** : Short-lived OAuth 2.0 access tokens that authenticate requests to Google Cloud APIs and other resources ( `*.googleapis.com` ).
 - **OpenID Connect (OIDC) ID tokens** : JSON Web Tokens (JWTs) that authenticate requests to [external services](https://docs.cloud.google.com/iam/docs/auth-agent-own-identity-external) and to tools and services hosted on Google Cloud runtimes, such as Cloud Run ( `*.mtls.run.app` ) or GKE.
+
+> **Note:** The following opt-out settings don't apply to Agent Identity for Compute Engine during [Preview](https://docs.cloud.google.com/products#product-launch-stages) . Instead, use HTTP `GET` to [request unbound tokens](https://docs.cloud.google.com/compute/docs/access/authenticate-agent-identity#choose-token-type) from the metadata server, or HTTP `POST` with the `certificate_chain` field for certificate-bound tokens. Certificate bootstrapping in the guest agent is disabled by default. To disable X.509 certificate provisioning, specify the `--no-identity-certificate` flag when you [create a VM or instance template](https://docs.cloud.google.com/compute/docs/access/create-vm-agent-identity) .
 
 ### Opt out of binding for all access and ID tokens
 
@@ -222,6 +247,23 @@ remote_app = client.agent_engines.create(
     },
 )
 ```
+
+If you're deploying to a Compute Engine VM instance ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ), specify a supported machine type and the `--identity-type=AGENT_IDENTITY` flag:
+
+```bash
+gcloud compute instances create INSTANCE_NAME \
+    --zone=ZONE \
+    --machine-type=MACHINE_TYPE \
+    --identity-type=AGENT_IDENTITY
+```
+
+Replace the following:
+
+- `INSTANCE_NAME` : the name of your Compute Engine VM instance.
+- `ZONE` : the Compute Engine zone where you want to create the instance, such as `us-central1-a` .
+- `MACHINE_TYPE` : a supported machine type, such as `e2-medium` .
+
+By default, Compute Engine enables X.509 certificate provisioning for the `AGENT_IDENTITY` identity type. To opt out, add the `--no-identity-certificate` flag. To use mTLS or certificate-bound tokens during [Preview](https://docs.cloud.google.com/products#product-launch-stages) , you must also configure the `[MWLID]` section in the guest agent to [enable certificate bootstrapping](https://docs.cloud.google.com/compute/docs/access/create-vm-agent-identity#enable-guest-agent-certificates) . For supported machine series and MIG setup, see [Create VMs and MIGs with Agent Identity](https://docs.cloud.google.com/compute/docs/access/create-vm-agent-identity) .
 
 ## What's next
 

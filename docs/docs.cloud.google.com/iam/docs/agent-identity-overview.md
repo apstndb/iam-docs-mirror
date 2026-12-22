@@ -16,6 +16,7 @@ The following services support Agent Identity:
 - [Gemini Enterprise](https://docs.cloud.google.com/gemini/enterprise/docs)
 - [Cloud Run](https://docs.cloud.google.com/run/docs/ai/agent-platform-features)
 - [Google Kubernetes Engine](https://docs.cloud.google.com/kubernetes-engine/security/about-agent-identity)
+- [Compute Engine](https://docs.cloud.google.com/compute/docs/access/agent-identity) ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) )
 
 ## How Agent Identity differs from service accounts
 
@@ -75,14 +76,17 @@ Examples:
 - **Vertex AI Agent Engine (organization):** `principal://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/9876543210/locations/us-central1/reasoningEngines/my-test-agent`
 - **Vertex AI Agent Engine (project without an organization):** `principal://agents.global.proj-9876543210.system.id.goog/resources/aiplatform/projects/9876543210/locations/us-central1/reasoningEngines/my-test-agent`
 - **Gemini Enterprise:** `principal://agents.global.org-123456789012.system.id.goog/resources/discoveryengine/projects/9876543210/locations/global/collections/default_collection/engines/my-test-agent`
+- **Compute Engine (VM instance):** `principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/zones/us-central1-a/instances/1122334455667788990`
+- **Compute Engine (zonal managed instance group):** `principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/zones/us-central1-a/instanceGroupManagers/1122334455667788990`
+- **Compute Engine (regional managed instance group):** `principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/regions/us-central1/instanceGroupManagers/1122334455667788990`
 
 The identifiers use the following:
 
 - `TRUST_DOMAIN` : The trust domain for your resource hierarchy:
   - For projects in an organization: `agents.global.org- `` ORGANIZATION_ID `` .system.id.goog`
   - For projects without an organization: `agents.global.proj- `` PROJECT_NUMBER `` .system.id.goog`
-- `SERVICE` : The short name of the Google Cloud service (for example, `aiplatform` or `discoveryengine` ).
-- `RESOURCE_PATH` : The full path to the resource that hosts the agent.
+- `SERVICE` : The short name of the Google Cloud service (for example, `aiplatform` , `compute` , or `discoveryengine` ).
+- `RESOURCE_PATH` : The full path to the resource that hosts the agent. For Compute Engine, the path uses the unique numeric ID of the VM instance. If the VM belongs to a managed instance group (MIG), then the path uses the unique numeric ID of the MIG instead. VMs in unmanaged instance groups use their individual instance ID.
 
 Because the agent itself is the principal, you grant permissions directly to this identifier to control which resources the agent can access.
 
@@ -90,7 +94,7 @@ Because the agent itself is the principal, you grant permissions directly to thi
 
 You must manage the IAM bindings for your agent identities. Deleting an agent doesn't remove the IAM bindings that reference its principal. These bindings remain in your policies as inactive grants, and you must manually remove them as part of decommissioning an agent.
 
-An agent's identity is derived from the ID of the resource that hosts it, such as the `reasoningEngines` resource ID. If you delete an agent and deploy a replacement, even with the same display name, code, and configuration, the new agent receives a new resource ID and therefore a new principal identifier. Existing IAM bindings that referenced the previous identity don't apply to the new principal. You must grant the required roles to the new principal.
+An agent's identity is derived from the ID of the resource that hosts it, such as the `reasoningEngines` resource ID or the Compute Engine instance ID. If you delete an agent and deploy a replacement, even with the same display name, code, and configuration, the new agent receives a new resource ID and therefore a new principal identifier. Existing IAM bindings that referenced the previous identity don't apply to the new principal. You must grant the required roles to the new principal. For Compute Engine instances in a managed instance group (MIG), the group-level principal identifier uses the MIG ID and persists when individual VM instances are recreated.
 
 ### Agent credentials
 
@@ -104,6 +108,8 @@ These X.509 certificates chain up to a Google-managed root certificate authority
 - **Per-region** : `https://www.gstatic.com/gcp_default_ca_certs/ `` REGION `` /public_cert.pem` for a [supported region](https://docs.cloud.google.com/iam/docs/agent-identity-locations) (for example, [default CA certificates for `us-east1`](https://www.gstatic.com/gcp_default_ca_certs/us-east1/public_cert.pem) )
 
 By default, agent identities use mutual TLS (mTLS) with X.509 certificates when communicating directly with Google Cloud APIs. When agents interact across the Agent Gateway, they also use Demonstrating Proof of Possession (DPoP), creating double-bound credentials for end-to-end security. This double binding means that agents authenticate using mTLS for first-party access to the gateway and use DPoP for interactions beyond the gateway.
+
+> **Note:** While Agent Identity for Compute Engine is in [Preview](https://docs.cloud.google.com/products#product-launch-stages) , the guest agent doesn't bootstrap X.509 certificates in the guest OS by default. The `enabled` option in the `[MWLID]` section of the `instance_configs.cfg` file defaults to `false` , so certificates aren't automatically present on a VM instance. Unbound HTTP `GET` tokens from the metadata server work without mTLS or X.509 certificates. To use mTLS or certificate-bound tokens, see [Enable guest agent certificate bootstrapping](https://docs.cloud.google.com/compute/docs/access/create-vm-agent-identity#enable-guest-agent-certificates) .
 
 ### Agent Identity auth manager
 

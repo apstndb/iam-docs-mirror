@@ -40,6 +40,7 @@ To get the permissions that you need to deploy an agent with Agent Identity, ask
 
 - Deploy an agent to Agent Runtime on Gemini Enterprise Agent Platform: [Vertex AI User](https://docs.cloud.google.com/iam/docs/roles-permissions/aiplatform#aiplatform.user) ( `roles/aiplatform.user` )
 - Deploy an agent service to Cloud Run: [Cloud Run Admin](https://docs.cloud.google.com/iam/docs/roles-permissions/run#run.admin) ( `roles/run.admin` )
+- Deploy an agent to a Compute Engine VM instance ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ): [Compute Instance Admin (v1)](https://docs.cloud.google.com/iam/docs/roles-permissions/compute#compute.instanceAdmin.v1) ( `roles/compute.instanceAdmin.v1` )
 
 For more information about granting roles, see [Manage access to projects, folders, and organizations](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 
@@ -55,6 +56,9 @@ The following permissions are required to deploy an agent with Agent Identity:
 - Deploy an agent service to Cloud Run:
   - `run.services.create`
   - `run.services.update`
+- Deploy an agent to a Compute Engine VM instance:
+  - `compute.instances.create`
+  - `compute.instances.update`
 
 You might also be able to get these permissions with [custom roles](https://docs.cloud.google.com/iam/docs/creating-custom-roles) or other [predefined roles](https://docs.cloud.google.com/iam/docs/roles-overview#predefined) .
 
@@ -97,9 +101,28 @@ Enable Agent Identity when you deploy your agent:
   - `SERVICE_NAME` : The name of your Cloud Run service.
   - `IMAGE_URL` : The container image URL for your agent.
 
+- If you deploy your agent to a Compute Engine VM instance ( [Preview](https://docs.cloud.google.com/products#product-launch-stages) ), specify a supported machine type and the `--identity-type=AGENT_IDENTITY` flag:
+
+  ```bash
+  gcloud compute instances create INSTANCE_NAME \
+      --zone=ZONE \
+      --machine-type=MACHINE_TYPE \
+      --identity-type=AGENT_IDENTITY
+  ```
+
+  Replace the following:
+
+  - `INSTANCE_NAME` : the name of your Compute Engine VM instance.
+  - `ZONE` : the Compute Engine zone where you want to create the instance, such as `us-central1-a` .
+  - `MACHINE_TYPE` : a supported machine type, such as `e2-medium` .
+
+  By default, Compute Engine enables X.509 certificate provisioning for the `AGENT_IDENTITY` identity type. To opt out, add the `--no-identity-certificate` flag. To use mTLS or certificate-bound tokens during [Preview](https://docs.cloud.google.com/products#product-launch-stages) , you must also configure the `[MWLID]` section in the guest agent to [enable certificate bootstrapping](https://docs.cloud.google.com/compute/docs/access/create-vm-agent-identity#enable-guest-agent-certificates) . For supported machine series and managed instance group (MIG) setup, see [Create VMs and MIGs with Agent Identity](https://docs.cloud.google.com/compute/docs/access/create-vm-agent-identity) .
+
 ### Request an OIDC ID token in application code
 
 In your agent's application code, use the Google Auth client library to request an OIDC ID token for your target external audience. The client library handles token generation, local caching, and automatic renewal from the metadata server.
+
+> **Note:** While Agent Identity for Compute Engine is in [Preview](https://docs.cloud.google.com/products#product-launch-stages) , the Google Auth client libraries, including `id_token.fetch_id_token_credentials()` in `google-auth` , don't support Agent Identity on Compute Engine. Instead, [request an OIDC ID token](https://docs.cloud.google.com/compute/docs/access/authenticate-agent-identity#request-id-token) directly from the metadata server using HTTP `GET` for an unbound token or HTTP `POST` for a certificate-bound token. X.509 certificate bootstrapping in the guest agent is disabled by default. To use mTLS or certificate-bound tokens, first [enable guest agent certificate bootstrapping](https://docs.cloud.google.com/compute/docs/access/create-vm-agent-identity#enable-guest-agent-certificates) by setting `enabled = true` in the `[MWLID]` section.
 
 By default, supported Google Auth client libraries cryptographically bind OIDC ID tokens to the agent's unique X.509 certificate by including the certificate fingerprint in the token's `cnf` ( `x5t#S256` ) claim. Receiving services can optionally validate this claim against the client certificate presented during a mutual TLS (mTLS) handshake, or ignore the claim if they don't enforce certificate binding.
 
@@ -425,9 +448,10 @@ After you verify the token's signature and standard claims, inspect the verified
 
 The `sub` claim contains the agent's unique [SPIFFE ID](https://docs.cloud.google.com/iam/docs/agent-identity-overview#spiffe-identity) , for example:
 
-```
-  spiffe://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/9876543210/locations/us-central1/reasoningEngines/my-test-agent
-```
+- **Vertex AI Agent Engine** : `spiffe://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/9876543210/locations/us-central1/reasoningEngines/my-test-agent`
+- **Compute Engine (VM instance)** : `spiffe://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/zones/us-central1-a/instances/1122334455667788990`
+- **Compute Engine (zonal managed instance group)** : `spiffe://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/zones/us-central1-a/instanceGroupManagers/1122334455667788990`
+- **Compute Engine (regional managed instance group)** : `spiffe://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/regions/us-central1/instanceGroupManagers/1122334455667788990`
 
 In your service's authorization logic, compare the verified `sub` claim against an allowlist of trusted agent SPIFFE IDs (or trust domain prefixes) before granting access to protected resources.
 

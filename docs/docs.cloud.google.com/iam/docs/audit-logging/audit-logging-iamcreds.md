@@ -40,7 +40,7 @@ API methods in the following list that are marked with (LRO) are long-running op
 
 | Permission type | Methods                                                      |
 |-----------------|--------------------------------------------------------------|
-| `DATA_READ`     | `GenerateAccessToken` `GenerateIdToken` `SignBlob` `SignJwt` |
+| `ADMIN_READ`    | `GenerateAccessToken` `GenerateIdToken` `SignBlob` `SignJwt` |
 
 ## API interface audit logs
 
@@ -55,7 +55,7 @@ The following audit logs are associated with methods belonging to `google.iam.cr
 - **Method** : `GenerateAccessToken`  
 - **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access)  
 - **Permissions** :
-  - `iam.serviceAccounts.getAccessToken - DATA_READ`
+  - `iam.serviceAccounts.getAccessToken - ADMIN_READ`
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="GenerateAccessToken"`  
 
@@ -64,7 +64,6 @@ The following audit logs are associated with methods belonging to `google.iam.cr
 - **Method** : `GenerateIdToken`  
 - **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access)  
 - **Permissions** :
-  - `iam.serviceAccounts.getAccessToken - DATA_READ`
   - `iam.serviceAccounts.getOpenIdToken - ADMIN_READ`
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="GenerateIdToken"`  
@@ -74,7 +73,6 @@ The following audit logs are associated with methods belonging to `google.iam.cr
 - **Method** : `SignBlob`  
 - **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access)  
 - **Permissions** :
-  - `iam.serviceAccounts.getAccessToken - DATA_READ`
   - `iam.serviceAccounts.signBlob - ADMIN_READ`
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="SignBlob"`  
@@ -84,7 +82,6 @@ The following audit logs are associated with methods belonging to `google.iam.cr
 - **Method** : `SignJwt`  
 - **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access)  
 - **Permissions** :
-  - `iam.serviceAccounts.getAccessToken - DATA_READ`
   - `iam.serviceAccounts.signJwt - ADMIN_READ`
 - **Method is a long-running or streaming operation** : No.  
 - **Filter for this method** : `protoPayload.methodName="SignJwt"`

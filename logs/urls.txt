@@ -3,7 +3,7 @@ https://docs.cloud.google.com/iam/docs	2026-12-17T03:06:53Z
 https://docs.cloud.google.com/iam/docs/access-change-propagation	2026-10-11T07:19:54Z
 https://docs.cloud.google.com/iam/docs/agent-identity-custom-constraints	2026-12-14T21:24:52Z
 https://docs.cloud.google.com/iam/docs/agent-identity-locations	2026-12-08T18:28:12Z
-https://docs.cloud.google.com/iam/docs/agent-identity-overview	2026-12-20T22:14:25Z
+https://docs.cloud.google.com/iam/docs/agent-identity-overview	2026-12-21T22:21:49Z
 https://docs.cloud.google.com/iam/docs/allow-policies	2026-12-14T21:25:12Z
 https://docs.cloud.google.com/iam/docs/analyze-access	2026-12-08T08:20:34Z
 https://docs.cloud.google.com/iam/docs/apis	2026-11-16T18:02:19Z
@@ -11,7 +11,7 @@ https://docs.cloud.google.com/iam/docs/attach-service-accounts	2026-12-14T21:24:
 https://docs.cloud.google.com/iam/docs/audit-logging	2026-11-16T18:02:19Z
 https://docs.cloud.google.com/iam/docs/audit-logging/audit-logging-agentidentity	2026-12-01T06:44:32Z
 https://docs.cloud.google.com/iam/docs/audit-logging/audit-logging-cloudoauth	2026-11-10T23:58:32Z
-https://docs.cloud.google.com/iam/docs/audit-logging/audit-logging-iamcreds	2026-10-27T13:05:39Z
+https://docs.cloud.google.com/iam/docs/audit-logging/audit-logging-iamcreds	2026-12-21T14:34:34Z
 https://docs.cloud.google.com/iam/docs/audit-logging/audit-logging-iamscim	2026-10-27T13:05:39Z
 https://docs.cloud.google.com/iam/docs/audit-logging/audit-logging-pam	2026-10-27T13:05:39Z
 https://docs.cloud.google.com/iam/docs/audit-logging/audit-logging-sts	2026-10-27T13:05:39Z
@@ -19,8 +19,8 @@ https://docs.cloud.google.com/iam/docs/audit-logging/examples-oauth-clients	2026
 https://docs.cloud.google.com/iam/docs/audit-logging/examples-service-accounts	2026-12-16T00:50:45Z
 https://docs.cloud.google.com/iam/docs/audit-logging/examples-workforce-identity	2026-12-14T21:24:52Z
 https://docs.cloud.google.com/iam/docs/audit-logging/examples-workload-identity	2026-12-14T21:24:59Z
-https://docs.cloud.google.com/iam/docs/auth-agent-own-identity	2026-12-14T21:24:52Z
-https://docs.cloud.google.com/iam/docs/auth-agent-own-identity-external	2026-12-14T21:25:06Z
+https://docs.cloud.google.com/iam/docs/auth-agent-own-identity	2026-12-21T22:21:49Z
+https://docs.cloud.google.com/iam/docs/auth-agent-own-identity-external	2026-12-21T22:21:49Z
 https://docs.cloud.google.com/iam/docs/auth-manager-overview	2026-11-17T16:11:47Z
 https://docs.cloud.google.com/iam/docs/auth-with-2lo	2026-12-14T21:24:59Z
 https://docs.cloud.google.com/iam/docs/auth-with-2lo-v2	2026-12-14T21:24:52Z
@@ -70,7 +70,7 @@ https://docs.cloud.google.com/iam/docs/deny-overview	2026-12-18T17:02:13Z
 https://docs.cloud.google.com/iam/docs/deny-permissions-support	2026-12-16T22:42:08Z
 https://docs.cloud.google.com/iam/docs/downscoping-short-lived-credentials	2026-12-14T21:24:52Z
 https://docs.cloud.google.com/iam/docs/federated-identity-architectures	2026-11-20T19:52:29Z
-https://docs.cloud.google.com/iam/docs/federated-identity-supported-services	2026-12-18T23:02:45Z
+https://docs.cloud.google.com/iam/docs/federated-identity-supported-services	2026-12-21T23:11:02Z
 https://docs.cloud.google.com/iam/docs/full-resource-names	2026-10-02T06:13:11Z
 https://docs.cloud.google.com/iam/docs/getting-support	2026-09-25T07:59:04Z
 https://docs.cloud.google.com/iam/docs/google-identities	2026-10-02T06:13:11Z
@@ -131,8 +131,8 @@ https://docs.cloud.google.com/iam/docs/principal-access-boundary-policies-edit	2
 https://docs.cloud.google.com/iam/docs/principal-access-boundary-policies-remove	2026-12-14T21:24:52Z
 https://docs.cloud.google.com/iam/docs/principal-access-boundary-policies-use-cases	2026-12-14T21:24:52Z
 https://docs.cloud.google.com/iam/docs/principal-access-boundary-policies-view	2026-12-14T21:24:59Z
-https://docs.cloud.google.com/iam/docs/principal-identifiers	2026-12-09T17:45:12Z
-https://docs.cloud.google.com/iam/docs/principals-overview	2026-12-09T17:45:12Z
+https://docs.cloud.google.com/iam/docs/principal-identifiers	2026-12-21T22:21:49Z
+https://docs.cloud.google.com/iam/docs/principals-overview	2026-12-21T22:21:49Z
 https://docs.cloud.google.com/iam/docs/reference/agentidentity/rest	2026-08-14T06:49:22Z
 https://docs.cloud.google.com/iam/docs/reference/agentidentity/rest/Shared.Types/AuditConfig	2026-08-14T06:49:22Z
 https://docs.cloud.google.com/iam/docs/reference/agentidentity/rest/Shared.Types/Binding	2026-08-14T06:49:22Z
@@ -1198,6 +1198,7 @@ https://docs.cloud.google.com/iam/docs/service-account-overview	2026-12-17T05:59
 https://docs.cloud.google.com/iam/docs/service-account-permissions	2026-12-08T08:19:00Z
 https://docs.cloud.google.com/iam/docs/service-account-types	2026-12-14T21:25:12Z
 https://docs.cloud.google.com/iam/docs/service-account-usage-tools	2026-10-02T06:11:46Z
+https://docs.cloud.google.com/iam/docs/service-accounts-actas	2026-12-17T05:59:41Z
 https://docs.cloud.google.com/iam/docs/service-accounts-create	2026-12-14T22:59:05Z
 https://docs.cloud.google.com/iam/docs/service-accounts-custom-constraints	2026-12-14T21:25:12Z
 https://docs.cloud.google.com/iam/docs/service-accounts-delete-undelete	2026-12-14T22:59:05Z
@@ -1223,7 +1224,7 @@ https://docs.cloud.google.com/iam/docs/unified-access-policies-create-apply	2026
 https://docs.cloud.google.com/iam/docs/unified-access-policies-edit	2026-12-14T21:24:59Z
 https://docs.cloud.google.com/iam/docs/unified-access-policies-remove	2026-12-14T21:24:59Z
 https://docs.cloud.google.com/iam/docs/unified-access-policies-view	2026-12-14T21:24:59Z
-https://docs.cloud.google.com/iam/docs/use-iam-mcp	2026-12-14T21:24:52Z
+https://docs.cloud.google.com/iam/docs/use-iam-mcp	2026-12-21T20:47:52Z
 https://docs.cloud.google.com/iam/docs/use-workload-identity-federation-to-let-customers-access-their-cloud-resources	2026-11-17T03:39:58Z
 https://docs.cloud.google.com/iam/docs/user-identities	2026-10-02T06:11:46Z
 https://docs.cloud.google.com/iam/docs/using-iam-securely	2026-10-02T06:11:46Z
@@ -1369,6 +1370,7 @@ https://docs.cloud.google.com/policy-intelligence/docs/reference/policysimulator
 https://docs.cloud.google.com/policy-intelligence/docs/reference/policysimulator/rest/v1beta/operations/list	2026-01-16T22:49:17Z
 https://docs.cloud.google.com/policy-intelligence/docs/reference/policysimulator/rest/v1beta/organizations.locations.orgPolicyViolationsPreviews	2026-01-16T22:49:17Z
 https://docs.cloud.google.com/policy-intelligence/docs/reference/policysimulator/rest/v1beta/organizations.locations.orgPolicyViolationsPreviews.operations	2026-01-16T22:49:17Z
+https://docs.cloud.google.com/policy-intelligence/docs/reference/policysimulator/rest/v1beta/organizations.locations.orgPolicyViolationsPreviews.operations/get	2026-01-16T22:49:17Z
 https://docs.cloud.google.com/policy-intelligence/docs/reference/policysimulator/rest/v1beta/organizations.locations.orgPolicyViolationsPreviews.orgPolicyViolations	2026-01-16T22:49:17Z
 https://docs.cloud.google.com/policy-intelligence/docs/reference/policysimulator/rest/v1beta/organizations.locations.orgPolicyViolationsPreviews.orgPolicyViolations/list	2026-01-16T22:49:17Z
 https://docs.cloud.google.com/policy-intelligence/docs/reference/policysimulator/rest/v1beta/organizations.locations.orgPolicyViolationsPreviews/create	2026-01-16T22:49:17Z
@@ -1431,9 +1433,9 @@ https://docs.cloud.google.com/policy-intelligence/docs/simulate-iam-policies	202
 https://docs.cloud.google.com/policy-intelligence/docs/simulate-pab-policies	2026-11-12T08:29:53Z
 https://docs.cloud.google.com/policy-intelligence/docs/test-organization-policies	2026-12-14T08:13:58Z
 https://docs.cloud.google.com/policy-intelligence/docs/troubleshoot-access	2026-12-14T08:13:58Z
-https://docs.cloud.google.com/policy-intelligence/docs/use-policy-analyzer-mcp	2026-12-07T20:11:36Z
-https://docs.cloud.google.com/policy-intelligence/docs/use-policy-assist-mcp	2026-12-07T20:11:36Z
-https://docs.cloud.google.com/policy-intelligence/docs/use-policy-troubleshooter-mcp	2026-12-07T20:11:36Z
+https://docs.cloud.google.com/policy-intelligence/docs/use-policy-analyzer-mcp	2026-12-21T20:47:52Z
+https://docs.cloud.google.com/policy-intelligence/docs/use-policy-assist-mcp	2026-12-21T20:47:52Z
+https://docs.cloud.google.com/policy-intelligence/docs/use-policy-troubleshooter-mcp	2026-12-21T20:47:52Z
 https://docs.cloud.google.com/sdk/gcloud/reference/alpha/iam/policies/lint-condition	2026-05-27T16:47:08Z
 https://docs.cloud.google.com/sdk/gcloud/reference/beta/iam/service-accounts/keys/get-public-key	2026-05-27T16:46:34Z
 https://docs.cloud.google.com/sdk/gcloud/reference/beta/iam/service-accounts/sign-jwt	2026-05-27T16:47:05Z

@@ -535,8 +535,12 @@ The following examples show how you can identify agent identities in various typ
 
 - **A single agent identity in an allow policy (Vertex AI Agent Engine in an organization)** : `principal://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/9876543210/locations/us-central1/reasoningEngines/my-test-agent`
 - **A single agent identity in an allow policy (Vertex AI Agent Engine in a project without an organization)** : `principal://agents.global.proj-9876543210.system.id.goog/resources/aiplatform/projects/9876543210/locations/us-central1/reasoningEngines/my-test-agent`
+- **A single agent identity in an allow policy (Compute Engine VM instance)** : `principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/zones/us-central1-a/instances/1122334455667788990`
+- **A single agent identity in an allow policy (Compute Engine zonal managed instance group)** : `principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/zones/us-central1-a/instanceGroupManagers/1122334455667788990`
+- **A single agent identity in an allow policy (Compute Engine regional managed instance group)** : `principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/regions/us-central1/instanceGroupManagers/1122334455667788990`
 - **All agent identities in a project in a deny policy** : `principalSet://agents.global.org-123456789012.system.id.goog/attribute.container/projects/9876543210`
 - **All agent identities for a service in a project in a deny policy (Vertex AI Agent Engine)** : `principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210`
+- **All agent identities for a service in a project in a deny policy (Compute Engine)** : `principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/compute/projects/9876543210`
 - **All agent identities in a project in a Principal Access Boundary policy** : `//agents.global.org-123456789012.system.id.goog/attribute.container/projects/9876543210`
 
 To learn more about principal identifier formats, see [Principal identifiers](https://docs.cloud.google.com/iam/docs/principal-identifiers) .

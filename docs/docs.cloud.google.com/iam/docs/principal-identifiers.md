@@ -124,7 +124,10 @@ When granting access to a new domain in the Google Cloud console, omit the <code
 <td><p><code>principal:// </code><var translate="no"> TRUST_DOMAIN </var><code> /resources/ </code><var translate="no"> SERVICE </var><code> / </code><var translate="no"> RESOURCE_PATH</var></p>
 <p><strong>Example (Vertex AI Agent Engine in an organization):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/9876543210/locations/us-central1/reasoningEngines/my-test-agent</code></p>
 <p><strong>Example (Vertex AI Agent Engine in a project without an organization):</strong> <code>principal://agents.global.proj-9876543210.system.id.goog/resources/aiplatform/projects/9876543210/locations/us-central1/reasoningEngines/my-test-agent</code></p>
-<p><strong>Example (Gemini Enterprise):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/discoveryengine/projects/9876543210/locations/global/collections/default_collection/engines/my-test-agent</code></p></td>
+<p><strong>Example (Gemini Enterprise):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/discoveryengine/projects/9876543210/locations/global/collections/default_collection/engines/my-test-agent</code></p>
+<p><strong>Example (Compute Engine VM instance):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/zones/us-central1-a/instances/1122334455667788990</code></p>
+<p><strong>Example (Compute Engine zonal managed instance group):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/zones/us-central1-a/instanceGroupManagers/1122334455667788990</code></p>
+<p><strong>Example (Compute Engine regional managed instance group):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/regions/us-central1/instanceGroupManagers/1122334455667788990</code></p></td>
 </tr>
 <tr class="even">
 <td>All agent identities in a trust domain</td>
@@ -139,7 +142,8 @@ When granting access to a new domain in the Google Cloud console, omit the <code
 <tr class="even">
 <td>All agent identities for a service in a project</td>
 <td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.platformContainer/ </code><var translate="no"> SERVICE </var><code> /projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
-<p><strong>Example (Vertex AI Agent Engine):</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210</code></p></td>
+<p><strong>Example (Vertex AI Agent Engine):</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210</code></p>
+<p><strong>Example (Compute Engine):</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/compute/projects/9876543210</code></p></td>
 </tr>
 <tr class="odd">
 <td>All GKE Pods that use a specific Kubernetes service account</td>
@@ -285,7 +289,10 @@ The following table describes the principal identifiers for [deny policies](http
 <td><p><code>principal:// </code><var translate="no"> TRUST_DOMAIN </var><code> /resources/ </code><var translate="no"> SERVICE </var><code> / </code><var translate="no"> RESOURCE_PATH</var></p>
 <p><strong>Example (Vertex AI Agent Engine in an organization):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/aiplatform/projects/9876543210/locations/us-central1/reasoningEngines/my-test-agent</code></p>
 <p><strong>Example (Vertex AI Agent Engine in a project without an organization):</strong> <code>principal://agents.global.proj-9876543210.system.id.goog/resources/aiplatform/projects/9876543210/locations/us-central1/reasoningEngines/my-test-agent</code></p>
-<p><strong>Example (Gemini Enterprise):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/discoveryengine/projects/9876543210/locations/global/collections/default_collection/engines/my-test-agent</code></p></td>
+<p><strong>Example (Gemini Enterprise):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/discoveryengine/projects/9876543210/locations/global/collections/default_collection/engines/my-test-agent</code></p>
+<p><strong>Example (Compute Engine VM instance):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/zones/us-central1-a/instances/1122334455667788990</code></p>
+<p><strong>Example (Compute Engine zonal managed instance group):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/zones/us-central1-a/instanceGroupManagers/1122334455667788990</code></p>
+<p><strong>Example (Compute Engine regional managed instance group):</strong> <code>principal://agents.global.org-123456789012.system.id.goog/resources/compute/projects/9876543210/regions/us-central1/instanceGroupManagers/1122334455667788990</code></p></td>
 </tr>
 <tr class="odd">
 <td>All agent identities in a trust domain</td>
@@ -300,7 +307,8 @@ The following table describes the principal identifiers for [deny policies](http
 <tr class="odd">
 <td>All agent identities for a service in a project</td>
 <td><p><code>principalSet:// </code><var translate="no"> TRUST_DOMAIN </var><code> /attribute.platformContainer/ </code><var translate="no"> SERVICE </var><code> /projects/ </code><var translate="no"> PROJECT_NUMBER</var></p>
-<p><strong>Example (Vertex AI Agent Engine):</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210</code></p></td>
+<p><strong>Example (Vertex AI Agent Engine):</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/aiplatform/projects/9876543210</code></p>
+<p><strong>Example (Compute Engine):</strong> <code>principalSet://agents.global.org-123456789012.system.id.goog/attribute.platformContainer/compute/projects/9876543210</code></p></td>
 </tr>
 <tr class="even">
 <td>Deleted Google Account <sup>2</sup></td>

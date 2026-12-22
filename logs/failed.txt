@@ -19,8 +19,6 @@
 200 https://cloud.google.com/iam/docs/workforce-identity-federation
 200 https://cloud.google.com/iam/docs/workforce-oauth-app
 200 https://cloud.google.com/iam/docs/workforce-obtaining-short-lived-credentials
-200 https://docs.cloud.google.com/iam/docs/service-accounts-actas
-200 https://docs.cloud.google.com/policy-intelligence/docs/reference/policysimulator/rest/v1beta/organizations.locations.orgPolicyViolationsPreviews.operations/get
 404 https://docs.cloud.google.com/iam/docs/migrating-to-credentials-api/iam-sign-deprecation-public@google.com
 404 https://docs.cloud.google.com/iam/docs/migrating-to-credentials-api/mailto:iam-sign-deprecation-public@google.com
 404 https://docs.cloud.google.com/iam/docs/reference/agentidentity/rest/Shared.Types/AuditConfig/jose@example.com
