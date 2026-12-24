@@ -16,9 +16,11 @@ For more information about Cloud Audit Logs, see the following documents:
 - [Cloud Logging pricing summary](https://docs.cloud.google.com/stackdriver/pricing#logs-pricing-summary)
 - [Enable Data Access audit logs](https://docs.cloud.google.com/logging/docs/audit/configure-data-access)
 
+> **Note:** Data Access audit logs for the following Service Account Credentials methods are enabled by default and can't be disabled using IAM `AuditConfig` : `GenerateAccessToken` , `GenerateIdToken` , `SignBlob` , `SignJwt` . To exclude these logs from being ingested into Cloud Logging, add an [exclusion filter](https://docs.cloud.google.com/logging/docs/routing/overview#exclusions) to your `_Default` sink.
+
 ## Notes
 
-You can't enable Data Access audit logs for this service independently. To enable Data Access audit logs for this service, enable Data Access audit logs for the IAM API ( `iam.googleapis.com` ) or for all services.
+You can't configure opt-in Data Access audit logs for this service independently. To enable opt-in IAM permission-check Data Access audit logs for this service, enable Data Access audit logs for the IAM API ( `iam.googleapis.com` ) or for all services.
 
 ## Service name
 
@@ -38,9 +40,11 @@ Each IAM permission has a `type` property, whose value is an enum that can be on
 
 API methods in the following list that are marked with (LRO) are long-running operations (LROs). These methods usually generate two audit log entries: one when the operation starts and another when it ends. For more information see [Audit logs for long-running operations](https://docs.cloud.google.com/logging/docs/audit/understanding-audit-logs#lro) .
 
-| Permission type | Methods                                                      |
-|-----------------|--------------------------------------------------------------|
-| `ADMIN_READ`    | `GenerateAccessToken` `GenerateIdToken` `SignBlob` `SignJwt` |
+API methods marked with (enabled by default) generate Data Access audit logs automatically and can't be disabled using IAM `AuditConfig` .
+
+| Permission type | Methods                                                                                                                                          |
+|-----------------|--------------------------------------------------------------------------------------------------------------------------------------------------|
+| `ADMIN_READ`    | `GenerateAccessToken` (enabled by default) `GenerateIdToken` (enabled by default) `SignBlob` (enabled by default) `SignJwt` (enabled by default) |
 
 ## API interface audit logs
 
@@ -53,7 +57,7 @@ The following audit logs are associated with methods belonging to `google.iam.cr
 #### `GenerateAccessToken`
 
 - **Method** : `GenerateAccessToken`  
-- **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access)  
+- **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access) (enabled by default; cannot be disabled via IAM)  
 - **Permissions** :
   - `iam.serviceAccounts.getAccessToken - ADMIN_READ`
 - **Method is a long-running or streaming operation** : No.  
@@ -62,7 +66,7 @@ The following audit logs are associated with methods belonging to `google.iam.cr
 #### `GenerateIdToken`
 
 - **Method** : `GenerateIdToken`  
-- **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access)  
+- **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access) (enabled by default; cannot be disabled via IAM)  
 - **Permissions** :
   - `iam.serviceAccounts.getOpenIdToken - ADMIN_READ`
 - **Method is a long-running or streaming operation** : No.  
@@ -71,7 +75,7 @@ The following audit logs are associated with methods belonging to `google.iam.cr
 #### `SignBlob`
 
 - **Method** : `SignBlob`  
-- **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access)  
+- **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access) (enabled by default; cannot be disabled via IAM)  
 - **Permissions** :
   - `iam.serviceAccounts.signBlob - ADMIN_READ`
 - **Method is a long-running or streaming operation** : No.  
@@ -80,7 +84,7 @@ The following audit logs are associated with methods belonging to `google.iam.cr
 #### `SignJwt`
 
 - **Method** : `SignJwt`  
-- **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access)  
+- **Audit log type** : [Data access](https://docs.cloud.google.com/logging/docs/audit#data-access) (enabled by default; cannot be disabled via IAM)  
 - **Permissions** :
   - `iam.serviceAccounts.signJwt - ADMIN_READ`
 - **Method is a long-running or streaming operation** : No.  
