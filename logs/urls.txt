@@ -58,7 +58,7 @@ https://docs.cloud.google.com/iam/docs/create-downscoped-short-lived-credentials
 https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-compute	2026-12-14T21:25:12Z
 https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-gke	2026-12-14T21:24:52Z
 https://docs.cloud.google.com/iam/docs/create-managed-workload-identities-load-balancing	2026-12-14T21:25:12Z
-https://docs.cloud.google.com/iam/docs/create-service-agents	2026-12-14T21:25:12Z
+https://docs.cloud.google.com/iam/docs/create-service-agents	2026-12-30T05:42:44Z
 https://docs.cloud.google.com/iam/docs/create-short-lived-credentials-delegated	2026-12-14T21:25:12Z
 https://docs.cloud.google.com/iam/docs/create-short-lived-credentials-direct	2026-12-14T21:24:52Z
 https://docs.cloud.google.com/iam/docs/creating-custom-roles	2026-12-14T21:25:06Z
@@ -1255,7 +1255,7 @@ https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-c
 https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-other-providers	2026-12-14T21:24:52Z
 https://docs.cloud.google.com/iam/docs/workload-identity-federation-with-x509-certificates	2026-12-14T21:24:59Z
 https://docs.cloud.google.com/iam/docs/write-policy-client-libraries	2026-12-14T21:24:52Z
-https://docs.cloud.google.com/iam/quotas	2026-12-16T20:36:17Z
+https://docs.cloud.google.com/iam/quotas	2026-12-30T05:40:07Z
 https://docs.cloud.google.com/policy-intelligence/docs	2026-12-17T03:06:46Z
 https://docs.cloud.google.com/policy-intelligence/docs/access-troubleshooters	2026-09-30T19:36:48Z
 https://docs.cloud.google.com/policy-intelligence/docs/activity-analyzer-service-account-authentication	2026-12-14T08:14:47Z

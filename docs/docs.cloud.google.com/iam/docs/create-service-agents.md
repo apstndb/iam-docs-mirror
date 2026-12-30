@@ -735,6 +735,7 @@ Use the list of roles and service agents that you created in [Trigger service ag
 ## What's next
 
 - View a list of [all service agents](https://docs.cloud.google.com/iam/docs/service-agents) .
+- View [IAM quotas and limits](https://docs.cloud.google.com/iam/quotas#workload-identity-api) , including Workload Identity API quotas.
 - Explore other ways that you can [grant roles to principals](https://docs.cloud.google.com/iam/docs/granting-changing-revoking-access) .
 - Learn how to [create user-managed service accounts](https://docs.cloud.google.com/iam/docs/service-accounts-create) , which can act as identities for your workloads.
 - Learn more about [best practices for using Terraform on Google Cloud](https://docs.cloud.google.com/docs/terraform/best-practices-for-terraform) .
