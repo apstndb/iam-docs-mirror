@@ -29,7 +29,7 @@ https://docs.cloud.google.com/iam/docs/auth-with-3lo-v2	2026-12-17T18:28:25Z
 https://docs.cloud.google.com/iam/docs/auth-with-api-key	2026-12-14T21:25:06Z
 https://docs.cloud.google.com/iam/docs/auth-with-api-key-v2	2026-12-14T21:24:59Z
 https://docs.cloud.google.com/iam/docs/authenticate-with-auth-libraries	2026-11-05T11:45:00Z
-https://docs.cloud.google.com/iam/docs/authentication	2026-12-14T21:25:12Z
+https://docs.cloud.google.com/iam/docs/authentication	2026-12-30T14:34:54Z
 https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys	2026-12-14T21:24:52Z
 https://docs.cloud.google.com/iam/docs/best-practices-for-using-service-accounts-in-deployment-pipelines	2026-10-02T06:11:42Z
 https://docs.cloud.google.com/iam/docs/best-practices-for-using-workload-identity-federation	2026-11-17T03:39:58Z
@@ -121,7 +121,7 @@ https://docs.cloud.google.com/iam/docs/pam-view-grants	2026-12-15T20:26:13Z
 https://docs.cloud.google.com/iam/docs/pam-view-update-delete-entitlements	2026-12-15T20:26:13Z
 https://docs.cloud.google.com/iam/docs/pam-withdraw-grants	2026-12-14T21:24:59Z
 https://docs.cloud.google.com/iam/docs/permission-error-messages	2026-12-16T00:50:45Z
-https://docs.cloud.google.com/iam/docs/permissions-change-log	2026-12-19T05:57:46Z
+https://docs.cloud.google.com/iam/docs/permissions-change-log	2026-12-30T05:40:19Z
 https://docs.cloud.google.com/iam/docs/permissions-change-log-archive	2026-10-02T06:14:42Z
 https://docs.cloud.google.com/iam/docs/policy-intelligence-tools	2026-10-02T06:14:42Z
 https://docs.cloud.google.com/iam/docs/policy-types	2026-11-16T18:17:20Z
